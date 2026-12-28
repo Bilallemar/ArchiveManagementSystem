@@ -30,10 +30,11 @@
   },
   "actions": {
     "view": "مشاهده",
-    "edit": "ویرایش",
+    "edit": "اصلاح",
     "delete": "حذف",
     "newWarada": "ثبت وارده جدید",
-    "newSadera": "ثبت صادره جدید"
+    "newSadera": "ثبت صادره جدید",
+    "back": "بازگشت"
   },
   "deleteDialog": {
     "title": "حذف سند؟",
@@ -49,7 +50,7 @@
     "folder": "فولدر اسکنر",
     "scanButton": "اسکن",
     "scanning": "در حال اسکن...",
-    "loadFiles": "بارگذاری فایل‌ها",
+    "loadFiles": "آپلود فایل ها",
     "clickToScan": "برای اسکن کلیک کنید",
     "filesAvailable": "فایل موجود است",
     "detectedFiles": "فایل‌های شناسایی شده",
@@ -57,15 +58,15 @@
     "filesFound": "فایل یافت شد",
     "scanError": "خطا در اسکن",
     "loadSuccess": "فایل‌ها موفقانه بارگذاری شد",
-    "loadError": "خطا در بارگذاری فایل‌ها"
+    "loadError": "خطا در آپلود فایل ها"
   },
   "upload": {
-    "manualUpload": "افزودن فایل دستی",
+    "manualUpload": "فایل را ضمیمه نماید",
     "readyToUpload": "آماده بارگذاری",
     "removeAll": "حذف همه"
   },
   "edit": {
-    "title": "ویرایش کتاب وارده و صادره",
+    "title": "اصلاح کتاب وارده و صادره",
     "uploadNew": "افزودن فایل جدید",
     "newFiles": "فایل جدید",
     "existingFiles": "فایل‌های قبلی",
@@ -117,8 +118,8 @@
   "viewOutgoing": "نمایش ریکارد صادره",
   "viewIncoming": "نمایش ریکار وارده",
 
-  "cabinetAddress": "آدرس آلماری اضافه کنید",
-  "cabinet": "آلماری",
+  "cabinetAddress": "آدرس الماری اضافه کنید",
+  "cabinet": "الماری",
   "floor": "طبقه",
   "shelf": "شیلف",
   "file": "فایل",

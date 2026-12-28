@@ -22,6 +22,8 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { toHijri } from "../../../utils/hijriCalendar";
+
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
@@ -29,10 +31,11 @@ import { useNavigate } from "react-router-dom";
 import getMakzanSubmissionReportTexts from "../../../helpers/Storage/MakzanSubmissionReport/MakzanSubmissionReportText";
 import api from "../../../services/api";
 import { createMakzanSubmissionReport } from "../../../services/StorageManagement/MakzanSubmissionReportAPI";
+import PageHeader from "../../PageHeader";
 
 export default function AddMakzanSubmissionReport() {
   const [formData, setFormData] = useState({
-    year: "",
+    year: String(toHijri(new Date()).year),
     docTypeId: "",
     summaryWaseqa: "",
     description: "",
@@ -288,18 +291,11 @@ export default function AddMakzanSubmissionReport() {
   return (
     <Box sx={{ p: 3, maxWidth: 1400, mx: "auto" }}>
       {/* Header */}
-      <Box sx={{ mb: 4, display: "flex", alignItems: "center", gap: 2 }}>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate("/annual-reports-info")}
-          sx={{ color: "text.secondary" }}
-        >
-          {texts.back}
-        </Button>
-        <Typography variant="h4" sx={{ fontWeight: "bold" }}>
-          {texts.pageTitle}
-        </Typography>
-      </Box>
+      <PageHeader
+        title={texts.pageTitle || "Add Makzan Submission Report"}
+        backLabel={texts.back || "Back"}
+        onBack={() => navigate("/annual-reports-info")}
+      />
 
       {/* <Box sx={{ mb: 2 }}>
         <PageBreadcrumbs />

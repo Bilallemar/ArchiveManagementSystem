@@ -252,7 +252,7 @@ export default function EditArchiveDialog({
                     onChange={handleInputChange}
                   >
                     <MenuItem value="">
-                      <em>{text.selectOrg || "سازمان وټاکئ"}</em>
+                      <em>{text.selectOrg || "اداره وټاکئ"}</em>
                     </MenuItem>
                     {orgs.map((org) => (
                       <MenuItem key={org.id} value={org.id}>
@@ -277,7 +277,7 @@ export default function EditArchiveDialog({
                     onChange={handleInputChange}
                   >
                     <MenuItem value="">
-                      <em>{text.selectOrg || "سازمان وټاکئ"}</em>
+                      <em>{text.selectOrg || "اداره وټاکئ"}</em>
                     </MenuItem>
                     {orgs.map((org) => (
                       <MenuItem key={org.id} value={org.id}>

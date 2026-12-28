@@ -1,7 +1,7 @@
 {
   "pageTitle": "د مخزن کلنی راپور",
   "newReport": "نوی راپور",
-  "addNewReport": "د مخزن نوی کلنی راپور",
+  "addNewReport": "کلنی راپور",
 
   "province": "ولایت",
   "district": "ولسوالۍ",
@@ -10,11 +10,11 @@
   "docType": "د وثیقې ډول",
   "summaryWaseqa": "د وثیقې لنډیز",
   "description": "ملاحظات",
-  "actions": "اجراآت",
+  "actions": "کړنې",
 
   "view": "کتنه",
   "edit": "سمون",
-  "delete": "حذف",
+  "delete": "ړنګول",
 
   "save": "ثبت",
   "cancel": "لغوه",
@@ -24,8 +24,8 @@
   "viewDetails": "د راپور تفصیلات",
   "editReport": "د راپور سمون",
 
-  "deleteConfirmTitle": "د راپور حذف",
-  "deleteConfirmMessage": "ایا تاسو ډاډه یاست چې غواړئ دا راپور حذف کړئ؟",
+  "deleteConfirmTitle": "د راپور ړنګول",
+  "deleteConfirmMessage": "ایا تاسو ډاډه یاست چې غواړئ دا راپور ړنګ کړئ؟",
   "noReportSelected": "هیڅ راپور نه دی ټاکل شوی",
 
   "addressLabel": "پته",
@@ -50,7 +50,7 @@
 
   "loadFiles": "فایلونه پورته کړئ",
   "detectedFiles": "پیدا شوي فایلونه",
-  "manualUpload": "لاسي پورته کول",
+  "manualUpload": "فایل ضمیمه کړئ",
   "readyToUpload": "د پورته کولو لپاره تیار",
 
   "noFilesFound": "هیڅ فایل ونه موندل شو",
@@ -62,19 +62,19 @@
   "createError": "د راپور ثبت ناکام شو",
   "updateSuccess": "راپور په بریالیتوب سره تازه شو",
   "updateError": "د راپور تازه کول ناکام شول",
-  "deleteSuccess": "راپور په بریالیتوب سره حذف شو",
-  "deleteError": "د راپور د حذف پر مهال ستونزه رامنځته شوه",
+  "deleteSuccess": "راپور په بریالیتوب سره ړنګ شو",
+  "deleteError": "د راپور د ړنګ پر مهال ستونزه رامنځته شوه",
 
   "loadError": "د معلوماتو د بارولو پر مهال ستونزه رامنځته شوه",
   "rowsPerPage": "په هر مخ کې قطارونه",
-     "of": "له",
+  "of": "له",
   "loading": "د بارولو په حال کې...",
   "saving": "د ثبت په حال کې...",
   "updating": "د تازه کولو په حال کې...",
 
   "saveChanges": "د بدلونونو ثبت",
-    "cabinetAddress": "د آلماري پته اضافه کړئ",
-  "cabinet": "آلماري",
+  "cabinetAddress": "د الماری پته اضافه کړئ",
+  "cabinet": "الماري",
   "floor": "پوړ",
   "shelf": "شیلف",
   "file": "فایل",

@@ -32,6 +32,7 @@ import { useTranslation } from "react-i18next";
 import getAddHazariTexts from "../../../helpers/hifziya/hazari/AddHazariText";
 import { updateHifziyaHazari } from "../../../services/RepositoryManagement/HifziyaHazariAPI";
 import api from "../../../services/api";
+import { toHijri } from "../../../utils/hijriCalendar";
 
 export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
   const { t } = useTranslation("addHazari");
@@ -41,7 +42,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
     volume: "",
     type: "",
     subType: "",
-    year: "",
+    year: String(toHijri(new Date()).year),
     org: "",
     description: "",
     newFiles: [],
@@ -636,13 +637,10 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
                       size="small"
                       name="year"
                       type="number"
-                      label={text.year || "کال"}
+                      label={(text.year || "کال") + " (هجری)"}
                       InputLabelProps={{ shrink: true }}
                       value={formData.year}
                       onChange={handleInputChange}
-                      required
-                      error={!formData.year}
-                      helperText={!formData.year ? text.required || "اړین" : ""}
                     />
                   </Grid>
                   <Grid item xs={12}>
@@ -651,13 +649,15 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
                       fontWeight="bold"
                       sx={{ mb: 1 }}
                     >
-                     {text.cabinetAddress || "د آلماري پته"}
+                      {text.cabinetAddress || "د الماریپته"}
                     </Typography>
                   </Grid>
 
                   <Grid item xs={12} sm={6}>
                     <FormControl fullWidth size="small">
-                      <InputLabel>{text.cabinet || "کابینه (Cabinet)"}</InputLabel>
+                      <InputLabel>
+                        {text.cabinet || "کابینه (Cabinet)"}
+                      </InputLabel>
                       <Select
                         value={String(selectedCabinet)}
                         onChange={handleCabinetChange}

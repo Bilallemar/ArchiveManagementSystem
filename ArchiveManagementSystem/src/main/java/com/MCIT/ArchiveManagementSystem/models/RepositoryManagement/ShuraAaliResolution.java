@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import com.MCIT.ArchiveManagementSystem.models.Auditable;
 import com.MCIT.ArchiveManagementSystem.models.Management;
+import com.MCIT.ArchiveManagementSystem.models.Org;
 import com.MCIT.ArchiveManagementSystem.models.CabinetAddress.CabinetFile;
 import com.MCIT.ArchiveManagementSystem.models.enums.ShuraAliDirection;
 
@@ -36,8 +37,9 @@ public class ShuraAaliResolution extends Auditable {
 
   private String subject;
 
-  @Column(name = "sender_reference")
-  private String senderReference;
+    @ManyToOne
+  @JoinColumn(name = "org")
+  private Org org;
 
   private String title;
   private String resolutionType;

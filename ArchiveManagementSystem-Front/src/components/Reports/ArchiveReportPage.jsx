@@ -20,37 +20,51 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  TextField,
   ToggleButton,
   ToggleButtonGroup,
   Typography,
-  TextField,
 } from "@mui/material";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
+import getReportTexts from "../../helpers/getReportTexts";
 import api from "../../services/api";
+import { toHijri } from "../../utils/hijriCalendar";
 import { convertHijriToGregorian } from "../../utils/hijriDateUtils";
 import { getQuarterDateRange, QUARTER_OPTIONS } from "../../utils/quarterUtils";
 import HijriDatePicker from "../HijriDatePicker";
 
-const DIRECTION_LABELS = {
-  INCOMING: "واردات",
-  OUTGOING: "صادرات",
-};
-
 const FIELD_HEIGHT = 40;
 
 export default function ArchiveReportPage() {
+  const { t, i18n } = useTranslation("reports");
+  const texts = useMemo(() => getReportTexts(t), [t]);
+  const dir = i18n.dir();
+  const cellAlign = dir === "rtl" ? "right" : "left";
+  const rawLang = i18n.language?.split("-")[0]?.toLowerCase() || "ps";
+  const lang = ["fa", "dr", "prs"].includes(rawLang) ? "fa" : "ps";
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
-  const [direction, setDirection] = useState("");
+  const [direction, setDirection] = useState("ALL");
   const [filterMode, setFilterMode] = useState("range");
-  const [quarterYear, setQuarterYear] = useState(new Date().getFullYear());
+  const [quarterYear, setQuarterYear] = useState(toHijri(new Date()).year);
   const [quarter, setQuarter] = useState(1);
   const [reportData, setReportData] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  console.log("i18n.language =", i18n.language);
+  const directionText = (d) => {
+    const v = String(d || "").toUpperCase();
+    if (v.includes("INCOMING")) return texts.incoming;
+    if (v.includes("OUTGOING")) return texts.outgoing;
+    return d;
+  };
+
+  const categoryText = (c) =>
+    c === "ARCHIVE" ? texts.archive : c === "NASHARAT" ? texts.nasharat : c;
 
   const handleHijriDateChange = (setter) => (hijriDate) => {
     setter(hijriDate);
@@ -74,6 +88,7 @@ export default function ArchiveReportPage() {
       direction: direction || undefined,
     };
   };
+
   const handleSearch = async () => {
     try {
       setLoadingPreview(true);
@@ -84,7 +99,7 @@ export default function ArchiveReportPage() {
       setReportData(response.data);
     } catch (err) {
       console.error("Report preview error:", err);
-      toast.error("د معلوماتو په راخیستلو کې ستونزه رامنځته شوه");
+      toast.error(texts.previewError);
     } finally {
       setLoadingPreview(false);
     }
@@ -93,7 +108,7 @@ export default function ArchiveReportPage() {
   const handleReset = () => {
     setDateFrom("");
     setDateTo("");
-    setDirection("");
+    setDirection("ALL");
     setReportData(null);
     setHasSearched(false);
   };
@@ -102,7 +117,7 @@ export default function ArchiveReportPage() {
     try {
       setDownloading(true);
       const response = await api.get("/reports/archive", {
-        params: buildParams(),
+        params: { ...buildParams(), lang },
         responseType: "blob",
       });
 
@@ -119,10 +134,10 @@ export default function ArchiveReportPage() {
       link.remove();
       window.URL.revokeObjectURL(url);
 
-      toast.success("راپور ډاونلوډ شو");
+      toast.success(texts.downloadSuccess);
     } catch (err) {
       console.error("Report download error:", err);
-      toast.error("د راپور جوړولو کې ستونزه رامنځته شوه");
+      toast.error(texts.downloadError);
     } finally {
       setDownloading(false);
     }
@@ -131,10 +146,10 @@ export default function ArchiveReportPage() {
   const rows = reportData?.rows ?? [];
 
   return (
-    <Box sx={{ p: 2, maxWidth: 1400, mx: "auto" }} dir="rtl">
+    <Box sx={{ p: 2, maxWidth: 1400, mx: "auto" }} dir={dir}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" fontWeight="bold">
-          د آرشیف راپور
+          {texts.archiveTitle}
         </Typography>
       </Box>
 
@@ -156,8 +171,10 @@ export default function ArchiveReportPage() {
                 onChange={(e, val) => val && setFilterMode(val)}
                 sx={{ mb: 2 }}
               >
-                <ToggleButton value="range">د نیټې حد</ToggleButton>
-                <ToggleButton value="quarter">ربع (Quarterly)</ToggleButton>
+                <ToggleButton value="range">{texts.filterRange}</ToggleButton>
+                <ToggleButton value="quarter">
+                  {texts.filterQuarter}
+                </ToggleButton>
               </ToggleButtonGroup>
             </Grid>
 
@@ -168,22 +185,22 @@ export default function ArchiveReportPage() {
                     fullWidth
                     size="small"
                     type="number"
-                    label="کال"
+                    label={texts.yearHijri}
                     value={quarterYear}
                     onChange={(e) => setQuarterYear(Number(e.target.value))}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6} md={3}>
                   <FormControl fullWidth size="small">
-                    <InputLabel>ربع</InputLabel>
+                    <InputLabel>{texts.quarter}</InputLabel>
                     <Select
                       value={quarter}
-                      label="ربع"
+                      label={texts.quarter}
                       onChange={(e) => setQuarter(Number(e.target.value))}
                     >
                       {QUARTER_OPTIONS.map((q) => (
                         <MenuItem key={q.value} value={q.value}>
-                          {q.label}
+                          {texts.quarterLabel(q.value)}
                         </MenuItem>
                       ))}
                     </Select>
@@ -199,7 +216,7 @@ export default function ArchiveReportPage() {
                     name="dateFrom"
                     type="date"
                     InputLabelProps={{ shrink: true }}
-                    label="د پیل نیټه"
+                    label={texts.startDate}
                     value={dateFrom}
                     onChange={handleHijriDateChange(setDateFrom)}
                   />
@@ -212,7 +229,7 @@ export default function ArchiveReportPage() {
                     name="dateTo"
                     type="date"
                     InputLabelProps={{ shrink: true }}
-                    label="د پای نیټه"
+                    label={texts.endDate}
                     value={dateTo}
                     onChange={handleHijriDateChange(setDateTo)}
                   />
@@ -222,15 +239,15 @@ export default function ArchiveReportPage() {
 
             <Grid item xs={12} sm={6} md={3}>
               <FormControl fullWidth size="small">
-                <InputLabel>سمت</InputLabel>
+                <InputLabel>{texts.directionLabel}</InputLabel>
                 <Select
                   value={direction}
                   onChange={(e) => setDirection(e.target.value)}
-                  label="سمت"
+                  label={texts.directionLabel}
                 >
-                  <MenuItem value="">ټول</MenuItem>
-                  <MenuItem value="INCOMING">واردات</MenuItem>
-                  <MenuItem value="OUTGOING">صادرات</MenuItem>
+                  <MenuItem value="ALL">{texts.allDirections}</MenuItem>
+                  <MenuItem value="INCOMING">{texts.incoming}</MenuItem>
+                  <MenuItem value="OUTGOING">{texts.outgoing}</MenuItem>
                 </Select>
               </FormControl>
             </Grid>
@@ -254,7 +271,7 @@ export default function ArchiveReportPage() {
                   "&:hover": { bgcolor: "#1e88e5" },
                 }}
               >
-                {loadingPreview ? "روان دی..." : "لټون"}
+                {loadingPreview ? texts.loading : texts.search}
               </Button>
             </Grid>
 
@@ -275,7 +292,7 @@ export default function ArchiveReportPage() {
                     disabled={loadingPreview}
                     sx={{ height: FIELD_HEIGHT }}
                   >
-                    پاکول
+                    {texts.reset}
                   </Button>
                 )}
 
@@ -292,7 +309,7 @@ export default function ArchiveReportPage() {
                   disabled={downloading || !hasSearched || rows.length === 0}
                   sx={{ height: FIELD_HEIGHT }}
                 >
-                  {downloading ? "روان دی..." : "راپور ډاونلوډ کړئ"}
+                  {downloading ? texts.loading : texts.download}
                 </Button>
               </Box>
             </Grid>
@@ -300,18 +317,27 @@ export default function ArchiveReportPage() {
             {reportData && (
               <Grid item xs={12}>
                 <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 1 }}>
-                  <Chip size="small" label={`ټول اسناد: ${reportData.total}`} />
+                  <Chip
+                    size="small"
+                    label={`${texts.totalDocs}: ${reportData.total}`}
+                  />
                   <Chip
                     size="small"
                     color="success"
                     variant="outlined"
-                    label={`واردات: ${reportData.totalIncoming}`}
+                    label={`${texts.incoming}: ${reportData.totalIncoming}`}
                   />
                   <Chip
                     size="small"
                     color="info"
                     variant="outlined"
-                    label={`صادرات: ${reportData.totalOutgoing}`}
+                    label={`${texts.outgoing}: ${reportData.totalOutgoing}`}
+                  />
+                  <Chip
+                    size="small"
+                    color="warning"
+                    variant="outlined"
+                    label={`${texts.nasharat}: ${reportData.totalNasharat}`}
                   />
                 </Box>
               </Grid>
@@ -323,7 +349,7 @@ export default function ArchiveReportPage() {
       <Card sx={{ borderRadius: 2, overflow: "hidden" }}>
         {!hasSearched ? (
           <Alert severity="info" sx={{ borderRadius: 0 }}>
-            د نیټې یا سمت فلټر وټاکئ او د "لټون" تڼۍ کېکاږئ
+            {texts.archiveHint}
           </Alert>
         ) : loadingPreview ? (
           <Box sx={{ display: "flex", justifyContent: "center", p: 5 }}>
@@ -331,45 +357,64 @@ export default function ArchiveReportPage() {
           </Box>
         ) : rows.length === 0 ? (
           <Alert severity="warning" sx={{ borderRadius: 0 }}>
-            د دې فلټر پر بنسټ هېڅ سند ونه موندل شو
+            {texts.noDocsFound}
           </Alert>
         ) : (
           <TableContainer component={Paper} elevation={0}>
             <Table size="small">
               <TableHead>
                 <TableRow sx={{ bgcolor: "grey.100" }}>
-                  <TableCell align="right">#</TableCell>
-                  <TableCell align="right">د لیک شمېره</TableCell>
-                  <TableCell align="right">مرسل</TableCell>
-                  <TableCell align="right">مرسل الیه</TableCell>
-                  <TableCell align="right">نوعیت</TableCell>
-                  <TableCell align="right">سمت</TableCell>
-                  <TableCell align="right">د ارسال نیټه</TableCell>
-                  <TableCell align="right">ملاحظات</TableCell>
+                  <TableCell align={cellAlign}>{texts.colNo}</TableCell>
+                  <TableCell align={cellAlign}>{texts.colCategory}</TableCell>
+                  <TableCell align={cellAlign}>{texts.colLetterNo}</TableCell>
+                  <TableCell align={cellAlign}>{texts.colSender}</TableCell>
+                  <TableCell align={cellAlign}>{texts.colReceiver}</TableCell>
+                  <TableCell align={cellAlign}>{texts.colDocType}</TableCell>
+                  <TableCell align={cellAlign}>{texts.colDirection}</TableCell>
+                  <TableCell align={cellAlign}>{texts.colSendDate}</TableCell>
+                  <TableCell align={cellAlign}>{texts.colRemarks}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {rows.map((row, idx) => (
                   <TableRow key={idx} hover>
-                    <TableCell align="right">{idx + 1}</TableCell>
-                    <TableCell align="right">{row.docNo}</TableCell>
-                    <TableCell align="right">{row.senderOrgName}</TableCell>
-                    <TableCell align="right">{row.receiverOrgName}</TableCell>
-                    <TableCell align="right">{row.docTypeName}</TableCell>
-                    <TableCell align="right">
+                    <TableCell align={cellAlign}>{idx + 1}</TableCell>
+                    <TableCell align={cellAlign}>
                       <Chip
                         size="small"
-                        label={DIRECTION_LABELS[row.direction] ?? row.direction}
+                        label={categoryText(row.category)}
                         color={
-                          row.direction?.toUpperCase().includes("INCOMING")
-                            ? "success"
-                            : "info"
+                          row.category === "NASHARAT" ? "warning" : "default"
                         }
-                        variant="outlined"
+                        variant="filled"
                       />
                     </TableCell>
-                    <TableCell align="right">{row.sendDate ?? "-"}</TableCell>
-                    <TableCell align="right">
+                    <TableCell align={cellAlign}>{row.docNo}</TableCell>
+                    <TableCell align={cellAlign}>{row.senderOrgName}</TableCell>
+                    <TableCell align={cellAlign}>
+                      {row.receiverOrgName}
+                    </TableCell>
+                    <TableCell align={cellAlign}>{row.docTypeName}</TableCell>
+                    <TableCell align={cellAlign}>
+                      {row.direction ? (
+                        <Chip
+                          size="small"
+                          label={directionText(row.direction)}
+                          color={
+                            row.direction?.toUpperCase().includes("INCOMING")
+                              ? "success"
+                              : "info"
+                          }
+                          variant="outlined"
+                        />
+                      ) : (
+                        "-"
+                      )}
+                    </TableCell>
+                    <TableCell align={cellAlign}>
+                      {row.sendDate ?? "-"}
+                    </TableCell>
+                    <TableCell align={cellAlign}>
                       {row.description || "-"}
                     </TableCell>
                   </TableRow>

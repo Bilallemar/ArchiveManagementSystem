@@ -8,8 +8,12 @@ import {
   CardContent,
   Chip,
   CircularProgress,
+  FormControl,
   Grid,
+  InputLabel,
+  MenuItem,
   Paper,
+  Select,
   Tab,
   Table,
   TableBody,
@@ -19,22 +23,40 @@ import {
   TableRow,
   Tabs,
   TextField,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from "@mui/material";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
+import getReportTexts from "../../helpers/getReportTexts";
 import api from "../../services/api";
-
-const DIRECTION_LABELS = {
-  INCOMING: "وارده",
-  OUTGOING: "صادره",
-};
+import { toHijri } from "../../utils/hijriCalendar";
+import {
+  convertHijriToGregorian,
+  formatHijriDateForDisplay,
+} from "../../utils/hijriDateUtils";
+import { getQuarterDateRange, QUARTER_OPTIONS } from "../../utils/quarterUtils";
+import HijriDatePicker from "../HijriDatePicker";
 
 const FIELD_HEIGHT = 40;
 
 export default function MakhzanReportPage() {
-  const [yearFrom, setYearFrom] = useState("");
-  const [yearTo, setYearTo] = useState("");
+  const { t, i18n } = useTranslation("reports");
+  const texts = useMemo(() => getReportTexts(t), [t]);
+  const dir = i18n.dir();
+  const cellAlign = dir === "rtl" ? "right" : "left";
+  const rawLang = i18n.language?.split("-")[0]?.toLowerCase() || "ps";
+  const lang = ["fa", "dr", "prs"].includes(rawLang) ? "fa" : "ps";
+
+  const [filterMode, setFilterMode] = useState("range");
+
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+
+  const [quarterYear, setQuarterYear] = useState(toHijri(new Date()).year);
+  const [quarter, setQuarter] = useState(1);
 
   const [reportData, setReportData] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
@@ -42,10 +64,28 @@ export default function MakhzanReportPage() {
   const [downloading, setDownloading] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
 
-  const buildParams = () => ({
-    yearFrom: yearFrom || undefined,
-    yearTo: yearTo || undefined,
-  });
+  const directionText = (d) => {
+    const v = String(d || "").toUpperCase();
+    if (v.includes("INCOMING")) return texts.incoming;
+    if (v.includes("OUTGOING")) return texts.outgoing;
+    return d;
+  };
+
+  const handleHijriDateChange = (setter) => (hijriDate) => setter(hijriDate);
+
+  const buildParams = () => {
+    if (filterMode === "quarter") {
+      const { dateFrom: qFrom, dateTo: qTo } = getQuarterDateRange(
+        quarterYear,
+        quarter,
+      );
+      return { dateFrom: qFrom, dateTo: qTo };
+    }
+    return {
+      dateFrom: dateFrom ? convertHijriToGregorian(dateFrom) : undefined,
+      dateTo: dateTo ? convertHijriToGregorian(dateTo) : undefined,
+    };
+  };
 
   const handleSearch = async () => {
     try {
@@ -58,15 +98,17 @@ export default function MakhzanReportPage() {
       setActiveTab(0);
     } catch (err) {
       console.error("Report preview error:", err);
-      toast.error("د معلوماتو په راخیستلو کې ستونزه رامنځته شوه");
+      toast.error(texts.previewError);
     } finally {
       setLoadingPreview(false);
     }
   };
 
   const handleReset = () => {
-    setYearFrom("");
-    setYearTo("");
+    setDateFrom("");
+    setDateTo("");
+    setQuarterYear(toHijri(new Date()).year);
+    setQuarter(1);
     setReportData(null);
     setHasSearched(false);
     setActiveTab(0);
@@ -76,7 +118,7 @@ export default function MakhzanReportPage() {
     try {
       setDownloading(true);
       const response = await api.get("/reports/makhzan", {
-        params: buildParams(),
+        params: { ...buildParams(), lang },
         responseType: "blob",
       });
 
@@ -93,10 +135,10 @@ export default function MakhzanReportPage() {
       link.remove();
       window.URL.revokeObjectURL(url);
 
-      toast.success("راپور ډاونلوډ شو");
+      toast.success(texts.downloadSuccess);
     } catch (err) {
       console.error("Report download error:", err);
-      toast.error("د راپور جوړولو کې ستونزه رامنځته شوه");
+      toast.error(texts.downloadError);
     } finally {
       setDownloading(false);
     }
@@ -122,10 +164,10 @@ export default function MakhzanReportPage() {
   ][activeTab];
 
   return (
-    <Box sx={{ p: 2, maxWidth: 1400, mx: "auto" }} dir="rtl">
+    <Box sx={{ p: 2, maxWidth: 1400, mx: "auto" }} dir={dir}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" fontWeight="bold">
-          د مخزن راپور
+          {texts.makhzanTitle}
         </Typography>
       </Box>
 
@@ -139,31 +181,72 @@ export default function MakhzanReportPage() {
       >
         <CardContent sx={{ p: { xs: 3, md: 5 } }}>
           <Grid container spacing={2} alignItems="center">
-            <Grid item xs={12} sm={6} md={3}>
-              <TextField
-                fullWidth
+            <Grid item xs={12}>
+              <ToggleButtonGroup
                 size="small"
-                type="number"
-                name="yearFrom"
-                label="د کال نه"
-                value={yearFrom}
-                onChange={(e) => setYearFrom(e.target.value)}
-                InputLabelProps={{ shrink: true }}
-              />
+                value={filterMode}
+                exclusive
+                onChange={(e, val) => val && setFilterMode(val)}
+                sx={{ mb: 2 }}
+              >
+                <ToggleButton value="range">{texts.filterRange}</ToggleButton>
+                <ToggleButton value="quarter">
+                  {texts.filterQuarter}
+                </ToggleButton>
+              </ToggleButtonGroup>
             </Grid>
 
-            <Grid item xs={12} sm={6} md={3}>
-              <TextField
-                fullWidth
-                size="small"
-                type="number"
-                name="yearTo"
-                label="تر کال پورې"
-                value={yearTo}
-                onChange={(e) => setYearTo(e.target.value)}
-                InputLabelProps={{ shrink: true }}
-              />
-            </Grid>
+            {filterMode === "quarter" ? (
+              <>
+                <Grid item xs={12} sm={6} md={3}>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    type="number"
+                    label={texts.yearHijri}
+                    value={quarterYear}
+                    onChange={(e) => setQuarterYear(Number(e.target.value))}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6} md={3}>
+                  <FormControl fullWidth size="small">
+                    <InputLabel>{texts.quarter}</InputLabel>
+                    <Select
+                      value={quarter}
+                      label={texts.quarter}
+                      onChange={(e) => setQuarter(Number(e.target.value))}
+                    >
+                      {QUARTER_OPTIONS.map((q) => (
+                        <MenuItem key={q.value} value={q.value}>
+                          {texts.quarterLabel(q.value)}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                </Grid>
+              </>
+            ) : (
+              <>
+                <Grid item xs={12} sm={6} md={3}>
+                  <HijriDatePicker
+                    fullWidth
+                    size="small"
+                    label={texts.startDate}
+                    value={dateFrom}
+                    onChange={handleHijriDateChange(setDateFrom)}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6} md={3}>
+                  <HijriDatePicker
+                    fullWidth
+                    size="small"
+                    label={texts.endDate}
+                    value={dateTo}
+                    onChange={handleHijriDateChange(setDateTo)}
+                  />
+                </Grid>
+              </>
+            )}
 
             <Grid item xs={12} sm={6} md={3}>
               <Button
@@ -184,7 +267,7 @@ export default function MakhzanReportPage() {
                   "&:hover": { bgcolor: "#1e88e5" },
                 }}
               >
-                {loadingPreview ? "روان دی..." : "لټون"}
+                {loadingPreview ? texts.loading : texts.search}
               </Button>
             </Grid>
 
@@ -205,10 +288,9 @@ export default function MakhzanReportPage() {
                     disabled={loadingPreview}
                     sx={{ height: FIELD_HEIGHT }}
                   >
-                    پاکول
+                    {texts.reset}
                   </Button>
                 )}
-
                 <Button
                   variant="outlined"
                   startIcon={
@@ -222,7 +304,7 @@ export default function MakhzanReportPage() {
                   disabled={downloading || !hasSearched || grandTotal === 0}
                   sx={{ height: FIELD_HEIGHT }}
                 >
-                  {downloading ? "روان دی..." : "راپور ډاونلوډ کړئ"}
+                  {downloading ? texts.loading : texts.download}
                 </Button>
               </Box>
             </Grid>
@@ -230,33 +312,36 @@ export default function MakhzanReportPage() {
             {reportData && (
               <Grid item xs={12}>
                 <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 1 }}>
-                  <Chip size="small" label={`ټول اسناد: ${grandTotal}`} />
+                  <Chip
+                    size="small"
+                    label={`${texts.totalDocs}: ${grandTotal}`}
+                  />
                   <Chip
                     size="small"
                     color="success"
                     variant="outlined"
-                    label={`وارده: ${reportData.totalWarada}`}
+                    label={`${texts.incoming}: ${reportData.totalWarada}`}
                   />
                   <Chip
                     size="small"
                     color="info"
                     variant="outlined"
-                    label={`صادره: ${reportData.totalSadera}`}
+                    label={`${texts.outgoing}: ${reportData.totalSadera}`}
                   />
                   <Chip
                     size="small"
                     variant="outlined"
-                    label={`رسیدونه: ${reportData.totalReceipts}`}
+                    label={`${texts.receipts}: ${reportData.totalReceipts}`}
                   />
                   <Chip
                     size="small"
                     variant="outlined"
-                    label={`کلني راپورونه: ${reportData.totalAnnualReports}`}
+                    label={`${texts.annualReports}: ${reportData.totalAnnualReports}`}
                   />
                   <Chip
                     size="small"
                     variant="outlined"
-                    label={`تسلیمي راپورونه: ${reportData.totalSubmissionReports}`}
+                    label={`${texts.submissionReports}: ${reportData.totalSubmissionReports}`}
                   />
                 </Box>
               </Grid>
@@ -268,7 +353,7 @@ export default function MakhzanReportPage() {
       <Card sx={{ borderRadius: 2, overflow: "hidden" }}>
         {!hasSearched ? (
           <Alert severity="info" sx={{ borderRadius: 0 }}>
-            د کال حد وټاکئ او د "لټون" تڼۍ کېکاږئ
+            {texts.makhzanHint}
           </Alert>
         ) : loadingPreview ? (
           <Box sx={{ display: "flex", justifyContent: "center", p: 5 }}>
@@ -276,7 +361,7 @@ export default function MakhzanReportPage() {
           </Box>
         ) : grandTotal === 0 ? (
           <Alert severity="warning" sx={{ borderRadius: 0 }}>
-            د دې فلټر پر بنسټ هېڅ سند ونه موندل شو
+            {texts.noDocsFound}
           </Alert>
         ) : (
           <>
@@ -291,42 +376,58 @@ export default function MakhzanReportPage() {
                 bgcolor: "grey.50",
               }}
             >
-              <Tab label={`رسیدونه (${tabRowCounts[0]})`} />
-              <Tab label={`وارده/صادره (${tabRowCounts[1]})`} />
-              <Tab label={`کلني راپورونه (${tabRowCounts[2]})`} />
-              <Tab label={`تسلیمي راپورونه (${tabRowCounts[3]})`} />
+              <Tab label={`${texts.receipts} (${tabRowCounts[0]})`} />
+              <Tab label={`${texts.waradaSadera} (${tabRowCounts[1]})`} />
+              <Tab label={`${texts.annualReports} (${tabRowCounts[2]})`} />
+              <Tab label={`${texts.submissionReports} (${tabRowCounts[3]})`} />
             </Tabs>
 
             {activeRows.length === 0 ? (
               <Alert severity="info" sx={{ borderRadius: 0 }}>
-                په دې برخه کي هېڅ سند شتون نلري
+                {texts.noDataInSection}
               </Alert>
             ) : activeTab === 0 ? (
               <TableContainer component={Paper} elevation={0}>
                 <Table size="small">
                   <TableHead>
                     <TableRow sx={{ bgcolor: "grey.100" }}>
-                      <TableCell align="right">#</TableCell>
-                      <TableCell align="right">د سند شمېره</TableCell>
-                      <TableCell align="right">دیپارتمنت</TableCell>
-                      <TableCell align="right">اداره</TableCell>
-                      <TableCell align="right">د لیک شمېره</TableCell>
-                      <TableCell align="right">د لیک نیټه</TableCell>
-                      <TableCell align="right">نوعیت</TableCell>
-                      <TableCell align="right">ملاحظات</TableCell>
+                      <TableCell align={cellAlign}>{texts.colNo}</TableCell>
+                      <TableCell align={cellAlign}>{texts.colDocNo}</TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colDepartment}
+                      </TableCell>
+                      <TableCell align={cellAlign}>{texts.colOrg}</TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colLetterNo}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colLetterDateHijri}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colSubjectType}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colRemarks}
+                      </TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     {receiptRows.map((row, idx) => (
                       <TableRow key={idx} hover>
-                        <TableCell align="right">{idx + 1}</TableCell>
-                        <TableCell align="right">{row.docNo}</TableCell>
-                        <TableCell align="right">{row.department}</TableCell>
-                        <TableCell align="right">{row.orgName}</TableCell>
-                        <TableCell align="right">{row.letterNo}</TableCell>
-                        <TableCell align="right">{row.letterDate}</TableCell>
-                        <TableCell align="right">{row.subjectType}</TableCell>
-                        <TableCell align="right">
+                        <TableCell align={cellAlign}>{idx + 1}</TableCell>
+                        <TableCell align={cellAlign}>{row.docNo}</TableCell>
+                        <TableCell align={cellAlign}>
+                          {row.department}
+                        </TableCell>
+                        <TableCell align={cellAlign}>{row.orgName}</TableCell>
+                        <TableCell align={cellAlign}>{row.letterNo}</TableCell>
+                        <TableCell align={cellAlign}>
+                          {formatHijriDateForDisplay(row.letterDate)}
+                        </TableCell>
+                        <TableCell align={cellAlign}>
+                          {row.subjectType}
+                        </TableCell>
+                        <TableCell align={cellAlign}>
                           {row.description || "-"}
                         </TableCell>
                       </TableRow>
@@ -339,31 +440,45 @@ export default function MakhzanReportPage() {
                 <Table size="small">
                   <TableHead>
                     <TableRow sx={{ bgcolor: "grey.100" }}>
-                      <TableCell align="right">#</TableCell>
-                      <TableCell align="right">شمېره</TableCell>
-                      <TableCell align="right">اداره</TableCell>
-                      <TableCell align="right">د لیک شمېره</TableCell>
-                      <TableCell align="right">نیټه</TableCell>
-                      <TableCell align="right">سمت</TableCell>
-                      <TableCell align="right">نوعیت</TableCell>
-                      <TableCell align="right">خلاصه</TableCell>
-                      <TableCell align="right">ملاحظات</TableCell>
+                      <TableCell align={cellAlign}>{texts.colNo}</TableCell>
+                      <TableCell align={cellAlign}>{texts.colSerial}</TableCell>
+                      <TableCell align={cellAlign}>{texts.colOrg}</TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colLetterNo}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colDateHijri}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colDirection}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colSubjectType}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colSummary}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colRemarks}
+                      </TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     {waradaSaderaRows.map((row, idx) => (
                       <TableRow key={idx} hover>
-                        <TableCell align="right">{idx + 1}</TableCell>
-                        <TableCell align="right">{row.no}</TableCell>
-                        <TableCell align="right">{row.orgName}</TableCell>
-                        <TableCell align="right">{row.letterNumber}</TableCell>
-                        <TableCell align="right">{row.date}</TableCell>
-                        <TableCell align="right">
+                        <TableCell align={cellAlign}>{idx + 1}</TableCell>
+                        <TableCell align={cellAlign}>{row.no}</TableCell>
+                        <TableCell align={cellAlign}>{row.orgName}</TableCell>
+                        <TableCell align={cellAlign}>
+                          {row.letterNumber}
+                        </TableCell>
+                        <TableCell align={cellAlign}>
+                          {formatHijriDateForDisplay(row.date)}
+                        </TableCell>
+                        <TableCell align={cellAlign}>
                           <Chip
                             size="small"
-                            label={
-                              DIRECTION_LABELS[row.direction] ?? row.direction
-                            }
+                            label={directionText(row.direction)}
                             color={
                               row.direction?.toUpperCase().includes("INCOMING")
                                 ? "success"
@@ -372,40 +487,11 @@ export default function MakhzanReportPage() {
                             variant="outlined"
                           />
                         </TableCell>
-                        <TableCell align="right">{row.subjectType}</TableCell>
-                        <TableCell align="right">{row.summary}</TableCell>
-                        <TableCell align="right">
-                          {row.description || "-"}
+                        <TableCell align={cellAlign}>
+                          {row.subjectType}
                         </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </TableContainer>
-            ) : activeTab === 2 ? (
-              <TableContainer component={Paper} elevation={0}>
-                <Table size="small">
-                  <TableHead>
-                    <TableRow sx={{ bgcolor: "grey.100" }}>
-                      <TableCell align="right">#</TableCell>
-                      <TableCell align="right">ولایت</TableCell>
-                      <TableCell align="right">ولسوالۍ</TableCell>
-                      <TableCell align="right">کال</TableCell>
-                      <TableCell align="right">د سند نوعیت</TableCell>
-                      <TableCell align="right">د وثیقې خلاصه</TableCell>
-                      <TableCell align="right">ملاحظات</TableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    {annualReportRows.map((row, idx) => (
-                      <TableRow key={idx} hover>
-                        <TableCell align="right">{idx + 1}</TableCell>
-                        <TableCell align="right">{row.provinceName}</TableCell>
-                        <TableCell align="right">{row.districtName}</TableCell>
-                        <TableCell align="right">{row.year}</TableCell>
-                        <TableCell align="right">{row.docTypeName}</TableCell>
-                        <TableCell align="right">{row.summaryWaseqa}</TableCell>
-                        <TableCell align="right">
+                        <TableCell align={cellAlign}>{row.summary}</TableCell>
+                        <TableCell align={cellAlign}>
                           {row.description || "-"}
                         </TableCell>
                       </TableRow>
@@ -418,25 +504,48 @@ export default function MakhzanReportPage() {
                 <Table size="small">
                   <TableHead>
                     <TableRow sx={{ bgcolor: "grey.100" }}>
-                      <TableCell align="right">#</TableCell>
-                      <TableCell align="right">ولایت</TableCell>
-                      <TableCell align="right">ولسوالۍ</TableCell>
-                      <TableCell align="right">کال</TableCell>
-                      <TableCell align="right">د سند نوعیت</TableCell>
-                      <TableCell align="right">د وثیقې خلاصه</TableCell>
-                      <TableCell align="right">ملاحظات</TableCell>
+                      <TableCell align={cellAlign}>{texts.colNo}</TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colProvince}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colDistrict}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colYearHijri}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colDocKind}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colSummaryWaseqa}
+                      </TableCell>
+                      <TableCell align={cellAlign}>
+                        {texts.colRemarks}
+                      </TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {submissionReportRows.map((row, idx) => (
+                    {(activeTab === 2
+                      ? annualReportRows
+                      : submissionReportRows
+                    ).map((row, idx) => (
                       <TableRow key={idx} hover>
-                        <TableCell align="right">{idx + 1}</TableCell>
-                        <TableCell align="right">{row.provinceName}</TableCell>
-                        <TableCell align="right">{row.districtName}</TableCell>
-                        <TableCell align="right">{row.year}</TableCell>
-                        <TableCell align="right">{row.docTypeName}</TableCell>
-                        <TableCell align="right">{row.summaryWaseqa}</TableCell>
-                        <TableCell align="right">
+                        <TableCell align={cellAlign}>{idx + 1}</TableCell>
+                        <TableCell align={cellAlign}>
+                          {row.provinceName}
+                        </TableCell>
+                        <TableCell align={cellAlign}>
+                          {row.districtName}
+                        </TableCell>
+                        <TableCell align={cellAlign}>{row.year}</TableCell>
+                        <TableCell align={cellAlign}>
+                          {row.docTypeName}
+                        </TableCell>
+                        <TableCell align={cellAlign}>
+                          {row.summaryWaseqa}
+                        </TableCell>
+                        <TableCell align={cellAlign}>
                           {row.description || "-"}
                         </TableCell>
                       </TableRow>

@@ -91,12 +91,9 @@ public class SecurityConfig {
                 CorsConfiguration config = new CorsConfiguration();
 
                 config.setAllowedOriginPatterns(Arrays.asList(
-                                "http://localhost:*", // ✅ Allows any localhost port
+                                "http://localhost:*",
                                 "http://127.0.0.1:*",
-                                "http://localhost:9090",
-                                "http://103.132.98.175",
-                                "http://103.132.98.175:*" // ✅ Allows any 127.0.0.1 port
-                ));
+                                "http://103.132.98.157:8085"));
 
                 config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
                 config.setAllowedHeaders(Arrays.asList("*"));

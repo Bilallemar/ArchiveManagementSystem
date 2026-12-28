@@ -1,4 +1,3 @@
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import SaveIcon from "@mui/icons-material/Save";
 import {
   Box,
@@ -12,7 +11,6 @@ import {
   MenuItem,
   Select,
   TextField,
-  Typography,
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
@@ -22,6 +20,7 @@ import { createNasharat } from "../../../services/ArchiveManagement/NasharatAPI"
 import api from "../../../services/api";
 import { convertHijriToGregorian } from "../../../utils/hijriDateUtils";
 import HijriDatePicker from "../../HijriDatePicker";
+import PageHeader from "../../PageHeader";
 
 export default function AddNasharat() {
   const { t } = useTranslation("nasharat");
@@ -102,7 +101,8 @@ export default function AddNasharat() {
         docNo: formData.docNo.trim(),
         receiveDate: convertHijriToGregorian(formData.receiveDate) || null,
         sendDate: convertHijriToGregorian(formData.sendDate) || null,
-        departmentDate: convertHijriToGregorian(formData.departmentDate) || null,
+        departmentDate:
+          convertHijriToGregorian(formData.departmentDate) || null,
         senderOrg: { id: Number(formData.senderOrgId) },
         receiverOrg: { id: Number(formData.receiverOrgId) },
         description: formData.description?.trim() || null,
@@ -113,7 +113,8 @@ export default function AddNasharat() {
       toast.success(t("success", "نشرات په بریالیتوب خوندي شول"));
       navigate("/nasharat");
     } catch (err) {
-      const msg = err.response?.data?.message || t("error", "خوندي کول ناکام شول");
+      const msg =
+        err.response?.data?.message || t("error", "خوندي کول ناکام شول");
       toast.error(msg);
       console.error(err);
     } finally {
@@ -131,17 +132,11 @@ export default function AddNasharat() {
 
   return (
     <Box sx={{ p: 1, maxWidth: 1000, mx: "auto" }}>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 3 }}>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate("/nasharat")}
-        >
-          {t("back", "شاته")}
-        </Button>
-        <Typography variant="h4" fontWeight="bold">
-          {t("newNasharat", "نوی نشرات")}
-        </Typography>
-      </Box>
+      <PageHeader
+        title={t("newNasharat")}
+        backLabel={t("back")}
+        onBack={() => navigate("/nasharat")}
+      />
 
       <Card elevation={3}>
         <CardContent sx={{ p: 4 }}>
@@ -199,7 +194,7 @@ export default function AddNasharat() {
                     onChange={handleInputChange}
                   >
                     <MenuItem value="">
-                      <em>{t("selectOrg", "سازمان وټاکئ")}</em>
+                      <em>{t("selectOrg", "اداره وټاکئ")}</em>
                     </MenuItem>
                     {orgs.map((org) => (
                       <MenuItem key={org.id} value={org.id}>
@@ -224,7 +219,7 @@ export default function AddNasharat() {
                     onChange={handleInputChange}
                   >
                     <MenuItem value="">
-                      <em>{t("selectOrg", "سازمان وټاکئ")}</em>
+                      <em>{t("selectOrg", "اداره وټاکئ")}</em>
                     </MenuItem>
                     {orgs.map((org) => (
                       <MenuItem key={org.id} value={org.id}>
@@ -292,7 +287,14 @@ export default function AddNasharat() {
 
               {/* Buttons */}
               <Grid item xs={12}>
-                <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2, mt: 2 }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "flex-end",
+                    gap: 2,
+                    mt: 2,
+                  }}
+                >
                   <Button
                     variant="outlined"
                     onClick={() => navigate("/nasharat")}
@@ -312,7 +314,9 @@ export default function AddNasharat() {
                       )
                     }
                   >
-                    {isSubmitting ? t("saving", "خوندي کیږي...") : t("save", "خوندي کړئ")}
+                    {isSubmitting
+                      ? t("saving", "خوندي کیږي...")
+                      : t("save", "خوندي کړئ")}
                   </Button>
                 </Box>
               </Grid>

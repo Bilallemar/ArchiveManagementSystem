@@ -145,7 +145,7 @@ export default function EditReceiptDialog({
         }
       } catch (err) {
         console.error(err);
-        toast.error(text.loadError || "Error loading data");
+        toast.error(texts.loadError || "Error loading data");
       } finally {
         setIsLoading(false);
       }
@@ -231,7 +231,7 @@ export default function EditReceiptDialog({
     setScannerFiles(detectedFiles.map((f) => f.name));
     setDetectedFiles([]);
     toast.success(
-      `${detectedFiles.length} ${text.loadSuccess || "فایلونه چمتو دي"}`,
+      `${detectedFiles.length} ${texst.loadSuccess || "فایلونه چمتو دي"}`,
     );
   };
 
@@ -685,7 +685,7 @@ export default function EditReceiptDialog({
                       fontWeight="bold"
                       sx={{ mb: 1 }}
                     >
-                                          {text.cabinetAddress|| "پته کابینه (Cabinet Location)"}
+                                          {texts.cabinetAddress|| "پته کابینه (Cabinet Location)"}
 
                     </Typography>
                   </Grid>

@@ -22,6 +22,8 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { toHijri } from "../../../utils/hijriCalendar";
+
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
@@ -29,10 +31,11 @@ import { useNavigate } from "react-router-dom";
 import getMakzanAnnualReportTexts from "../../../helpers/Storage/MakzanAnnualReport/MakzanAnnualReportText";
 import api from "../../../services/api";
 import { createAnnualReport } from "../../../services/StorageManagement/MakzanAnnualReportAPI";
+import PageHeader from "../../PageHeader";
 
 export default function AddMakzanAnnualReport() {
   const [formData, setFormData] = useState({
-    year: "",
+    year: String(toHijri(new Date()).year),
     docTypeId: "",
     summaryWaseqa: "",
     description: "",
@@ -288,21 +291,11 @@ export default function AddMakzanAnnualReport() {
   return (
     <Box sx={{ p: 3, maxWidth: 1400, mx: "auto" }}>
       {/* Header */}
-      <Box sx={{ mb: 4, display: "flex", alignItems: "center", gap: 2 }}>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate("/makzan-annual-reports")}
-          sx={{ color: "text.secondary" }}
-        >
-          {texts.back}
-        </Button>
-        <Typography
-          variant="h4"
-          sx={{ fontFamily: "B Nazanin", fontWeight: "bold" }}
-        >
-          {texts.addNewReport}
-        </Typography>
-      </Box>
+      <PageHeader
+        title={texts.pageTitle}
+        backLabel={texts.back}
+        onBack={() => navigate("/makzan-annual-reports")}
+      />
 
       {/* <Box sx={{ mb: 2 }}>
         <PageBreadcrumbs />
@@ -657,13 +650,14 @@ export default function AddMakzanAnnualReport() {
                       fontWeight="bold"
                       sx={{ mb: 1 }}
                     >
-                                          {texts.cabinetAddress|| "پته کابینه (Cabinet Location)"}
-
+                      {texts.cabinetAddress || "پته کابینه (Cabinet Location)"}
                     </Typography>
                   </Grid>
                   <Grid item xs={12} md={6}>
                     <FormControl fullWidth size="small">
-                      <InputLabel>{texts.cabinet || "کابینه (Cabinet)"}</InputLabel>
+                      <InputLabel>
+                        {texts.cabinet || "کابینه (Cabinet)"}
+                      </InputLabel>
                       <Select
                         value={String(selectedCabinet)} // ✅ String()
                         onChange={handleCabinetChange}

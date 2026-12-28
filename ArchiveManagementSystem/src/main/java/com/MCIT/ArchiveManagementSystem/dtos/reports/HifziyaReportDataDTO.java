@@ -1,5 +1,6 @@
 package com.MCIT.ArchiveManagementSystem.dtos.reports;
 
+import java.time.LocalDate;
 import java.util.Map;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,8 +10,8 @@ import lombok.NoArgsConstructor;
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class HifziyaReportDataDTO {
     private String managementName;
-    private Integer yearFrom;
-    private Integer yearTo;
+    private LocalDate dateFrom;
+    private LocalDate dateTo;
     private String generatedOn;
 
     private long totalSawanih;
@@ -18,10 +19,15 @@ public class HifziyaReportDataDTO {
     private long totalIndraj;
     private long totalWaradaSaderaIncoming;
     private long totalWaradaSaderaOutgoing;
+    private long totalMinotMakatib;
+    private long totalMosawaba;
+    private long totalYadasht;
     private long grandTotal;
 
     private Map<String, Long> sawanihByOrg;
     private Map<String, Long> hazariByOrg;
     private Map<String, Long> indrajByOrg;
     private Map<String, Long> waradaSaderaByOrg;
+    private Map<String, Long> minotMakatibByOrg;
+    private Map<String, Long> shuraByOrg;
 }

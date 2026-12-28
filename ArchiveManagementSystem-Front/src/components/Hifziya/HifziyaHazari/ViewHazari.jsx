@@ -33,17 +33,13 @@ export default function ViewHazari({ open, onClose, report }) {
   const handleViewFile = (filePath) => {
     let token = localStorage.getItem("JWT_TOKEN") || "";
     if (token.startsWith("Bearer ")) token = token.substring(7);
-    const url = `http://localhost:8081/api/hifziya-hazari/download/${encodeURIComponent(filePath)}?token=${token}`;
+    const url = `${import.meta.env.VITE_API_URL}/api/hifziya-hazari/download/${encodeURIComponent(filePath)}?token=${token}`;
     window.open(url, "_blank");
   };
 
   const formatYear = (year) => {
     if (!year) return "—";
-    // If it's just a year number/string → show as is
-    // If it's a full date → you can format differently
-    return year.toString().length === 4
-      ? year
-      : new Date(year).toLocaleDateString("fa-AF") || year;
+    return `${year} هـ.ق`; // Hijri Qamari year — no conversion needed, already Hijri
   };
 
   return (
@@ -187,8 +183,7 @@ export default function ViewHazari({ open, onClose, report }) {
                     color="text.secondary"
                     gutterBottom
                   >
-                    {texts.cabinet || "آلمارۍ"}
-
+                    {texts.cabinet || "المارۍ"}
                   </Typography>
                   <Typography variant="body1" fontWeight={500}>
                     {report.cabinetFile?.shelf?.floor?.cabinet?.name || "—"}
@@ -204,7 +199,6 @@ export default function ViewHazari({ open, onClose, report }) {
                     gutterBottom
                   >
                     {texts.floor || "پوړ (Floor)"}
-
                   </Typography>
                   <Typography variant="body1" fontWeight={500}>
                     {report.cabinetFile?.shelf?.floor?.name || "—"}
@@ -220,7 +214,6 @@ export default function ViewHazari({ open, onClose, report }) {
                     gutterBottom
                   >
                     {texts.shelf || "شیلف (Shelf)"}
-
                   </Typography>
                   <Typography variant="body1" fontWeight={500}>
                     {report.cabinetFile?.shelf?.name || "—"}

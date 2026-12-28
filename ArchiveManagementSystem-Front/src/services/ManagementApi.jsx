@@ -29,3 +29,24 @@ export const getAllUsers = async () => {
   const response = await api.get("/admin/getusers");
   return response.data;
 };
+// Admin resets any user's password
+export const adminUpdatePassword = async (userId, newPassword) => {
+  const formData = new URLSearchParams();
+  formData.append("userId", userId);
+  formData.append("newPassword", newPassword);
+  const response = await api.put("/admin/update-password", formData, {
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  });
+  return response.data;
+};
+
+// Logged-in user changes own password
+export const changeMyPassword = async (currentPassword, newPassword) => {
+  const formData = new URLSearchParams();
+  formData.append("currentPassword", currentPassword);
+  formData.append("newPassword", newPassword);
+  const response = await api.post("/auth/change-password", formData, {
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  });
+  return response.data;
+};

@@ -2,19 +2,19 @@
   "page": {
     "shuraAaliResolutions": "مصوبات شورای عالی",
     "newResolution": "مصوبه جدید شورای عالی",
-    "editResolution": "ویرایش مصوبه شورای عالی",
+    "editResolution": "اصلاح مصوبه شورای عالی",
     "viewResolution": "مشاهده مصوبه شورای عالی",
     "newYadasht": "یاداشت جدید شورای عالی",
-    "editYadasht": "ویرایش یاداشت شورای عالی",
+    "editYadasht": "اصلاح یاداشت شورای عالی",
     "viewYadasht": "مشاهده یاداشت شورای عالی",
-    "viewMosawaba":"مشاهده مصوبه شورای عالی",
+    "viewMosawaba": "مشاهده مصوبه شورای عالی",
     "back": "بازگشت"
   },
   "table": {
     "id": "شماره",
     "sendDate": "تاریخ ارسال",
     "subject": "موضوع",
-    "senderRef": "مرجع ارسال‌کننده",
+    "senderRef": " مرسل",
     "title": "عنوان",
     "type": "نوعیت مصوبات",
     "letterNo": "نمبر مکتوب",
@@ -41,7 +41,7 @@
   },
   "actions": {
     "view": "مشاهده",
-    "edit": "ویرایش",
+    "edit": "اصلاح",
     "delete": "حذف",
     "save": "ثبت",
     "saveChanges": "ثبت تغییرات",
@@ -69,14 +69,14 @@
     "deleteWarning": "آیا اطمینان دارید که می‌خواهید این مصوبه را حذف نمایید؟ این عمل قابل بازگشت نمی‌باشد."
   },
 
-    "cabinetAddress": "آدرس آلماری اضافه کنید",
-  "cabinet": "آلماری",
+  "cabinetAddress": "آدرس الماری اضافه کنید",
+  "cabinet": "الماری",
   "floor": "طبقه",
   "shelf": "شیلف",
   "file": "فایل",
   "files": "فایل‌ها",
   "shelfs": "شیلف‌ها",
   "floors": "طبقه‌ها",
-    "rowsPerPage": "تعداد در هر صفحه",
-     "of": "از"
+  "rowsPerPage": "تعداد در هر صفحه",
+  "of": "از"
 }

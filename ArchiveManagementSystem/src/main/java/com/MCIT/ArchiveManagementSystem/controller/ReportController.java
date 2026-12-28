@@ -30,10 +30,11 @@ public class ReportController {
             @RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE) LocalDate dateFrom,
             @RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE) LocalDate dateTo,
             @RequestParam(required = false) String direction,
+            @RequestParam(required = false, defaultValue = "ps") String lang,
             Authentication authentication) {
 
         byte[] excel = reportService.generateArchiveReport(
-                authentication.getName(), dateFrom, dateTo, direction);
+                authentication.getName(), dateFrom, dateTo, direction, lang);
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=archive-report.xlsx")

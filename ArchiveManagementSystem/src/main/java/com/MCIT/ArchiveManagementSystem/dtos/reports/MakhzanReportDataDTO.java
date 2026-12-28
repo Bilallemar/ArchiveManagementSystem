@@ -1,5 +1,6 @@
 package com.MCIT.ArchiveManagementSystem.dtos.reports;
 
+import java.time.LocalDate;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,8 +10,8 @@ import lombok.NoArgsConstructor;
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class MakhzanReportDataDTO {
     private String managementName;
-    private Integer yearFrom;
-    private Integer yearTo;
+    private LocalDate dateFrom;
+    private LocalDate dateTo;
     private String generatedOn;
 
     private long totalReceipts;

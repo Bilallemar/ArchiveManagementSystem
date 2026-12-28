@@ -29,7 +29,15 @@ const LandingPageTexts = (t) => ({
   // Bar Chart
   documentsByMonth: t("documentsByMonth"),
   currentYear: t("currentYear"),
-
+  // Filter
+  chartDateFilter: t("chartDateFilter"),
+  startDate: t("startDate"),
+  endDate: t("endDate"),
+  filter: t("filter"),
+  clear: t("clear"),
+  thisYear: t("thisYear"),
+  thisMonth: t("thisMonth"),
+  noData: t("noData"),
   // Months Array
   months: t("months", { returnObjects: true }),
 });

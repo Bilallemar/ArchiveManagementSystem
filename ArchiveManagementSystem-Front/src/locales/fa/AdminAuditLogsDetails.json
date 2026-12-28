@@ -1,5 +1,5 @@
 {
-  "pageTitle": "لاگ‌های ممیزی برای شناسه رکورد — {{recordId}}",
+  "pageTitle": "گزارش عملکرد سیستم برای کد رکورد — {{recordId}}",
   "backButton": "بازگشت",
 
   "noLogsFound": "هیچ لاگی برای این رکورد یافت نشد.",
@@ -12,7 +12,7 @@
     "action": "عملیات",
     "username": "نام کاربری",
     "tableName": "جدول",
-    "recordId": "شناسه رکورد",
+    "recordId": "کد رکورد",
     "content": "محتوا",
     "timestamp": "زمان"
   },

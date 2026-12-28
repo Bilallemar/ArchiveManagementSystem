@@ -373,3 +373,23 @@
   display: block !important;
   visibility: visible !important;
 }
+
+/* ===== FIX DATE INPUT ICON AND TEXT OVERLAP ===== */
+
+[dir="rtl"] input[type="date"],
+[dir="rtl"] input[type="time"],
+[dir="rtl"] .MuiInputBase-input[type="date"],
+[dir="rtl"] .MuiInputBase-input[type="time"] {
+  direction: ltr !important;
+  text-align: left !important;
+  padding: 14px 40px 14px 14px !important;
+  line-height: normal;
+  box-sizing: border-box;
+}
+
+/* Keep calendar icon in its native position */
+[dir="rtl"] input[type="date"]::-webkit-calendar-picker-indicator,
+[dir="rtl"] input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  margin: 0;
+}

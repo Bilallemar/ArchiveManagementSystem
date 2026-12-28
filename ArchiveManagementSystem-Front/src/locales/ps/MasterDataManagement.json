@@ -3,17 +3,17 @@
 
   "organizations": "ادارې/ ریاستونه",
   "departments": "څانګې/ مدیریتونه",
-  "types": "  دموقعیت ډول",
+  "types": "  کاري موقعیت ",
   "subTypes": "د کارمند ډولونه",
   "docTypes": "د اسنادو ډولونه",
   "locations": "موقعیتونه",
 
-  "cabinetManagement": "د آلماریو مدیریت",
+  "cabinetManagement": "د الماریو مدیریت",
 
   "newOrganization": "نوې اداره",
   "newDepartment": "نوې څانګه",
-  "newType": "نوی ډول",
-  "newSubType": "نوی فرعي ډول",
+  "newType": "نوی کاری موقعیت",
+  "newSubType": "نوی  کارمند",
   "newDocType": "نوی سند ډول",
 
   "name": "نوم",
@@ -26,10 +26,10 @@
   "save": "ذخیره",
   "cancel": "لغوه",
   "edit": "سمون",
-  "delete": "حذف",
+  "delete": "ړنګول",
 
   "id": "ID",
-  "actions": "عملیات",
+  "actions": "کړنې",
   "organization": "اداره",
   "type": "ډول",
 

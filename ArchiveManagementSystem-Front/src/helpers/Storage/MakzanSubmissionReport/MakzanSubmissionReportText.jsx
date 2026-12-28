@@ -74,6 +74,9 @@ const getMakzanSubmissionReportTexts = (t) => {
     detectedFiles: t("detectedFiles"),
     manualUpload: t("manualUpload"),
     readyToUpload: t("readyToUpload"),
+       selectProvince: t("selectProvince"),
+    selectDistrict: t("selectDistrict"),
+    selectDocType: t("selectDocType"),
 
     // Scanner Messages
     noFilesFound: t("noFilesFound"),

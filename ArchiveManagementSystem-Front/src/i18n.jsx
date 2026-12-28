@@ -15,26 +15,28 @@ import psUsers from "./locales/ps/users.json";
 // import psArchiveList from "./locales/ps/Archive/archivelist.json";
 // import psEditArchiveDialog from "./locales/ps/Archive/EditArchiveDialog.json"; // ✅ new
 // import psViewArchive from "./locales/ps/Archive/ViewArchive.json";
+import psAdminAuditLogs from "./locales/ps/AdminAuditLogs.json";
 import psAuditDetails from "./locales/ps/AdminAuditLogsDetails.json";
 import psNasharat from "./locales/ps/Archive/nasharat.json";
 import psCabinetManagement from "./locales/ps/Cabinetmanagement.json";
 import psCreateUserDialog from "./locales/ps/CreateUserDialog.json";
 import psAddHazari from "./locales/ps/Hifziya/HifziyaHazari/AddHazari.json";
+import psMinotMakatib from "./locales/ps/Hifziya/MinotMakatib/MinotMakatib.json";
 import psSawanih from "./locales/ps/Hifziya/Sawanih/sawanih.json";
 import psShuraAaliResolutions from "./locales/ps/Hifziya/ShuraAaliResolution.json";
 import psHifziyaWaradaSadera from "./locales/ps/Hifziya/WaradaSadera/waradaSaderaList.json";
 import psLocationManagement from "./locales/ps/LocationManagement.json";
 import psMasterData from "./locales/ps/MasterDataManagement.json";
 import psSidebarLayout from "./locales/ps/SidebarLayout.json";
+import psMakhzanAnnualReport from "./locales/ps/Storage/MakzanAnnualReport/MakzanAnnualReport.json";
 import psMakzanReceipt from "./locales/ps/Storage/MakzanReceipt/MakzanReceipt.json";
 import psMakzanSubmissionReport from "./locales/ps/Storage/MakzanSubmissionReport/MakzanSubmissionReport.json";
 import psMakhzanWaradaSadera from "./locales/ps/Storage/MakzanWaradaSadera/MakhzanWaradaSadera.json";
 import psBreadcrumbs from "./locales/ps/breadcrumbs.json";
+import psCommon from "./locales/ps/common.json";
 import psManagementUtils from "./locales/ps/managementUtils.json";
-import psMakhzanAnnualReport from "./locales/ps/Storage/MakzanAnnualReport/MakzanAnnualReport.json";
-import psAdminAuditLogs from "./locales/ps/AdminAuditLogs.json";
-import psMinotMakatib from "./locales/ps/Hifziya/MinotMakatib/MinotMakatib.json";
 
+import psReports from "./locales/ps/Reporst.json";
 // ================== Dari ==================
 import faAdminAuditLogs from "./locales/fa/AdminAuditLogs.json";
 import faArchive from "./locales/fa/Archive/archive.json";
@@ -46,11 +48,13 @@ import faNasharat from "./locales/fa/Archive/nasharat.json";
 import faCabinetManagement from "./locales/fa/Cabinetmanagement.json";
 import faCreateUserDialog from "./locales/fa/CreateUserDialog.json";
 import faAddHazari from "./locales/fa/Hifziya/HifziyaHazari/addHazari.json";
+import faMinotMakatib from "./locales/fa/Hifziya/MinotMakatib/MinotMakatib.json";
 import faSawanih from "./locales/fa/Hifziya/Sawanih/sawanih.json";
 import faShuraAaliResolutions from "./locales/fa/Hifziya/ShuraAaliResolution.json";
 import faHifziyaWaradaSadera from "./locales/fa/Hifziya/WaradaSadera/waradaSaderaList.json";
 import faLocationManagement from "./locales/fa/LocationManagement.json";
 import faMasterData from "./locales/fa/MasterDataManagement.json";
+import faReports from "./locales/fa/Reporst.json";
 import faSidebarLayout from "./locales/fa/SidebarLayout.json";
 import faMakhzanAnnualReport from "./locales/fa/Storage/MakzanAnnualReport/MakzanAnnualReport.json";
 import faMakzanReceipt from "./locales/fa/Storage/MakzanReceipt/MakzanReceipt.json";
@@ -59,6 +63,7 @@ import faMakhzanWaradaSadera from "./locales/fa/Storage/MakzanWaradaSadera/Makhz
 import faUserDetails from "./locales/fa/UserDetails.json";
 import faUserProfile from "./locales/fa/UserProfile.json";
 import faBreadcrumbs from "./locales/fa/breadcrumbs.json";
+import faCommon from "./locales/fa/common.json";
 import faForgotPassword from "./locales/fa/forgotPassword.json";
 import faLandingPage from "./locales/fa/landingPage.json";
 import faLogin from "./locales/fa/login.json";
@@ -66,7 +71,6 @@ import faManagementUtils from "./locales/fa/managementUtils.json";
 import faNavbar from "./locales/fa/navbar.json";
 import faUserManagement from "./locales/fa/userManagement.json";
 import faUsers from "./locales/fa/users.json";
-import faMinotMakatib from "./locales/fa/Hifziya/MinotMakatib/MinotMakatib.json";
 // ================== English ==================
 import enAdminAuditLogs from "./locales/en/AdminAuditLogs.json";
 import enArchive from "./locales/en/Archive/archive.json";
@@ -78,11 +82,13 @@ import enNasharat from "./locales/en/Archive/nasharat.json";
 import enCabinetManagement from "./locales/en/Cabinetmanagement.json";
 import enCreateUserDialog from "./locales/en/CreateUserDialog.json";
 import enAddHazari from "./locales/en/Hifziya/HifziyaHazari/addHazari.json";
+import enMinotMakatib from "./locales/en/Hifziya/MinotMakatib/MinotMakatib.json";
 import enSawanih from "./locales/en/Hifziya/Sawanih/sawanih.json";
 import enShuraAaliResolutions from "./locales/en/Hifziya/ShuraAaliResolution.json";
 import enHifziyaWaradaSadera from "./locales/en/Hifziya/WaradaSadera/waradaSaderaList.json";
 import enLocationManagement from "./locales/en/LocationManagement.json";
 import enMasterData from "./locales/en/MasterDataManagement.json";
+import enReports from "./locales/en/Report.json";
 import enSidebarLayout from "./locales/en/SidebarLayout.json";
 import enMakhzanAnnualReport from "./locales/en/Storage/MakzanAnnualReport/MakzanAnnualReport.json";
 import enMakzanReceipt from "./locales/en/Storage/MakzanReceipt/MakzanReceipt.json";
@@ -91,6 +97,7 @@ import enMakhzanWaradaSadera from "./locales/en/Storage/MakzanWaradaSadera/Makhz
 import enUserDetails from "./locales/en/UserDetails.json";
 import enUserProfile from "./locales/en/UserProfile.json";
 import enBreadcrumbs from "./locales/en/breadcrumbs.json";
+import enCommon from "./locales/en/common.json";
 import enForgotPassword from "./locales/en/forgotPassword.json";
 import enLandingPage from "./locales/en/landingPage.json";
 import enLogin from "./locales/en/login.json";
@@ -98,7 +105,6 @@ import enManagementUtils from "./locales/en/managementUtils.json";
 import enNavbar from "./locales/en/navbar.json";
 import enUserManagement from "./locales/en/userManagement.json";
 import enUsers from "./locales/en/users.json";
-import enMinotMakatib from "./locales/en/Hifziya/MinotMakatib/MinotMakatib.json";
 
 console.log("psAdminAuditLogs imported?", !!psAdminAuditLogs);
 console.log(
@@ -138,6 +144,8 @@ i18n.use(initReactI18next).init({
       createUserDialog: psCreateUserDialog,
       nasharat: psNasharat,
       minotMakatib: psMinotMakatib,
+      common: psCommon,
+      reports: psReports,
     },
 
     fa: {
@@ -169,6 +177,8 @@ i18n.use(initReactI18next).init({
       createUserDialog: faCreateUserDialog,
       nasharat: faNasharat,
       minotMakatib: faMinotMakatib,
+      common: faCommon,
+      reports: faReports,
     },
 
     en: {
@@ -200,6 +210,8 @@ i18n.use(initReactI18next).init({
       createUserDialog: enCreateUserDialog,
       nasharat: enNasharat,
       minotMakatib: enMinotMakatib,
+      common: enCommon,
+      reports: enReports,
     },
   },
 
@@ -240,6 +252,8 @@ i18n.use(initReactI18next).init({
     "createUserDialog",
     "nasharat",
     "minotMakatib",
+    "common",
+    "reports",
   ],
 
   defaultNS: "login",

@@ -8,11 +8,23 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import moment from "moment-hijri";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  daysInHijriMonth,
+  HIJRI_MONTH_NAMES_PS,
+  toGregorian,
+  toHijri,
+} from "../utils/hijriCalendar";
 
-// Configure Hijri
-moment.locale("ar-sa");
+function parseHijri(value) {
+  if (!value) return null;
+  const [y, m, d] = value.split("/").map(Number);
+  if (!y || !m || !d) return null;
+  return { year: y, month: m, day: d };
+}
+
+const weekDays = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 
 const HijriDatePicker = ({
   label,
@@ -24,63 +36,58 @@ const HijriDatePicker = ({
   disabled = false,
   fullWidth = true,
 }) => {
+  const { i18n } = useTranslation();
+  const isRtl = i18n.dir() === "rtl";
+
   const [anchorEl, setAnchorEl] = useState(null);
-  const [displayDate, setDisplayDate] = useState(
-    value ? moment(value, "iYYYY/iM/iD") : moment(),
+  const parsedValue = parseHijri(value);
+  const todayHijri = toHijri(new Date());
+  const [displayYear, setDisplayYear] = useState(
+    parsedValue ? parsedValue.year : todayHijri.year,
+  );
+  const [displayMonth, setDisplayMonth] = useState(
+    parsedValue ? parsedValue.month : todayHijri.month,
   );
 
   const handleClick = (event) => {
     if (!disabled) {
+      const current = parseHijri(value) || toHijri(new Date());
+      setDisplayYear(current.year);
+      setDisplayMonth(current.month);
       setAnchorEl(event.currentTarget);
     }
   };
 
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
+  const handleClose = () => setAnchorEl(null);
 
   const handleDateSelect = (day) => {
-    const selectedDate = moment(displayDate).iDate(day);
-    onChange(selectedDate.format("iYYYY/iM/iD"));
+    onChange(`${displayYear}/${displayMonth}/${day}`);
     handleClose();
   };
 
   const handleMonthChange = (direction) => {
-    setDisplayDate(moment(displayDate).add(direction, "iMonth"));
+    let m = displayMonth + direction;
+    let y = displayYear;
+    if (m > 12) {
+      m = 1;
+      y += 1;
+    }
+    if (m < 1) {
+      m = 12;
+      y -= 1;
+    }
+    setDisplayMonth(m);
+    setDisplayYear(y);
   };
 
   const getDaysInMonth = () => {
-    const daysInMonth = displayDate.iDaysInMonth();
-    const firstDayOfMonth = moment(displayDate).iDate(1).day();
+    const total = daysInHijriMonth(displayYear, displayMonth);
+    const firstWeekday = toGregorian(displayYear, displayMonth, 1).getDay();
     const days = [];
-
-    for (let i = 0; i < firstDayOfMonth; i++) {
-      days.push(null);
-    }
-
-    for (let i = 1; i <= daysInMonth; i++) {
-      days.push(i);
-    }
-
+    for (let i = 0; i < firstWeekday; i++) days.push(null);
+    for (let i = 1; i <= total; i++) days.push(i);
     return days;
   };
-
-  const weekDays = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
-
-  const monthNames = [
-    "محرم",
-    "صفر",
-    "ربیع الاول",
-    "ربیع الثانی",
-    "جمادی الاول",
-    "جمادی الثانی",
-    "رجب",
-    "شعبان",
-    "رمضان",
-    "شوال",
-    "ذی القعده",
-    "ذی الحجه",
-  ];
 
   const open = Boolean(anchorEl);
 
@@ -95,6 +102,7 @@ const HijriDatePicker = ({
         helperText={helperText}
         required={required}
         disabled={disabled}
+        InputLabelProps={{ shrink: true }}
         InputProps={{
           readOnly: true,
           endAdornment: (
@@ -102,15 +110,13 @@ const HijriDatePicker = ({
               <CalendarToday />
             </IconButton>
           ),
-          sx: {
-            direction: "rtl",
-          },
+          sx: { direction: isRtl ? "rtl" : "ltr" },
         }}
         placeholder="YYYY/M/D"
         sx={{
           "& .MuiInputBase-input": {
-            textAlign: "right",
-            direction: "rtl",
+            textAlign: isRtl ? "right" : "left",
+            direction: isRtl ? "rtl" : "ltr",
             cursor: "pointer",
           },
         }}
@@ -122,15 +128,14 @@ const HijriDatePicker = ({
         onClose={handleClose}
         anchorOrigin={{
           vertical: "bottom",
-          horizontal: "right",
+          horizontal: isRtl ? "right" : "left",
         }}
         transformOrigin={{
           vertical: "top",
-          horizontal: "right",
+          horizontal: isRtl ? "right" : "left",
         }}
       >
-        <Box sx={{ p: 2, width: 320, direction: "rtl" }}>
-          {/* Header */}
+        <Box sx={{ p: 2, width: 320, direction: isRtl ? "rtl" : "ltr" }}>
           <Box
             sx={{
               display: "flex",
@@ -143,14 +148,13 @@ const HijriDatePicker = ({
               <ChevronLeft />
             </IconButton>
             <Typography variant="h6" sx={{ fontFamily: "Vazirmatn" }}>
-              {monthNames[displayDate.iMonth()]} {displayDate.iYear()}
+              {HIJRI_MONTH_NAMES_PS[displayMonth - 1]} {displayYear}
             </Typography>
             <IconButton onClick={() => handleMonthChange(1)} size="small">
               <ChevronRight />
             </IconButton>
           </Box>
 
-          {/* Week Days */}
           <Grid container spacing={1} sx={{ mb: 1 }}>
             {weekDays.map((day, index) => (
               <Grid item xs={12 / 7} key={index}>
@@ -168,55 +172,46 @@ const HijriDatePicker = ({
             ))}
           </Grid>
 
-          {/* Calendar Days */}
           <Grid container spacing={1}>
-            {getDaysInMonth().map((day, index) => (
-              <Grid item xs={12 / 7} key={index}>
-                {day ? (
-                  <Button
-                    onClick={() => handleDateSelect(day)}
-                    sx={{
-                      minWidth: "auto",
-                      width: "100%",
-                      aspectRatio: "1",
-                      p: 0,
-                      fontSize: "0.875rem",
-                      bgcolor:
-                        value &&
-                        moment(value, "iYYYY/iM/iD").iDate() === day &&
-                        moment(value, "iYYYY/iM/iD").iMonth() ===
-                          displayDate.iMonth()
-                          ? "primary.main"
-                          : "transparent",
-                      color:
-                        value &&
-                        moment(value, "iYYYY/iM/iD").iDate() === day &&
-                        moment(value, "iYYYY/iM/iD").iMonth() ===
-                          displayDate.iMonth()
-                          ? "white"
-                          : "text.primary",
-                      "&:hover": {
-                        bgcolor: "primary.light",
-                        color: "white",
-                      },
-                    }}
-                  >
-                    {day}
-                  </Button>
-                ) : (
-                  <Box sx={{ width: "100%", aspectRatio: "1" }} />
-                )}
-              </Grid>
-            ))}
+            {getDaysInMonth().map((day, index) => {
+              const isSelected =
+                parsedValue &&
+                parsedValue.day === day &&
+                parsedValue.month === displayMonth &&
+                parsedValue.year === displayYear;
+              return (
+                <Grid item xs={12 / 7} key={index}>
+                  {day ? (
+                    <Button
+                      onClick={() => handleDateSelect(day)}
+                      sx={{
+                        minWidth: "auto",
+                        width: "100%",
+                        aspectRatio: "1",
+                        p: 0,
+                        fontSize: "0.875rem",
+                        bgcolor: isSelected ? "primary.main" : "transparent",
+                        color: isSelected ? "white" : "text.primary",
+                        "&:hover": { bgcolor: "primary.light", color: "white" },
+                      }}
+                    >
+                      {day}
+                    </Button>
+                  ) : (
+                    <Box sx={{ width: "100%", aspectRatio: "1" }} />
+                  )}
+                </Grid>
+              );
+            })}
           </Grid>
 
-          {/* Today Button */}
           <Box sx={{ mt: 2, display: "flex", justifyContent: "center" }}>
             <Button
               onClick={() => {
-                const today = moment().format("iYYYY/iM/iD");
-                onChange(today);
-                setDisplayDate(moment());
+                const today = toHijri(new Date());
+                onChange(`${today.year}/${today.month}/${today.day}`);
+                setDisplayYear(today.year);
+                setDisplayMonth(today.month);
                 handleClose();
               }}
               variant="outlined"

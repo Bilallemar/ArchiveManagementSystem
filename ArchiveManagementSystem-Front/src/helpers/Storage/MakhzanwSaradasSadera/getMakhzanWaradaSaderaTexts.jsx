@@ -35,6 +35,7 @@ const getHifziyaWaradaSaderaTexts = (t) => ({
   delete: t("actions.delete"),
   newWareda: t("actions.newWarada"),
   newSadera: t("actions.newSadera"),
+  back: t("actions.back"),
 
   // Delete Dialog
   deleteTitle: t("deleteDialog.title"),

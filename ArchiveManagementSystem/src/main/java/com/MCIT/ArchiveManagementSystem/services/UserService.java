@@ -45,4 +45,5 @@ public interface UserService {
     void enable2FA(Long userId);
 
     void disable2FA(Long userId);
+    void changePassword(Long userId, String currentPassword, String newPassword);
 }

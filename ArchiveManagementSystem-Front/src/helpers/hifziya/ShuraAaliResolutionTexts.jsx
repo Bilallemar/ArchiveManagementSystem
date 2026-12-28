@@ -12,7 +12,7 @@ const getShuraAaliResolutionTexts = (t) => ({
   viewMosawaba: t("page.viewMosawaba"),
   back: t("page.back"),
   filter: t("filter"),
-search: t("search"),
+  search: t("search"),
 
   // ===== Table Columns =====
   id: t("table.id"),
@@ -72,7 +72,7 @@ search: t("search"),
   // ===== Delete Dialog =====
   confirmDelete: t("deleteDialog.confirmDelete"),
   deleteWarning: t("deleteDialog.deleteWarning"),
-    // ===== Cabinet =====
+  // ===== Cabinet =====
   cabinetAddress: t("cabinetAddress"),
   cabinet: t("cabinet"),
   cabinets: t("cabinets"),
@@ -82,8 +82,8 @@ search: t("search"),
   shelves: t("shelves"),
   file: t("file"),
   files: t("files"),
-    rowsPerPage: t("rowsPerPage"),
-of: t("of"),  
+  rowsPerPage: t("rowsPerPage"),
+  of: t("of"),
 });
 
 export default getShuraAaliResolutionTexts;

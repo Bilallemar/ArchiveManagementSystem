@@ -34,6 +34,7 @@ import { useLocation } from "react-router-dom";
 import api from "../../../services/api";
 import { convertHijriToGregorian } from "../../../utils/hijriDateUtils";
 import HijriDatePicker from "../../HijriDatePicker";
+import PageHeader from "../../PageHeader";
 
 export default function AddMakhzanWaradaSadera() {
   const navigate = useNavigate();
@@ -329,19 +330,11 @@ export default function AddMakhzanWaradaSadera() {
   return (
     <Box sx={{ p: 3, maxWidth: 1400, mx: "auto" }}>
       {/* Header */}
-      <Box sx={{ mb: 4, display: "flex", alignItems: "center", gap: 2 }}>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate("/makhzan-warada-sadera")}
-          sx={{ color: "text.secondary" }}
-        >
-          {text.backToList || "Back"}
-        </Button>
-        <Typography variant="h4" fontWeight="bold">
-          {pageTitle}
-        </Typography>
-        {/* ✅ Badge showing وارده or صادره */}
-      </Box>
+      <PageHeader
+        title={pageTitle}
+        backLabel={text.back}
+        onBack={() => navigate("/makhzan-warada-sadera")}
+      />
 
       <Card
         sx={{

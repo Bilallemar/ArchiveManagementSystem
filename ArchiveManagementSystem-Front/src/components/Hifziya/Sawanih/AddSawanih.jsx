@@ -1,4 +1,3 @@
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 import DeleteIcon from "@mui/icons-material/Delete";
 import FolderIcon from "@mui/icons-material/Folder";
@@ -22,6 +21,8 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import PageHeader from "../../PageHeader";
+
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
@@ -218,8 +219,13 @@ export default function AddSawanih() {
 
   return (
     <Box sx={{ p: 3, maxWidth: 1400, mx: "auto" }}>
+      <PageHeader
+        title={recordTypeLabel}
+        backLabel={texts.back}
+        onBack={() => navigate("/sawanih")}
+      />
       {/* Header */}
-      <Box sx={{ mb: 4, display: "flex", alignItems: "center", gap: 2 }}>
+      {/* <Box sx={{ mb: 4, display: "flex", alignItems: "center", gap: 2 }}>
         <Button
           startIcon={<ArrowBackIcon />}
           onClick={() => navigate("/sawanih")}
@@ -230,7 +236,7 @@ export default function AddSawanih() {
         <Typography variant="h4" fontWeight="bold">
           {recordTypeLabel}
         </Typography>
-      </Box>
+      </Box> */}
 
       <Card
         sx={{
@@ -475,7 +481,7 @@ export default function AddSawanih() {
                       onChange={handleInputChange}
                     />
                   </Grid>
-        <Grid item xs={12} sm={6}>
+                  <Grid item xs={12} sm={6}>
                     <TextField
                       fullWidth
                       size="small"
@@ -556,7 +562,7 @@ export default function AddSawanih() {
                       fontWeight="bold"
                       sx={{ mb: 1 }}
                     >
-                      {texts.cabinetAddress || "د آلماري پته"}
+                      {texts.cabinetAddress || "د الماریپته"}
                     </Typography>
                   </Grid>
                   <Grid item xs={12} md={6}>

@@ -28,6 +28,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { toHijri } from "../../../utils/hijriCalendar";
 
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
@@ -48,7 +49,7 @@ export default function EditMakzanSubmissionReportDialog({
   const [formData, setFormData] = useState({
     provinceId: "",
     districtId: "",
-    year: "",
+    year: String(toHijri(new Date()).year),
     docTypeId: "",
     summaryWaseqa: "",
     description: "",
@@ -746,14 +747,15 @@ export default function EditMakzanSubmissionReportDialog({
                       fontWeight="bold"
                       sx={{ mb: 1 }}
                     >
-                                          {texts.cabinetAddress|| "پته کابینه (Cabinet Location)"}
-
+                      {texts.cabinetAddress || "پته کابینه (Cabinet Location)"}
                     </Typography>
                   </Grid>
 
                   <Grid item xs={12} sm={6}>
                     <FormControl fullWidth size="small">
-                      <InputLabel>{texts.cabinet || "کابینه (Cabinet)"}</InputLabel>
+                      <InputLabel>
+                        {texts.cabinet || "کابینه (Cabinet)"}
+                      </InputLabel>
                       <Select
                         value={String(selectedCabinet)}
                         onChange={handleCabinetChange}

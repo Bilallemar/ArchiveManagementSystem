@@ -1,6 +1,6 @@
 {
-  "cabinetManagement": "مدیریت آلماري",
-  "cabinet": "آلماري",
+  "cabinetManagement": "مدیریت الماري",
+  "cabinet": "الماري",
   "floor": "طبقه",
   "shelf": "شیلف",
   "file": "فایل",
@@ -8,20 +8,20 @@
   "shelfs": "شیلف‌ها",
   "floors": "طبقه‌ها",
 
-  "addCabinet": "افزودن آلماري جدید",
-  "editCabinet": "ویرایش آلماري",
-  "deleteCabinet": "حذف آلماري",
+  "addCabinet": "افزودن الماریجدید",
+  "editCabinet": "اصلاح الماري",
+  "deleteCabinet": "حذف الماري",
 
   "addFloor": "افزودن طبقه جدید",
-  "editFloor": "ویرایش طبقه",
+  "editFloor": "اصلاح طبقه",
   "deleteFloor": "حذف طبقه",
 
   "addShelf": "افزودن شیلف جدید",
-  "editShelf": "ویرایش شیلف",
+  "editShelf": "اصلاح شیلف",
   "deleteShelf": "حذف شیلف",
 
   "addFile": "افزودن فایل جدید",
-  "editFile": "ویرایش فایل",
+  "editFile": "اصلاح فایل",
   "deleteFile": "حذف فایل",
 
   "name": "نام",
@@ -33,7 +33,7 @@
   "cancel": "لغو",
   "delete": "حذف",
 
-  "noCabinet": "هیچ آلماريی وجود ندارد — ابتدا اضافه کنید",
+  "noCabinet": "هیچ الماريی وجود ندارد — ابتدا اضافه کنید",
   "noFloor": "هیچ طبقه‌ای وجود ندارد — ابتدا اضافه کنید",
   "noShelf": "هیچ شیلفی وجود ندارد",
   "noFile": "هیچ فایلی وجود ندارد",
@@ -46,7 +46,7 @@
   "deleteError": "خطا در حذف اطلاعات",
 
   "successAdd": "با موفقیت اضافه شد",
-  "successUpdate": "با موفقیت ویرایش شد",
+  "successUpdate": "با موفقیت اصلاح شد",
   "successDelete": "با موفقیت حذف شد",
 
   "clickToExpand": "برای باز کردن کلیک کنید"

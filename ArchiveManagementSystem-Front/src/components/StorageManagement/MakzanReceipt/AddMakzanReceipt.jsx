@@ -32,6 +32,8 @@ import api from "../../../services/api";
 import { createReceipt } from "../../../services/StorageManagement/MakzanReceiptAPI";
 import { convertHijriToGregorian } from "../../../utils/hijriDateUtils";
 import HijriDatePicker from "../../HijriDatePicker";
+import PageHeader from "../../PageHeader";
+
 export default function AddMakzanReceipt() {
   const { t } = useTranslation("makzanReceipt");
   const texts = getMakzanReceiptTexts(t);
@@ -254,18 +256,11 @@ export default function AddMakzanReceipt() {
   return (
     <Box sx={{ p: 3, maxWidth: 1400, mx: "auto" }}>
       {/* Header */}
-      <Box sx={{ mb: 4, display: "flex", alignItems: "center", gap: 2 }}>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate("/makzan-receipts")}
-          sx={{ color: "text.secondary" }}
-        >
-          {texts.back}
-        </Button>
-        <Typography variant="h4" sx={{ fontWeight: "bold" }}>
-          {texts.pageTitle}
-        </Typography>
-      </Box>
+      <PageHeader
+        title={texts.pageTitle}
+        backLabel={texts.back}
+        onBack={() => navigate("/makzan-receipts")}
+      />
       {/* <Box sx={{ mb: 3 }}>
         <PageBreadcrumbs />
       </Box> */}

@@ -1,5 +1,6 @@
 package com.MCIT.ArchiveManagementSystem.services.reports;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Component;
 import com.MCIT.ArchiveManagementSystem.dtos.reports.MakhzanReportDataDTO;
 import com.MCIT.ArchiveManagementSystem.dtos.reports.NarrativeReportDTO;
 import com.MCIT.ArchiveManagementSystem.dtos.reports.NarrativeSectionDTO;
+import com.MCIT.ArchiveManagementSystem.util.HijriDateConverter;
 
 @Component
 public class MakhzanNarrativeReportGenerator {
@@ -15,10 +17,10 @@ public class MakhzanNarrativeReportGenerator {
     private static final String[] EASTERN_DIGITS = { "٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩" };
 
     public NarrativeReportDTO build(MakhzanReportDataDTO data) {
-        String periodLabel = formatPeriod(data.getYearFrom(), data.getYearTo());
+        String periodLabel = formatPeriod(data.getDateFrom(), data.getDateTo());
 
         String introduction = String.format(
-                "گزارش مدیریت عمومی مخزن آمریت آرشیف %s قرار ذیل است.",
+                "راپور مدیریت عمومی مخزن آمریت آرشیف %s قرار ذیل است.",
                 periodLabel);
 
         List<NarrativeSectionDTO> sections = new ArrayList<>();
@@ -33,7 +35,7 @@ public class MakhzanNarrativeReportGenerator {
                 toDigits(data.getGrandTotal()), periodLabel);
 
         return NarrativeReportDTO.builder()
-                .title("گزارش مدیریت عمومی مخزن آمریت آرشیف")
+                .title("راپور مدیریت عمومی مخزن آمریت آرشیف")
                 .periodLabel(periodLabel)
                 .introduction(introduction)
                 .sections(sections)
@@ -93,16 +95,32 @@ public class MakhzanNarrativeReportGenerator {
         return NarrativeSectionDTO.builder().heading("د: راپورهای تسلیمی").body(body).build();
     }
 
-    private String formatPeriod(Integer from, Integer to) {
-        if (from == null && to == null) return "از بابت تمام سال‌های موجود";
-        if (from == null) return "الی سال " + toDigits(to);
-        if (to == null) return "از سال " + toDigits(from) + " به بعد";
-        if (from.equals(to)) return "از بابت سال " + toDigits(from) + " هـ ق";
-        return "از سال " + toDigits(from) + " الی " + toDigits(to) + " هـ ق";
+    private String formatPeriod(LocalDate from, LocalDate to) {
+        if (from == null && to == null)
+            return "از بابت تمام سال‌های موجود";
+        if (from == null)
+            return "الی " + toDigits(dateNum(to));
+        if (to == null)
+            return "از " + toDigits(dateNum(from)) + " به بعد";
+        if (from.equals(to))
+            return "از بابت " + toDigits(dateNum(from)) + " هـ ق";
+        return "از " + toDigits(dateNum(from)) + " الی " + toDigits(dateNum(to)) + " هـ ق";
+    }
+
+    private String dateNum(LocalDate date) {
+        return HijriDateConverter.format(date);
     }
 
     private String toDigits(long n) {
         String s = String.valueOf(n);
+        StringBuilder sb = new StringBuilder();
+        for (char c : s.toCharArray()) {
+            sb.append(Character.isDigit(c) ? EASTERN_DIGITS[c - '0'] : String.valueOf(c));
+        }
+        return sb.toString();
+    }
+
+    private String toDigits(String s) {
         StringBuilder sb = new StringBuilder();
         for (char c : s.toCharArray()) {
             sb.append(Character.isDigit(c) ? EASTERN_DIGITS[c - '0'] : String.valueOf(c));

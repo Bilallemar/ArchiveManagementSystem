@@ -232,7 +232,16 @@ public class UserServiceImpl implements UserService {
         user.setTwoFactorEnabled(false);
         userRepository.save(user);
     }
-
+@Override
+public void changePassword(Long userId, String currentPassword, String newPassword) {
+    User user = userRepository.findById(userId)
+            .orElseThrow(() -> new IllegalArgumentException("User not found"));
+    if (!passwordEncoder.matches(currentPassword, user.getPassword())) {
+        throw new IllegalArgumentException("Current password is incorrect");
+    }
+    user.setPassword(passwordEncoder.encode(newPassword));
+    userRepository.save(user);
+}
 
 }
 

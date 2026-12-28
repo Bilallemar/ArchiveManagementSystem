@@ -22,5 +22,21 @@
   "errorLoadData": "Failed to load data",
   "successAssign": "Management assigned successfully!",
   "errorAssign": "Failed to assign management",
-  "errorSelectManagement": "Please select a management"
+  "errorSelectManagement": "Please select a management",
+
+  "activate": "Activate",
+  "deactivate": "Deactivate",
+  "changePassword": "Change password",
+  "changePasswordFor": "Change password - {{name}}",
+  "newPassword": "New password",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "confirmActivate": "Are you sure you want to activate this user?",
+  "confirmDeactivate": "Are you sure you want to deactivate this user?",
+  "userActivated": "User activated",
+  "userDeactivated": "User deactivated",
+  "passwordMinLength": "Password must be at least 6 characters",
+  "passwordChanged": "Password changed successfully",
+  "errorGeneric": "Something went wrong",
+  "none": "None"
 }

@@ -1,8 +1,7 @@
 package com.MCIT.ArchiveManagementSystem.services.reports;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,6 +26,28 @@ import com.MCIT.ArchiveManagementSystem.repositories.StorageManagementRepo.Makza
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * PERIOD SEMANTICS — read before modifying filters below.
+ *
+ * This report answers "how much work did Makhzan perform during the
+ * selected 3-month period", not "which records are nominally about the
+ * selected year". Two different date sources are used depending on
+ * what each entity actually stores:
+ *
+ *  CATEGORY A — entities with a real business date (MakzanReceipt.letterDate,
+ *  MakhzanWaradaSadera.incommingDate/outgoingDate): filtered directly
+ *  against dateFrom/dateTo. This is the ground truth.
+ *
+ *  CATEGORY B — entities that only store a bare `year` integer
+ *  (MakzanAnnualReport, MakzanSubmissionReport): `year` is NOT used
+ *  for period filtering, because a year alone can't tell you which
+ *  quarter a record belongs to, and using it would put every record
+ *  for that year into every quarter's report. Instead these are
+ *  filtered by `createdDate` (from Auditable), which reflects when
+ *  the management actually registered the record — i.e. the real
+ *  work being measured. `year` is still returned/displayed as a label
+ *  on each row; it is simply not a filter criterion.
+ */
 @Service
 @RequiredArgsConstructor
 public class MakhzanReportService {
@@ -41,36 +62,20 @@ public class MakhzanReportService {
   private final MakhzanExcelReportGenerator excelReportGenerator;
   private final MakhzanNarrativeReportGenerator narrativeReportGenerator;
 
-  private static final DateTimeFormatter[] DATE_FORMATS = {
-      DateTimeFormatter.ofPattern("yyyy-MM-dd"),
-      DateTimeFormatter.ofPattern("yyyy/MM/dd"),
-      DateTimeFormatter.ofPattern("dd-MM-yyyy"),
-      DateTimeFormatter.ofPattern("dd/MM/yyyy"),
-  };
-
-  public MakhzanReportDataDTO buildReportData(String username, Integer yearFrom, Integer yearTo) {
+  public MakhzanReportDataDTO buildReportData(String username, LocalDate dateFrom, LocalDate dateTo) {
     // This endpoint is specifically for the Makhzan report, regardless of
     // which management the requesting user happens to be assigned to.
     Management management = managementRepository.findByManagementName(MAKHZAN_MANAGEMENT_NAME)
         .orElseThrow(() -> new RuntimeException("Makhzan management not found"));
 
-List<MakzanReceipt> receipts = makzanReceiptRepository.findByManagement(management).stream()
-    .filter(r -> matchesYear(
-        r.getLetterDate() != null ? r.getLetterDate().getYear() : null,
-        yearFrom, yearTo))
-    .collect(Collectors.toList());
+    // ---- Category A: real business dates ----
 
-    List<MakzanAnnualReport> annualReports = makzanAnnualReportRepository.findByManagement(management).stream()
-        .filter(r -> matchesYear(r.getYear(), yearFrom, yearTo))
-        .collect(Collectors.toList());
-
-    List<MakzanSubmissionReport> submissionReports = makzanSubmissionReportRepository.findByManagement(management)
-        .stream()
-        .filter(r -> matchesYear(r.getYear(), yearFrom, yearTo))
+    List<MakzanReceipt> receipts = makzanReceiptRepository.findByManagement(management).stream()
+        .filter(r -> matchesDate(r.getLetterDate(), dateFrom, dateTo))
         .collect(Collectors.toList());
 
     List<MakhzanWaradaSadera> waradaSadera = makhzanWaradaSaderaRepository.findByManagement(management).stream()
-        .filter(r -> matchesYear(effectiveYear(r), yearFrom, yearTo))
+        .filter(r -> matchesDate(effectiveDate(r), dateFrom, dateTo))
         .collect(Collectors.toList());
 
     long totalWarada = waradaSadera.stream()
@@ -80,12 +85,23 @@ List<MakzanReceipt> receipts = makzanReceiptRepository.findByManagement(manageme
         .filter(r -> r.getDirection() != null && r.getDirection().toString().toUpperCase().contains("OUTGOING"))
         .count();
 
+    // ---- Category B: year-only entities, filtered by createdDate ----
+
+    List<MakzanAnnualReport> annualReports = makzanAnnualReportRepository.findByManagement(management).stream()
+        .filter(r -> matchesCreatedDate(r.getCreatedDate(), dateFrom, dateTo))
+        .collect(Collectors.toList());
+
+    List<MakzanSubmissionReport> submissionReports = makzanSubmissionReportRepository.findByManagement(management)
+        .stream()
+        .filter(r -> matchesCreatedDate(r.getCreatedDate(), dateFrom, dateTo))
+        .collect(Collectors.toList());
+
     long grandTotal = receipts.size() + annualReports.size() + submissionReports.size() + waradaSadera.size();
 
     return MakhzanReportDataDTO.builder()
         .managementName(management.getManagementName())
-        .yearFrom(yearFrom)
-        .yearTo(yearTo)
+        .dateFrom(dateFrom)
+        .dateTo(dateTo)
         .generatedOn(LocalDate.now().toString())
         .totalReceipts(receipts.size())
         .totalAnnualReports(annualReports.size())
@@ -100,8 +116,8 @@ List<MakzanReceipt> receipts = makzanReceiptRepository.findByManagement(manageme
         .build();
   }
 
-  public byte[] generateExcel(String username, Integer yearFrom, Integer yearTo) {
-    MakhzanReportDataDTO data = buildReportData(username, yearFrom, yearTo);
+  public byte[] generateExcel(String username, LocalDate dateFrom, LocalDate dateTo) {
+    MakhzanReportDataDTO data = buildReportData(username, dateFrom, dateTo);
     NarrativeReportDTO narrative = narrativeReportGenerator.build(data);
     return excelReportGenerator.generate(data, narrative);
   }
@@ -163,31 +179,16 @@ List<MakzanReceipt> receipts = makzanReceiptRepository.findByManagement(manageme
     return r.getIncommingDate() != null ? r.getIncommingDate() : r.getOutgoingDate();
   }
 
-  private Integer effectiveYear(MakhzanWaradaSadera r) {
-    LocalDate date = effectiveDate(r);
-    return date != null ? date.getYear() : null;
-  }
-
-  private Integer parseYear(String dateStr) {
-    if (dateStr == null || dateStr.isBlank())
-      return null;
-    for (DateTimeFormatter fmt : DATE_FORMATS) {
-      try {
-        return LocalDate.parse(dateStr.trim(), fmt).getYear();
-      } catch (DateTimeParseException ignored) {
-        /* try next */ }
-    }
-    return null;
-  }
-
-  private boolean matchesYear(Integer year, Integer from, Integer to) {
-    if (year == null)
-      return from == null && to == null;
-    if (from != null && year < from)
-      return false;
-    if (to != null && year > to)
-      return false;
+  private boolean matchesDate(LocalDate date, LocalDate from, LocalDate to) {
+    if (date == null) return from == null && to == null;
+    if (from != null && date.isBefore(from)) return false;
+    if (to != null && date.isAfter(to)) return false;
     return true;
+  }
+
+  private boolean matchesCreatedDate(LocalDateTime createdDate, LocalDate from, LocalDate to) {
+    if (createdDate == null) return from == null && to == null;
+    return matchesDate(createdDate.toLocalDate(), from, to);
   }
 
   private String cleanText(String text) {

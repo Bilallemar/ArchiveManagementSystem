@@ -34,16 +34,15 @@
 
   "view": "کتل",
   "edit": "سمون",
-  "delete": "حذف",
+  "delete": "ړنګول",
   "save": "ثبت",
   "cancel": "لغوه",
   "close": "تړل",
   "back": "شاته",
 
-  "actions": "اجراآت",
+  "actions": "کړنې",
   "rowsPerPage": "په هر مخ کې قطارونه",
-     "of": "له",
-
+  "of": "له",
 
   "search": "لټون",
   "filter": "فلټر",

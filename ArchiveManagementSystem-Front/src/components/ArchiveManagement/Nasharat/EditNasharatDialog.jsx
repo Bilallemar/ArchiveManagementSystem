@@ -222,7 +222,7 @@ export default function EditNasharatDialog({
                     onChange={handleInputChange}
                   >
                     <MenuItem value="">
-                      <em>{t("selectOrg", "سازمان وټاکئ")}</em>
+                      <em>{t("selectOrg", "اداره وټاکئ")}</em>
                     </MenuItem>
                     {orgs.map((org) => (
                       <MenuItem key={org.id} value={org.id}>
@@ -247,7 +247,7 @@ export default function EditNasharatDialog({
                     onChange={handleInputChange}
                   >
                     <MenuItem value="">
-                      <em>{t("selectOrg", "سازمان وټاکئ")}</em>
+                      <em>{t("selectOrg", "اداره وټاکئ")}</em>
                     </MenuItem>
                     {orgs.map((org) => (
                       <MenuItem key={org.id} value={org.id}>

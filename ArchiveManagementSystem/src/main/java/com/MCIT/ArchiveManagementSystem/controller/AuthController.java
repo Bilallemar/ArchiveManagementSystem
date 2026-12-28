@@ -372,4 +372,20 @@ public class AuthController {
                 user.getCreatedDate(),
                 user.getUpdatedDate());
     }
+
+    @PostMapping("/change-password")
+    public ResponseEntity<?> changePassword(@RequestParam String currentPassword,
+            @RequestParam String newPassword) {
+        if (newPassword == null || newPassword.length() < 6) {
+            return ResponseEntity.badRequest()
+                    .body("Password must be at least 6 characters");
+        }
+        try {
+            Long userId = authUtil.loggedInUserId();
+            userService.changePassword(userId, currentPassword, newPassword);
+            return ResponseEntity.ok("Password changed");
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
 }

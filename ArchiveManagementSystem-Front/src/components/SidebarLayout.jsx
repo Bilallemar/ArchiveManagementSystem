@@ -1,6 +1,8 @@
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { FormControl, MenuItem, Select } from "@mui/material";
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { getCurrentHijriDate } from "../utils/hijriDateUtils";
 
 import {
   AppBar,
@@ -43,6 +45,7 @@ import {
 } from "../utils/managementUtils";
 
 const drawerWidth = 270;
+const HEADER_HEIGHT = 64;
 
 // ── Design tokens ───────────────────────────────────────────────
 const SB_BG = "#ffffff";
@@ -68,7 +71,12 @@ export default function SidebarLayout({ children }) {
   const { pathname } = useLocation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const [currentTime, setCurrentTime] = useState(new Date());
 
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
   const { currentUser, isAdmin, setToken, setCurrentUser, setIsAdmin } =
     useMyContext();
 
@@ -240,8 +248,9 @@ export default function SidebarLayout({ children }) {
       <Box
         onClick={() => navigate("/")}
         sx={{
+          height: HEADER_HEIGHT,
+          boxSizing: "border-box",
           px: 2,
-          py: 2,
           display: "flex",
           alignItems: "center",
           gap: 1.5,
@@ -495,14 +504,18 @@ export default function SidebarLayout({ children }) {
         sx={{
           width: { md: `calc(100% - ${drawerWidth}px)` },
           ml: { md: `${drawerWidth}px` },
-          bgcolor: "background.paper",
+          bgcolor: SB_BG,
           color: "text.primary",
-          boxShadow: "0 1px 4px rgba(0,0,0,0.07)",
-          borderBottom: "1px solid",
-          borderColor: "divider",
+          boxShadow: "none",
+          borderBottom: `1px solid ${SB_DIVIDER}`,
         }}
       >
-        <Toolbar sx={{ justifyContent: "space-between" }}>
+        <Toolbar
+          sx={{
+            minHeight: `${HEADER_HEIGHT}px !important`,
+            justifyContent: "space-between",
+          }}
+        >
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <IconButton
               color="inherit"
@@ -512,14 +525,53 @@ export default function SidebarLayout({ children }) {
             >
               <MenuIcon />
             </IconButton>
-            <Typography variant="h6" sx={{ fontWeight: 600 }}>
+            {/* <Typography variant="h6" sx={{ fontWeight: 600 }}>
               {pathname === "/"
                 ? text.dashboard
                 : navigationItems.find((i) => i.path === pathname)?.label || ""}
-            </Typography>
+            </Typography> */}
           </Box>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            {/* Clock */}
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+                px: 6, // was 1.5 → more horizontal padding
+                minWidth: 140, // new — forces a wider box
+                height: 36,
+                borderRadius: 1,
+                bgcolor: theme.palette.action.hover,
+                border: "1px solid",
+                borderColor: "divider",
+              }}
+            >
+              <AccessTimeIcon sx={{ color: "#2196F3", fontSize: 18 }} />
+              <Box sx={{ textAlign: "center", lineHeight: 1 }}>
+                <Typography
+                  sx={{
+                    fontSize: "0.8rem",
+                    fontWeight: 700,
+                    direction: "ltr",
+                    lineHeight: 1.1,
+                  }}
+                >
+                  {currentTime.toLocaleTimeString("ps-AF", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true,
+                  })}
+                </Typography>
+                <Typography
+                  sx={{ fontSize: "0.6rem", color: "text.secondary" }}
+                >
+                  {getCurrentHijriDate()}
+                </Typography>
+              </Box>
+            </Box>
             <FormControl size="small" variant="outlined" sx={{ minWidth: 90 }}>
               <Select
                 value={i18n.language}
@@ -537,7 +589,7 @@ export default function SidebarLayout({ children }) {
                 <MenuItem value="en">EN</MenuItem>
               </Select>
             </FormControl>
-            <IconButton onClick={(e) => setAnchorEl(e.currentTarget)}>
+            {/* <IconButton onClick={(e) => setAnchorEl(e.currentTarget)}>
               <Avatar
                 sx={{
                   width: 32,
@@ -549,7 +601,7 @@ export default function SidebarLayout({ children }) {
               >
                 {!userAvatar && userInitial}
               </Avatar>
-            </IconButton>
+            </IconButton> */}
           </Box>
         </Toolbar>
       </AppBar>

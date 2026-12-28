@@ -66,7 +66,7 @@ public class ShuraAaliResolutionService {
 
         existing.setSendDate(details.getSendDate());
         existing.setSubject(details.getSubject());
-        existing.setSenderReference(details.getSenderReference());
+        existing.setOrg(details.getOrg());
         existing.setTitle(details.getTitle());
         existing.setResolutionType(details.getResolutionType());
         existing.setLetterNumber(details.getLetterNumber());

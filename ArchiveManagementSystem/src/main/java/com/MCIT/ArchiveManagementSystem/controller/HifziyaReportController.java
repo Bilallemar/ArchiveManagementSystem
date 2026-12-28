@@ -1,5 +1,9 @@
 package com.MCIT.ArchiveManagementSystem.controller;
 
+import java.time.LocalDate;
+
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.format.annotation.DateTimeFormat.ISO;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -22,18 +26,19 @@ public class HifziyaReportController {
 
   @GetMapping("/preview")
   public ResponseEntity<HifziyaReportDataDTO> preview(
-      @RequestParam(required = false) Integer yearFrom,
-      @RequestParam(required = false) Integer yearTo) {
+      @RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE) LocalDate dateFrom,
+      @RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE) LocalDate dateTo) {
 
-    return ResponseEntity.ok(reportService.buildReportData(yearFrom, yearTo));
+    return ResponseEntity.ok(reportService.buildReportData(dateFrom, dateTo));
   }
 
   @GetMapping
   public ResponseEntity<byte[]> download(
-      @RequestParam(required = false) Integer yearFrom,
-      @RequestParam(required = false) Integer yearTo) {
+      @RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE) LocalDate dateFrom,
+      @RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE) LocalDate dateTo,
+      @RequestParam(required = false, defaultValue = "ps") String lang) {
 
-    byte[] excel = reportService.generateExcel(yearFrom, yearTo);
+    byte[] excel = reportService.generateExcel(dateFrom, dateTo, lang);
 
     return ResponseEntity.ok()
         .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=hifziya-report.xlsx")

@@ -6,11 +6,6 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import {
   Box,
   Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
   IconButton,
   Menu,
   MenuItem,
@@ -40,12 +35,17 @@ import {
 import { formatHijriDateForDisplay } from "../../../utils/hijriDateUtils";
 import PageBreadcrumbs from "../../Breadcrumbs/PageBreadcrumbs";
 import Filter from "../../Filter";
+import getCommonTexts from "../../../helpers/getCommonTexts";
+import ConfirmDeleteDialog from "../../ConfirmDeleteDialog";
 import EditArchiveDialog from "./EditArchiveDialog";
 import ViewArchive from "./ViewArchive";
 
 export default function ArchiveList() {
   const { t } = useTranslation("archive");
   const texts = useMemo(() => getArchiveTexts(t), [t]);
+  const { t: tc } = useTranslation("common");
+  const common = useMemo(() => getCommonTexts(tc), [tc]);
+
   const navigate = useNavigate();
 
   const [archives, setArchives] = useState([]);
@@ -363,26 +363,11 @@ export default function ArchiveList() {
         archive={selectedArchive}
         onSuccess={loadArchives}
       />
-      <Dialog
+      <ConfirmDeleteDialog
         open={openDeleteDialog}
         onClose={() => setOpenDeleteDialog(false)}
-      >
-        <DialogTitle>{texts.deleteConfirm || "Confirm Delete"}</DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            {texts.deleteMessage ||
-              "Are you sure you want to delete this document? This action cannot be undone."}
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenDeleteDialog(false)}>
-            {texts.cancel}
-          </Button>
-          <Button onClick={handleDelete} color="error" variant="contained">
-            {texts.delete}
-          </Button>
-        </DialogActions>
-      </Dialog>
+        onConfirm={handleDelete}
+      />
     </Box>
   );
 }

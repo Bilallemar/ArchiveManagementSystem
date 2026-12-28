@@ -1,4 +1,3 @@
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 import DeleteIcon from "@mui/icons-material/Delete";
 import FolderIcon from "@mui/icons-material/Folder";
@@ -29,6 +28,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import getAddHazariTexts from "../../../helpers/hifziya/hazari/AddHazariText";
 import api from "../../../services/api";
 import { createHifziyaHazari } from "../../../services/RepositoryManagement/HifziyaHazariAPI";
+import { toHijri } from "../../../utils/hijriCalendar";
+import PageHeader from "../../PageHeader";
 
 export default function AddHazari() {
   const { t } = useTranslation("addHazari");
@@ -47,7 +48,7 @@ export default function AddHazari() {
     volume: "",
     type: "",
     subType: "",
-    year: "",
+    year: String(toHijri(new Date()).year),
     org: "",
     description: "",
     files: [],
@@ -257,28 +258,13 @@ export default function AddHazari() {
 
   return (
     <Box sx={{ p: 2, maxWidth: 1400, mx: "auto" }}>
-      {/* Header */}
-      <Box sx={{ mb: 4, display: "flex", alignItems: "center", gap: 2 }}>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate("/hifziya-hazari")}
-          sx={{ color: "text.secondary" }}
-        >
-          {text.back || "بیرته"}
-        </Button>
-        <Typography variant="h4" fontWeight="bold">
-          {pageTitle}
-        </Typography>
-      </Box>
-      {/* <Box sx={{ mb: 3 }}>
-        <PageBreadcrumbs />
-      </Box> */}
-      {/* Show current type as info (like direction in Archive) */}
-      {/* <Alert severity="info" sx={{ mb: 4 }} icon={false}>
-        <Typography variant="body1">
-          <strong>{text.recordType || "ډول"}:</strong> {recordTypeLabel}
-        </Typography>
-      </Alert> */}
+      
+      <PageHeader
+        title={pageTitle}
+        backLabel={text.back}
+        onBack={() => navigate("/hifziya-hazari")}
+      />
+
 
       {/* Main Form */}
       <Card elevation={3} sx={{ borderRadius: 2 }}>
@@ -596,7 +582,7 @@ export default function AddHazari() {
                       size="small"
                       name="year"
                       type="number"
-                      label={text.year || "کال"}
+                      label={(text.year || "کال") + " (هجری)"}
                       InputLabelProps={{ shrink: true }}
                       value={formData.year}
                       onChange={handleInputChange}

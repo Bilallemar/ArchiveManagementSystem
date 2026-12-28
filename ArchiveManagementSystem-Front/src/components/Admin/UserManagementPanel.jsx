@@ -1,3 +1,4 @@
+import AddIcon from "@mui/icons-material/Add";
 import {
   Alert,
   Box,
@@ -9,20 +10,20 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  FormControl, // ← ADD
-  InputLabel, // ← ADD
-  MenuItem, // ← ADD
+  FormControl,
+  InputLabel,
+  MenuItem,
   Paper,
-  Select, // ← ADD
+  Select,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
+  TextField,
   Typography,
 } from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
 import moment from "moment";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -48,6 +49,12 @@ const UserManagementPanel = () => {
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+
+  // Admin password reset
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
+  const [passwordUser, setPasswordUser] = useState(null);
+  const [newPassword, setNewPassword] = useState("");
+  const [passwordSaving, setPasswordSaving] = useState(false);
 
   // Load data function
   const loadData = async () => {
@@ -84,10 +91,12 @@ const UserManagementPanel = () => {
   useEffect(() => {
     loadData();
   }, []);
+
   const handleToggleUserStatus = (userId, currentStatus) => {
     setSelectedUser({ userId, currentStatus });
     setConfirmOpen(true);
   };
+
   const handleManagementChange = (userId, managementId) => {
     setSelectedManagements((prev) => ({ ...prev, [userId]: managementId }));
   };
@@ -108,11 +117,11 @@ const UserManagementPanel = () => {
       toast.error(texts.errorAssign);
     }
   };
+
   const confirmToggleUserStatus = async () => {
     if (!selectedUser) return;
 
     const { userId, currentStatus } = selectedUser;
-    const action = currentStatus ? "غیر فعال" : "فعال";
 
     try {
       const formData = new URLSearchParams();
@@ -123,15 +132,56 @@ const UserManagementPanel = () => {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
       });
 
-      toast.success(`کاربر ${action} شو`);
+      toast.success(
+        currentStatus ? texts.userDeactivated : texts.userActivated,
+      );
       loadData();
     } catch (error) {
-      toast.error("ستونزه پېښه شوه");
+      toast.error(texts.errorGeneric);
     } finally {
       setConfirmOpen(false);
       setSelectedUser(null);
     }
   };
+
+  // ---- Admin password reset handlers ----
+  const openPasswordDialog = (user) => {
+    setPasswordUser(user);
+    setNewPassword("");
+    setPasswordDialogOpen(true);
+  };
+
+  const closePasswordDialog = () => {
+    setPasswordDialogOpen(false);
+    setPasswordUser(null);
+    setNewPassword("");
+  };
+
+  const handleAdminUpdatePassword = async () => {
+    if (!newPassword || newPassword.length < 6) {
+      toast.error(texts.passwordMinLength);
+      return;
+    }
+
+    try {
+      setPasswordSaving(true);
+      const formData = new URLSearchParams();
+      formData.append("userId", passwordUser.userId);
+      formData.append("newPassword", newPassword);
+
+      await api.put("/admin/update-password", formData, {
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      });
+
+      toast.success(texts.passwordChanged);
+      closePasswordDialog();
+    } catch (error) {
+      toast.error(texts.errorGeneric);
+    } finally {
+      setPasswordSaving(false);
+    }
+  };
+
   if (loading) {
     return (
       <Box
@@ -172,6 +222,7 @@ const UserManagementPanel = () => {
       <Alert severity="info" sx={{ mb: 3 }}>
         {texts.assignInfo}
       </Alert>
+
       {/* Statistics Cards */}
       {statistics && (
         <Box sx={{ mb: 3, display: "flex", gap: 2, flexWrap: "wrap" }}>
@@ -207,6 +258,7 @@ const UserManagementPanel = () => {
           </Card>
         </Box>
       )}
+
       {/* Users Table */}
       <Card sx={{ boxShadow: 3, borderRadius: 2 }}>
         <TableContainer component={Paper}>
@@ -303,8 +355,12 @@ const UserManagementPanel = () => {
                         </Typography>
                       ) : (
                         <FormControl size="small" sx={{ minWidth: 200 }}>
-                          <InputLabel>{texts.selectManagement}</InputLabel>
+                          <InputLabel id={`mgmt-label-${user.userId}`}>
+                            {texts.selectManagement}
+                          </InputLabel>
                           <Select
+                            labelId={`mgmt-label-${user.userId}`}
+                            label={texts.selectManagement}
                             value={selectedManagements[user.userId] || ""}
                             onChange={(e) =>
                               handleManagementChange(
@@ -314,7 +370,7 @@ const UserManagementPanel = () => {
                             }
                           >
                             <MenuItem value="">
-                              <em>None</em>
+                              <em>{texts.none}</em>
                             </MenuItem>
                             {managements.map((mgmt) => (
                               <MenuItem
@@ -339,7 +395,7 @@ const UserManagementPanel = () => {
                       </Typography>
                     </TableCell>
 
-                    {/* Actions — assign + disable */}
+                    {/* Actions — assign + disable + change password */}
                     <TableCell>
                       {isAdmin ? (
                         <Typography
@@ -375,7 +431,14 @@ const UserManagementPanel = () => {
                               handleToggleUserStatus(user.userId, user.enabled)
                             }
                           >
-                            {user.enabled ? "غیر فعال کول" : "فعال کول"}
+                            {user.enabled ? texts.deactivate : texts.activate}
+                          </Button>
+                          <Button
+                            variant="outlined"
+                            size="small"
+                            onClick={() => openPasswordDialog(user)}
+                          >
+                            {texts.changePassword}
                           </Button>
                         </Box>
                       )}
@@ -387,38 +450,76 @@ const UserManagementPanel = () => {
           </Table>
         </TableContainer>
       </Card>
+
       <CreateUserDialog
         open={createDialogOpen}
         onClose={() => setCreateDialogOpen(false)}
         onSuccess={() => {
           setCreateDialogOpen(false);
-          loadData(); // ← refreshes the user list
+          loadData(); // refreshes the user list
         }}
       />
+
+      {/* Enable / disable confirm dialog */}
       <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)}>
-        <DialogTitle>تایید</DialogTitle>
+        <DialogTitle>{texts.confirm}</DialogTitle>
 
         <DialogContent>
           <Typography>
             {selectedUser &&
-              `ایا تاسو ډاډه یاست چې دا کاربر ${
-                selectedUser.currentStatus ? "غیر فعال" : "فعال"
-              } کړئ؟`}
+              (selectedUser.currentStatus
+                ? texts.confirmDeactivate
+                : texts.confirmActivate)}
           </Typography>
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={() => setConfirmOpen(false)}>لغوه</Button>
+          <Button onClick={() => setConfirmOpen(false)}>{texts.cancel}</Button>
           <Button
             onClick={confirmToggleUserStatus}
             color="error"
             variant="contained"
           >
-            تایید
+            {texts.confirm}
           </Button>
         </DialogActions>
       </Dialog>
-      ;
+
+      {/* Admin change password dialog */}
+      <Dialog
+        open={passwordDialogOpen}
+        onClose={closePasswordDialog}
+        fullWidth
+        maxWidth="xs"
+      >
+        <DialogTitle>
+          {texts.changePasswordFor(passwordUser?.userName)}
+        </DialogTitle>
+        <DialogContent>
+          <TextField
+            fullWidth
+            autoFocus
+            type="password"
+            margin="dense"
+            label={texts.newPassword}
+            autoComplete="new-password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={closePasswordDialog} disabled={passwordSaving}>
+            {texts.cancel}
+          </Button>
+          <Button
+            variant="contained"
+            onClick={handleAdminUpdatePassword}
+            disabled={passwordSaving}
+          >
+            {texts.confirm}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 };

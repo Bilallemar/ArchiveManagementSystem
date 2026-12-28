@@ -3,7 +3,7 @@ export const getUserManagementTexts = (t) => ({
   pageDescription: t("userManagementPageDescription"),
   assignInfo: t(
     "assignInfo",
-    "Assign each user to a management department. Users can only access data from their assigned management. Admins have access to all managements."
+    "Assign each user to a management department. Users can only access data from their assigned management. Admins have access to all managements.",
   ),
   username: t("username"),
   email: t("email"),
@@ -21,19 +21,34 @@ export const getUserManagementTexts = (t) => ({
   unassignedLabel: t("unassignedLabel", "Not Assigned"),
   adminAccessNote: t(
     "adminAccessNote",
-    "Admin has access to all managements. No action needed."
+    "Admin has access to all managements. No action needed.",
   ),
   loading: t("loading"),
   statisticsUsersAssigned: t("statisticsUsersAssigned", "Users assigned"),
   statisticsUnassignedUsers: t(
     "statisticsUnassignedUsers",
-    "Users without management"
+    "Users without management",
   ),
   errorLoadData: t("errorLoadData", "Failed to load data"),
   successAssign: t("successAssign", "Management assigned successfully!"),
   errorAssign: t("errorAssign", "Failed to assign management"),
   errorSelectManagement: t(
     "errorSelectManagement",
-    "Please select a management"
+    "Please select a management",
   ),
+  activate: t("activate"),
+  deactivate: t("deactivate"),
+  changePassword: t("changePassword"),
+  changePasswordFor: (name) => t("changePasswordFor", { name }),
+  newPassword: t("newPassword"),
+  confirm: t("confirm"),
+  cancel: t("cancel"),
+  confirmActivate: t("confirmActivate"),
+  confirmDeactivate: t("confirmDeactivate"),
+  userActivated: t("userActivated"),
+  userDeactivated: t("userDeactivated"),
+  passwordMinLength: t("passwordMinLength"),
+  passwordChanged: t("passwordChanged"),
+  errorGeneric: t("errorGeneric"),
+  none: t("none"),
 });

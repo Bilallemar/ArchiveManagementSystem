@@ -5,8 +5,8 @@
   "last7Days": "۷ روز گذشته",
 
   "makzanReceipts": "رسیدات مخزن",
-  "makzanAnnualReports": "گزارش‌های سالانه مخزن",
-  "makzanSubmissionReports": "گزارش‌های تسلیمی مخزن",
+  "makzanAnnualReports": "راپور‌های سالانه مخزن",
+  "makzanSubmissionReports": "راپور‌های تسلیمی مخزن",
 
   "sessionExpired": "نشست شما منقضی شده است، لطفاً دوباره وارد شوید.",
   "accessDenied": "دسترسی مجاز نیست. لطفاً با ادمین تماس بگیرید.",
@@ -36,5 +36,37 @@
     "جدی",
     "دلو",
     "حوت"
-  ]
+  ],
+
+  "chartDateFilter": "فیلتر تاریخ نمودار",
+  "startDate": "تاریخ شروع",
+  "endDate": "تاریخ پایان",
+  "filter": "فیلتر",
+  "clear": "پاک کردن",
+  "thisYear": "امسال",
+  "thisMonth": "این ماه",
+  "noData": "اطلاعات موجود نیست",
+
+  "dashboardKeys": {
+    "totalArchive": "مجموع آرشیف",
+    "totalHifziya": "مجموع حفظیه",
+    "totalMakhzan": "مجموع مخزن",
+    "totalIncoming": "مجموع واردات",
+    "totalOutgoing": "مجموع صادرات",
+    "totalNasharat": "مجموع نشرات",
+    "archive": "آرشیف",
+    "hifziya": "حفظیه",
+    "makhzan": "مخزن",
+    "incoming": "واردات",
+    "outgoing": "صادرات",
+    "nasharat": "نشرات",
+    "sawanih": "سوانح",
+    "hazari": "حاضری",
+    "waradaSadera": "وارده/صادره",
+    "minotMakatib": "منت مکاتیب",
+    "shuraAali": "قرارهای شورای عالی",
+    "receipts": "رسیدات",
+    "annualReports": "راپور‌های سالانه",
+    "submissionReports": "راپور‌های تسلیمی"
+  }
 }

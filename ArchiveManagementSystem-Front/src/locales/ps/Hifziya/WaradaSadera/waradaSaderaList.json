@@ -10,8 +10,8 @@
     "headers": {
       "no": "د کتاب نمبر",
       "org": "مرسل",
-      "senderOrg": "مرسل علیه",
-      "senderOrgDate": "د مرسل علیه مکتوب نېټه",
+      "senderOrg": "مرسل الیه",
+      "senderOrgDate": "د مرسل الیه مکتوب نېټه",
       "subjectType": "د موضوع ډول",
       "letterNumber": "د مکتوب شمېره",
       "incommingDate": "د وارده مکتوب نېټه",
@@ -19,7 +19,7 @@
       "summary": "د مطلب خلاصه",
       "description": "ملاحظات",
       "direction": "نوعیت",
-      "actions": "عملیات"
+      "actions": "کړنې"
     }
   },
   "filter": {
@@ -27,7 +27,7 @@
     "all": "ټول",
     "incomming": "وارده",
     "outgoing": " صادره",
-    "senderOrg": "مرسل علیه",
+    "senderOrg": "مرسل الیه",
     "bookNumber": "د کتاب شمېره",
     "province": "ولایت",
     "district": "ولسوالي"
@@ -35,17 +35,17 @@
   "actions": {
     "view": "کتل",
     "edit": "سمون",
-    "delete": "حذف",
+    "delete": "ړنګول",
     "newWarada": "نوی وارده",
     "newSadera": "نوی صادره"
   },
   "deleteDialog": {
-    "title": "سند حذف شي؟",
-    "text": "آیا باوري یاست چې دا سند حذف کړئ؟ دا عمل بېرته نه راګرځي.",
+    "title": "سند ړنګول شي؟",
+    "text": "آیا باوري یاست چې دا سند ړنګ کړئ؟ دا عمل بېرته نه راګرځي.",
     "cancel": "لغوه",
-    "confirm": "حذف",
-    "success": "سند په بریالیتوب حذف شو",
-    "error": "د سند حذف ناکام شو"
+    "confirm": "ړنګول",
+    "success": "سند په بریالیتوب ړنګ شو",
+    "error": "د سند ړنګول ناکام شو"
   },
   "scanner": {
     "folderPath": "د سکنر فولډر",
@@ -64,7 +64,7 @@
     "loadError": "د فایل پورته کولو ستونزه"
   },
   "upload": {
-    "manualUpload": "فایل په لاس اضافه کړئ",
+    "manualUpload": "فایل  ضمیمه کړئ",
     "readyToUpload": "د پورته کولو لپاره چمتو",
     "removeAll": "ټول لرې کړئ"
   },
@@ -82,8 +82,8 @@
     "makhzan": "مخزن",
     "no": "د کتاب نمبر",
     "org": "مرسل",
-    "senderOrg": "مرسل علیه",
-    "senderOrgDate": "د مرسل علیه مکتوب نېټه",
+    "senderOrg": "مرسل الیه",
+    "senderOrgDate": "د مرسل الیه مکتوب نېټه",
     "subjectType": "د موضوع ډول",
     "letterNumber": "د مکتوب شمېره",
     "incommingDate": "د وارده نېټه",
@@ -107,8 +107,8 @@
     "title": "د سند تفصیلات",
     "number": "شمېره",
     "organization": "مرسل",
-    "senderOrg": "مرسل علیه",
-    "senderOrgDate": "د مرسل علیه مکتوب نېټه",
+    "senderOrg": "مرسل الیه",
+    "senderOrgDate": "د مرسل الیه مکتوب نېټه",
     "subjectType": "د موضوع ډول",
     "letterNumber": "د مکتوب شمېره",
     "incommingDate": "د وارده نېټه",
@@ -118,8 +118,8 @@
     "noData": "هیڅ سند نه دی ټاکل شوی",
     "close": "بندول"
   },
-  "cabinetAddress": "د آلماري پته اضافه کړئ",
-  "cabinet": "آلماري",
+  "cabinetAddress": "د الماری پته اضافه کړئ",
+  "cabinet": "الماري",
   "floor": "پوړ",
   "shelf": "شیلف",
   "file": "فایل",

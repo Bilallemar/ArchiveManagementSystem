@@ -10,7 +10,7 @@
     "folderTitle": "نتایج اسکن فولدر اسکنر",
     "scanButton": "اسکن",
     "scanning": "در حال اسکن...",
-    "loadFiles": "بارگذاری فایل‌ها",
+    "loadFiles": "آپلود فایل ها",
     "clickToScan": "برای مشاهده نتایج اسکن کلیک نمایید",
     "filesAvailable": "فایل‌ها موجود است",
     "detectedFiles": "فایل‌های شناسایی‌شده",
@@ -18,10 +18,10 @@
     "filesFound": "فایل یافت شد",
     "scanError": "خطا در هنگام اسکن",
     "loadSuccess": "فایل‌ها موفقانه بارگذاری شد",
-    "loadError": "خطا در بارگذاری فایل‌ها"
+    "loadError": "خطا در آپلود فایل ها"
   },
   "upload": {
-    "manualUpload": "یا فایل را به‌صورت دستی بارگذاری نمایید",
+    "manualUpload": "فایل را ضمیمه نمایید",
     "readyToUpload": "آماده بارگذاری",
     "removeAll": "حذف همه"
   },
@@ -41,7 +41,7 @@
   },
   "table": {
     "action": "عمل",
-    "actions": "اجراآت",
+    "actions": "عمل",
     "direction": "نوع"
   },
   "actions": {
@@ -49,7 +49,7 @@
     "save": "ثبت",
     "saving": "در حال ثبت...",
     "view": "مشاهده",
-    "edit": "ویرایش",
+    "edit": "اصلاح",
     "delete": "حذف",
     "confirm": "تأیید"
   },
@@ -61,24 +61,23 @@
     "createError": "خطا در ثبت معلومات",
     "deleteSuccess": "حاضری موفقانه حذف شد",
     "deleteError": "خطا در هنگام حذف",
-    "updateSuccess": "حاضری موفقانه ویرایش شد",
-    "updateError": "خطا در هنگام ویرایش",
+    "updateSuccess": "حاضری موفقانه اصلاح شد",
+    "updateError": "خطا در هنگام اصلاح",
     "noDataFound": "هیچ معلومات حاضری یافت نشد",
     "remarksPlaceholder": "ملاحظات را درج نمایید..."
-   
   },
   "deleteDialog": {
     "title": "حذف حاضری؟",
     "text": "آیا مطمئن هستید که این حاضری حذف گردد؟ این عمل قابل بازگشت نمی‌باشد."
   },
-  "cabinetAddress": "آدرس آلماری اضافه کنید",
-  "cabinet": "آلماری",
+  "cabinetAddress": "آدرس الماری اضافه کنید",
+  "cabinet": "الماری",
   "floor": "طبقه",
   "shelf": "شیلف",
   "file": "فایل",
   "files": "فایل‌ها",
   "shelfs": "شیلف‌ها",
   "floors": "طبقه‌ها",
-     "rowsPerPage": "تعداد در هر صفحه",
-     "of": "از"
+  "rowsPerPage": "تعداد در هر صفحه",
+  "of": "از"
 }

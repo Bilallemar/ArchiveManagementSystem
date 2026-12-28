@@ -1,115 +1,218 @@
+import ArchiveIcon from "@mui/icons-material/Archive";
+import DateRangeIcon from "@mui/icons-material/DateRange";
+import DescriptionIcon from "@mui/icons-material/Description";
+import EventNoteIcon from "@mui/icons-material/EventNote";
+import FolderIcon from "@mui/icons-material/Folder";
+import LocalShippingIcon from "@mui/icons-material/LocalShipping";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import SearchIcon from "@mui/icons-material/Search";
+import StorageIcon from "@mui/icons-material/Storage";
 import TrendingDownIcon from "@mui/icons-material/TrendingDown";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import {
   Alert,
   Box,
+  Button,
   Card,
   CircularProgress,
   Grid,
   Typography,
   useTheme,
 } from "@mui/material";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import LandingPageTexts from "../helpers/LandingPageTexts";
 import api from "../services/api";
 import {
+  convertHijriToGregorian,
   getCurrentHijriDate,
   getHijriMonthName,
-  getHijriYear,
 } from "../utils/hijriDateUtils";
 import { hasManagement, isAdmin } from "../utils/managementUtils";
+import HijriDatePicker from "./HijriDatePicker";
+
+const FIELD_HEIGHT = 52;
+
+function hexToRgba(hex, alpha) {
+  const h = hex.replace("#", "");
+  const r = parseInt(h.substring(0, 2), 16);
+  const g = parseInt(h.substring(2, 4), 16);
+  const b = parseInt(h.substring(4, 6), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+// Backend sends stable keys in card.title, so the icon is chosen by key.
+const CARD_ICONS = {
+  totalArchive: ArchiveIcon,
+  totalHifziya: FolderIcon,
+  totalMakhzan: StorageIcon,
+  totalIncoming: MailOutlineIcon,
+  totalOutgoing: LocalShippingIcon,
+  totalNasharat: DescriptionIcon,
+  sawanih: DescriptionIcon,
+  hazari: EventNoteIcon,
+  waradaSadera: LocalShippingIcon,
+  minotMakatib: DescriptionIcon,
+  shuraAali: ArchiveIcon,
+  receipts: DescriptionIcon,
+  annualReports: DateRangeIcon,
+  submissionReports: StorageIcon,
+};
+
+const getCardIcon = (key) => CARD_ICONS[key] || DescriptionIcon;
 
 export default function LandingPage() {
   const { t } = useTranslation("landingPage");
   const text = useMemo(() => LandingPageTexts(t), [t]);
+
+  // Translates a key sent by the backend (card title, series label, pie label).
+  const tk = useCallback(
+    (key) => t(`dashboardKeys.${key}`, { defaultValue: key }),
+    [t],
+  );
+
   const theme = useTheme();
   const userIsAdmin = isAdmin();
   const userHasManagement = hasManagement();
 
   const [chartData, setChartData] = useState({
     months: [],
-    fileData: [],
-    waradaData: [],
-    saderaData: [],
-    totalArchive: 0,
-    totalHifziya: 0,
-    totalMakhzan: 0,
-    totalDocuments: 0,
-    totalWarada: 0,
-    totalSadera: 0,
-    totalSawanih: 0,
-    totalHifziyaHazari: 0,
-    totalHifziyaWaradaSadera: 0,
-    totalMakzanReceipt: 0,
-    totalAnnualReport: 0,
-    totalSubmissionReport: 0,
-    totalFile: 0,
-    weeklyData: { sender: 0, recipient: 0, file: 0 },
+    cards: [],
+    chartSeries: [],
+    pieSegments: [],
   });
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [hijriMonthly, setHijriMonthly] = useState(null);
-  // Get management ID from localStorage
-  const managementId = useMemo(() => {
-    try {
-      const stored = localStorage.getItem("USER_MANAGEMENT");
-      if (stored) return Number(JSON.parse(stored)?.managementId);
-    } catch {
-      return null;
-    }
-    return null;
-  }, []);
-  // ✅ Get current Hijri year
+
+  const [filterDateFrom, setFilterDateFrom] = useState("");
+  const [filterDateTo, setFilterDateTo] = useState("");
+  const [appliedRange, setAppliedRange] = useState(null);
+  const [filtering, setFiltering] = useState(false);
+
   const currentHijriYear = useMemo(() => {
     try {
-      // getCurrentHijriDate() returns "1447/3/9" → split and take first part
       return getCurrentHijriDate().split("/")[0];
     } catch {
       return new Date().getFullYear();
     }
   }, []);
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const res = await api.get("/dashboard/stats");
-        setChartData(res.data);
 
-        if (userIsAdmin) {
-          const hijriRes = await api.get("/dashboard/hijri-monthly");
-          setHijriMonthly(hijriRes.data);
-        }
-      } catch (err) {
-        console.error("Dashboard load error:", err);
-        if (err.response?.status === 401)
-          setError(text.sessionExpired || "جلسه ختمه شوه");
-        else if (err.response?.status === 403)
-          setError(text.accessDenied || "اجازه نشته");
-        else setError(text.dashboardLoadError || "د ډیشبورډ معلومات لوډ نشول");
-      } finally {
-        setLoading(false);
+  const loadData = async (gregorianDateFrom, gregorianDateTo) => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const params = {};
+      if (gregorianDateFrom && gregorianDateTo) {
+        params.dateFrom = gregorianDateFrom;
+        params.dateTo = gregorianDateTo;
       }
-    };
+
+      const res = await api.get("/dashboard/stats", { params });
+      setChartData(res.data);
+
+      if (userIsAdmin) {
+        const hijriRes = await api.get("/dashboard/hijri-monthly", { params });
+        setHijriMonthly(hijriRes.data);
+      }
+    } catch (err) {
+      console.error("Dashboard load error:", err);
+      if (err.response?.status === 401) setError(text.sessionExpired);
+      else if (err.response?.status === 403) setError(text.accessDenied);
+      else setError(text.dashboardLoadError);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
     loadData();
   }, [userIsAdmin]);
 
-  // Admin uses the dedicated Hijri-monthly endpoint's 12 fixed month names.
-  // Other roles keep the existing Gregorian→Hijri conversion of chartData.months.
-  const hijriMonths = useMemo(() => {
+  const handleApplyFilter = async () => {
+    if (!filterDateFrom || !filterDateTo) return;
+    setFiltering(true);
+    const gFrom = convertHijriToGregorian(filterDateFrom);
+    const gTo = convertHijriToGregorian(filterDateTo);
+    await loadData(gFrom, gTo);
+    setAppliedRange({ from: filterDateFrom, to: filterDateTo });
+    setFiltering(false);
+  };
+
+  const handleClearFilter = async () => {
+    setFilterDateFrom("");
+    setFilterDateTo("");
+    setAppliedRange(null);
+    setFiltering(true);
+    await loadData();
+    setFiltering(false);
+  };
+
+  // Admin: bar chart months come from the dedicated Hijri endpoint.
+  // Managers: months are YYYY-MM strings from chartData, converted to Hijri month names.
+  const chartMonths = useMemo(() => {
     if (userIsAdmin) {
       return hijriMonthly?.months || [];
     }
-    return (chartData.months || []).map((ym) => {
-      if (/^\d{4}$/.test(ym)) {
-        return String(getHijriYear(ym));
-      }
-      return getHijriMonthName(ym + "-01") || ym;
-    });
+    return (chartData.months || []).map(
+      (ym) => getHijriMonthName(ym + "-01") || ym,
+    );
   }, [chartData.months, userIsAdmin, hijriMonthly]);
-  // ── Mini Sparkline ──────────────────────────────
+
+  // Admin's bars come from hijriMonthly; managers' bars come directly from chartData.chartSeries.
+  const chartBars = useMemo(() => {
+    if (userIsAdmin) {
+      if (!hijriMonthly) return [];
+      return [
+        {
+          data: hijriMonthly.archiveData,
+          color: "#3B82F6",
+          label: tk("archive"),
+        },
+        {
+          data: hijriMonthly.hifziyaData,
+          color: "#10B981",
+          label: tk("hifziya"),
+        },
+        {
+          data: hijriMonthly.makhzanData,
+          color: "#F59E0B",
+          label: tk("makhzan"),
+        },
+      ];
+    }
+    return (chartData.chartSeries || []).map((s) => ({
+      data: s.data,
+      color: s.color,
+      label: tk(s.label),
+    }));
+  }, [userIsAdmin, hijriMonthly, chartData.chartSeries, tk]);
+
+  const allBarValues = chartBars.flatMap((b) => b.data || []);
+  const maxBarValue = Math.max(...allBarValues, 1);
+  const yAxisSteps = [
+    maxBarValue,
+    Math.round(maxBarValue * 0.75),
+    Math.round(maxBarValue * 0.5),
+    Math.round(maxBarValue * 0.25),
+    0,
+  ];
+
+  const donutSegments = chartData.pieSegments || [];
+  const totalDonut = donutSegments.reduce((sum, s) => sum + s.value, 0);
+  const showDonut = totalDonut > 0;
+  const circumference = 471;
+  let runningOffset = 0;
+  const donutArcs = donutSegments.map((seg) => {
+    const fraction = totalDonut > 0 ? seg.value / totalDonut : 0;
+    const dash = fraction * circumference;
+    const offset = -runningOffset;
+    runningOffset += dash;
+    return { ...seg, dash, offset };
+  });
+
   const MiniSparkline = ({ data, color }) => {
     if (!data || data.length < 2) return null;
     const max = Math.max(...data);
@@ -138,318 +241,6 @@ export default function LandingPage() {
     );
   };
 
-  // ── Stat Cards per role ─────────────────────────
-  let statCards = [];
-
-  if (userIsAdmin) {
-    // ADMIN: Archive / Hifziya / Makhzan
-    statCards = [
-      {
-        title: text.totalArchive || "ټول آرشیف",
-        value: chartData.totalArchive || 0,
-        weeklyValue: chartData.weeklyData?.file || 0,
-        color: "#8B5CF6",
-        lightBg: "rgba(139,92,246,0.08)",
-        sparklineData: chartData.fileData?.slice(-7) || [],
-      },
-      {
-        title: text.totalHifziya || "ټول حفظیه",
-        value: chartData.totalHifziya || 0,
-        weeklyValue: 0,
-        color: "#FFAB00",
-        lightBg: "rgba(255,171,0,0.08)",
-        sparklineData: chartData.fileData?.slice(-7) || [],
-      },
-      {
-        title: text.totalMakhzan || "ټول مخزن",
-        value: chartData.totalMakhzan || 0,
-        weeklyValue: 0,
-        color: "#FF5630",
-        lightBg: "rgba(255,86,48,0.08)",
-        sparklineData: chartData.fileData?.slice(-7) || [],
-      },
-    ];
-  } else if (managementId === 1) {
-    // ARCHIVE MANAGER: Incoming / Outgoing / This month
-    statCards = [
-      {
-        title: text.totalWarada || "ټول واردات (Incoming)",
-        value: chartData.totalWarada || 0,
-        weeklyValue: chartData.weeklyData?.file || 0,
-        color: "#00B8D9",
-        lightBg: "rgba(0,184,217,0.08)",
-        sparklineData: chartData.waradaData?.slice(-7) || [],
-      },
-      {
-        title: text.totalSadera || "ټول صادرات (Outgoing)",
-        value: chartData.totalSadera || 0,
-        weeklyValue: 0,
-        color: "#FF5630",
-        lightBg: "rgba(255,86,48,0.08)",
-        sparklineData: chartData.saderaData?.slice(-7) || [],
-      },
-      {
-        title: text.thisMonth || "دې میاشت اسناد",
-        value: chartData.weeklyData?.file || 0,
-        weeklyValue: chartData.weeklyData?.file || 0,
-        color: "#00A76F",
-        lightBg: "rgba(0,167,111,0.08)",
-        sparklineData: chartData.fileData?.slice(-7) || [],
-      },
-    ];
-  } else if (managementId === 2) {
-    statCards = [
-      {
-        title: text.totalSawanih || "سوانح",
-        value: chartData.totalSawanih || 0,
-        weeklyValue: chartData.weeklyData?.file || 0,
-        color: "#8B5CF6",
-        lightBg: "rgba(139,92,246,0.08)",
-        sparklineData: chartData.waradaData?.slice(-7) || [],
-        showYear: false, // ✅ Sawanih has dates → show month
-      },
-      {
-        title: text.totalHazari || "حضاری",
-        value: chartData.totalHifziyaHazari || 0,
-        weeklyValue: 0,
-        color: "#FFAB00",
-        lightBg: "rgba(255,171,0,0.08)",
-        sparklineData: chartData.saderaData?.slice(-7) || [],
-        showYear: true, // ✅ Hazari has years → show year
-      },
-      {
-        title: text.totalIndraj || "انداج",
-        value: chartData.totalHifziyaWaradaSadera || 0,
-        weeklyValue: 0,
-        color: "#00B8D9",
-        lightBg: "rgba(0,184,217,0.08)",
-        sparklineData: chartData.fileData?.slice(-7) || [],
-        showYear: true, // ✅ Indraj has years → show year
-      },
-    ];
-  } else if (managementId === 3) {
-    // MAKHZAN MANAGER: Receipt / Annual / Submission
-    statCards = [
-      {
-        title: text.totalMakzanReceipt || "رسیدونه",
-        value: chartData.totalMakzanReceipt || 0,
-        weeklyValue: chartData.weeklyData?.file || 0,
-        color: "#FF5630",
-        lightBg: "rgba(255,86,48,0.08)",
-        sparklineData: chartData.waradaData?.slice(-7) || [],
-      },
-      {
-        title: text.totalAnnualReport || "کلني راپورونه",
-        value: chartData.totalAnnualReport || 0,
-        weeklyValue: 0,
-        color: "#1890FF",
-        lightBg: "rgba(24,144,255,0.08)",
-        sparklineData: chartData.saderaData?.slice(-7) || [],
-      },
-      {
-        title: text.totalSubmissionReport || "تسلیمي راپورونه",
-        value: chartData.totalSubmissionReport || 0,
-        weeklyValue: 0,
-        color: "#7635DC",
-        lightBg: "rgba(118,53,220,0.08)",
-        sparklineData: chartData.fileData?.slice(-7) || [],
-      },
-    ];
-  } else {
-    // Fallback for unassigned users
-    statCards = [
-      {
-        title: text.totalFiles || "ټول اسناد",
-        value: chartData.totalFile || 0,
-        weeklyValue: chartData.weeklyData?.file || 0,
-        color: "#00B8D9",
-        lightBg: "rgba(0,184,217,0.08)",
-        sparklineData: chartData.fileData?.slice(-7) || [],
-      },
-    ];
-  }
-
-  // ── Chart bars per role ─────────────────────────
-  const displayWarada =
-    chartData.waradaData?.length > 0 ? chartData.waradaData : [];
-  const displaySadera =
-    chartData.saderaData?.length > 0 ? chartData.saderaData : [];
-  const displayFile = chartData.fileData?.length > 0 ? chartData.fileData : [];
-
-  const getChartBars = () => {
-    if (userIsAdmin) {
-      if (!hijriMonthly) return [];
-      return [
-        {
-          data: hijriMonthly.archiveData,
-          color: "#3B82F6", // blue
-          label: text.totalArchive || "آرشیف",
-        },
-        {
-          data: hijriMonthly.hifziyaData,
-          color: "#10B981", // green
-          label: text.totalHifziya || "حفظیه",
-        },
-        {
-          data: hijriMonthly.makhzanData,
-          color: "#F59E0B", // orange
-          label: text.totalMakhzan || "مخزن",
-        },
-      ];
-    }
-    if (managementId === 1) {
-      return [
-        {
-          data: displayWarada,
-          color: "#00B8D9",
-          label: text.totalWarada || "واردات (Incoming)",
-        },
-        {
-          data: displaySadera,
-          color: "#FF5630",
-          label: text.totalSadera || "صادرات (Outgoing)",
-        },
-      ];
-    }
-    if (managementId === 2) {
-      return [
-        {
-          data: displayWarada,
-          color: "#FFAB00",
-          label: text.totalHazari || "حضاری",
-        },
-        {
-          data: displaySadera,
-          color: "#00B8D9",
-          label: text.totalIndraj || "انداج",
-        },
-      ];
-    }
-    if (managementId === 3) {
-      return [
-        {
-          data: displayWarada,
-          color: "#FF5630",
-          label: text.totalMakzanReceipt || "رسیدونه",
-        },
-        // {
-        //   data: displaySadera,
-        //   color: "#1890FF",
-        //   label: text.totalAnnualReport || "کلني راپورونه",
-        // },
-        // {
-        //   data: displayFile,
-        //   color: "#7635DC",
-        //   label: text.totalSubmissionReport || "تسلیمي راپورونه",
-        // },
-      ];
-    }
-    return [
-      {
-        data: displayFile,
-        color: "#00B8D9",
-        label: text.totalFiles || "ټول اسناد",
-      },
-    ];
-  };
-  const chartBars = getChartBars();
-
-  const allBarValues = chartBars.flatMap((b) => b.data);
-  const maxBarValue = Math.max(...allBarValues, 1);
-  const yAxisSteps = [
-    maxBarValue,
-    Math.round(maxBarValue * 0.75),
-    Math.round(maxBarValue * 0.5),
-    Math.round(maxBarValue * 0.25),
-    0,
-  ];
-
-  // ── Donut (admin only) ──────────────────────────
-  // Build donut segments based on role
-  let donutSegments = [];
-
-  if (userIsAdmin) {
-    donutSegments = [
-      {
-        color: "#8B5CF6",
-        label: text.totalArchive || "آرشیف",
-        value: chartData.totalArchive || 0,
-      },
-      {
-        color: "#FFAB00",
-        label: text.totalHifziya || "حفظیه",
-        value: chartData.totalHifziya || 0,
-      },
-      {
-        color: "#FF5630",
-        label: text.totalMakhzan || "مخزن",
-        value: chartData.totalMakhzan || 0,
-      },
-    ];
-  } else if (managementId === 1) {
-    donutSegments = [
-      {
-        color: "#00B8D9",
-        label: text.totalWarada || "واردات",
-        value: chartData.totalWarada || 0,
-      },
-      {
-        color: "#FF5630",
-        label: text.totalSadera || "صادرات",
-        value: chartData.totalSadera || 0,
-      },
-    ];
-  } else if (managementId === 2) {
-    donutSegments = [
-      {
-        color: "#8B5CF6",
-        label: text.totalSawanih || "سوانح",
-        value: chartData.totalSawanih || 0,
-      },
-      {
-        color: "#FFAB00",
-        label: text.totalHazari || "حضاری",
-        value: chartData.totalHifziyaHazari || 0,
-      },
-      {
-        color: "#00B8D9",
-        label: text.totalIndraj || "انداج",
-        value: chartData.totalHifziyaWaradaSadera || 0,
-      },
-    ];
-  } else if (managementId === 3) {
-    donutSegments = [
-      {
-        color: "#FF5630",
-        label: text.totalMakzanReceipt || "رسیدونه",
-        value: chartData.totalMakzanReceipt || 0,
-      },
-      {
-        color: "#1890FF",
-        label: text.totalAnnualReport || "کلني راپورونه",
-        value: chartData.totalAnnualReport || 0,
-      },
-      {
-        color: "#7635DC",
-        label: text.totalSubmissionReport || "تسلیمي راپورونه",
-        value: chartData.totalSubmissionReport || 0,
-      },
-    ];
-  }
-
-  const totalDonut = donutSegments.reduce((sum, s) => sum + s.value, 0);
-  const showDonut = totalDonut > 0;
-  const circumference = 471;
-  let runningOffset = 0;
-  const donutArcs = donutSegments.map((seg) => {
-    const fraction = totalDonut > 0 ? seg.value / totalDonut : 0;
-    const dash = fraction * circumference;
-    const offset = -runningOffset;
-    runningOffset += dash;
-    return { ...seg, dash, offset };
-  });
-
-  // ── Render ──────────────────────────────────────
   if (loading) {
     return (
       <Box
@@ -490,11 +281,13 @@ export default function LandingPage() {
         }}
       >
         <Alert severity="warning" sx={{ borderRadius: 2 }}>
-          {text.noManagementAssigned || "هیڅ اداره درته ټاکل شوې نده"}
+          {text.noManagementAssigned}
         </Alert>
       </Box>
     );
   }
+
+  const cards = chartData.cards || [];
 
   return (
     <Box
@@ -503,18 +296,123 @@ export default function LandingPage() {
         bgcolor: theme.palette.background.default,
         p: { xs: 2, sm: 3, md: 4 },
       }}
+      dir="rtl"
     >
       <Box sx={{ maxWidth: "1400px", mx: "auto" }}>
+        {/* ── DATE RANGE FILTER ── */}
+        <Card
+          sx={{
+            bgcolor: theme.palette.background.paper,
+            borderRadius: 4,
+            p: 3,
+            mb: 3,
+            boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
+            border: `1px solid ${theme.palette.divider}`,
+          }}
+        >
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
+            <DateRangeIcon
+              sx={{ color: theme.palette.text.secondary, fontSize: 20 }}
+            />
+            <Typography sx={{ fontSize: "0.95rem", fontWeight: 600 }}>
+              {text.chartDateFilter}
+            </Typography>
+          </Box>
+          <Grid container spacing={2} alignItems="center">
+            {/* Start date */}
+            <Grid item xs={12} sm={6} md={3}>
+              <HijriDatePicker
+                fullWidth
+                size="small"
+                name="filterDateFrom"
+                type="date"
+                InputLabelProps={{ shrink: true }}
+                label={text.startDate}
+                value={filterDateFrom}
+                onChange={setFilterDateFrom}
+              />
+            </Grid>
+
+            {/* End date */}
+            <Grid item xs={12} sm={6} md={3}>
+              <HijriDatePicker
+                fullWidth
+                size="small"
+                name="filterDateTo"
+                type="date"
+                InputLabelProps={{ shrink: true }}
+                label={text.endDate}
+                value={filterDateTo}
+                onChange={setFilterDateTo}
+              />
+            </Grid>
+
+            {/* Filter */}
+            <Grid item xs={12} sm={6} md={3}>
+              <Button
+                variant="contained"
+                fullWidth
+                startIcon={
+                  filtering ? (
+                    <CircularProgress size={16} color="inherit" />
+                  ) : (
+                    <SearchIcon />
+                  )
+                }
+                onClick={handleApplyFilter}
+                disabled={filtering || !filterDateFrom || !filterDateTo}
+                sx={{
+                  height: FIELD_HEIGHT,
+                  bgcolor: "#2196F3",
+                  "&:hover": { bgcolor: "#1e88e5" },
+                }}
+              >
+                {text.filter}
+              </Button>
+            </Grid>
+
+            {/* Clear */}
+            <Grid item xs={12} sm={6} md={3}>
+              <Button
+                variant="outlined"
+                fullWidth
+                onClick={handleClearFilter}
+                disabled={filtering || !appliedRange}
+                sx={{
+                  height: FIELD_HEIGHT,
+                }}
+              >
+                {text.clear}
+              </Button>
+            </Grid>
+          </Grid>
+        </Card>
+
         {/* ── STAT CARDS ── */}
         <Grid container spacing={3} sx={{ mb: 3 }}>
-          {statCards.map((card, idx) => {
+          {cards.map((card, idx) => {
             const pct =
               card.value > 0
                 ? ((card.weeklyValue / card.value) * 100).toFixed(1)
                 : "0.0";
+
             const isPos = card.weeklyValue > 0;
+            const CardIcon = getCardIcon(card.title);
             return (
-              <Grid item xs={12} md={4} key={idx}>
+              <Grid
+                item
+                xs={12}
+                md={
+                  cards.length <= 3
+                    ? 4
+                    : cards.length === 4
+                      ? 3
+                      : cards.length === 5
+                        ? 2.4
+                        : 4
+                }
+                key={idx}
+              >
                 <Card
                   sx={{
                     bgcolor: theme.palette.background.paper,
@@ -540,7 +438,7 @@ export default function LandingPage() {
                           mb: 1,
                         }}
                       >
-                        {card.title}
+                        {tk(card.title)}
                       </Typography>
                       <Typography
                         sx={{
@@ -583,9 +481,7 @@ export default function LandingPage() {
                             ml: 0.5,
                           }}
                         >
-                          {card.showYear
-                            ? text.thisYear || "دې کال"
-                            : text.thisMonth || "دې میاشت"}
+                          {card.showYear ? text.thisYear : text.thisMonth}
                         </Typography>
                       </Box>
                     </Box>
@@ -593,16 +489,19 @@ export default function LandingPage() {
                       sx={{
                         width: 64,
                         height: 64,
-                        bgcolor: card.lightBg,
+                        bgcolor: hexToRgba(card.color, 0.08),
                         borderRadius: "50%",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
+                        flexShrink: 0,
                       }}
                     >
-                      <MiniSparkline
-                        data={card.sparklineData}
-                        color={card.color}
+                      <CardIcon
+                        sx={{
+                          fontSize: 32,
+                          color: card.color,
+                        }}
                       />
                     </Box>
                   </Box>
@@ -614,7 +513,6 @@ export default function LandingPage() {
 
         {/* ── CHARTS ROW ── */}
         <Grid container spacing={3}>
-          {/* Donut — admin only */}
           {showDonut && (
             <Grid item xs={12} lg={4}>
               <Card
@@ -635,7 +533,7 @@ export default function LandingPage() {
                     mb: 3,
                   }}
                 >
-                  {text.documentDistribution || "د اسنادو ویش"}
+                  {text.documentDistribution}
                 </Typography>
                 <Box
                   sx={{
@@ -677,7 +575,7 @@ export default function LandingPage() {
                         mb: 0.5,
                       }}
                     >
-                      {text.total || "مجموع"}
+                      {text.total}
                     </Typography>
                     <Typography
                       sx={{
@@ -719,7 +617,7 @@ export default function LandingPage() {
                             color: theme.palette.text.secondary,
                           }}
                         >
-                          {item.label}
+                          {tk(item.label)}
                         </Typography>
                       </Box>
                       <Typography
@@ -738,7 +636,6 @@ export default function LandingPage() {
             </Grid>
           )}
 
-          {/* Bar Chart */}
           <Grid item xs={12} lg={showDonut ? 8 : 12}>
             <Card
               sx={{
@@ -765,33 +662,28 @@ export default function LandingPage() {
                     color: theme.palette.text.primary,
                   }}
                 >
-                  {text.documentsByMonth || "د میاشتې اسناد"}
+                  {text.documentsByMonth}
                 </Typography>
-                {(managementId !== 2 || userIsAdmin) && (
-                  <Box
+                <Box
+                  sx={{ px: 1.5, py: 0.5, bgcolor: "#EFF6FF", borderRadius: 2 }}
+                >
+                  <Typography
                     sx={{
-                      px: 1.5,
-                      py: 0.5,
-                      bgcolor: "#EFF6FF",
-                      borderRadius: 2,
+                      fontSize: "0.875rem",
+                      fontWeight: 600,
+                      color: "#3B82F6",
                     }}
                   >
-                    <Typography
-                      sx={{
-                        fontSize: "0.875rem",
-                        fontWeight: 600,
-                        color: "#3B82F6",
-                      }}
-                    >
-                      {userIsAdmin
+                    {appliedRange
+                      ? `${appliedRange.from} — ${appliedRange.to}`
+                      : userIsAdmin
                         ? (hijriMonthly?.hijriYear ?? currentHijriYear)
                         : currentHijriYear}
-                    </Typography>
-                  </Box>
-                )}
+                  </Typography>
+                </Box>
               </Box>
 
-              {hijriMonths.length === 0 ? (
+              {chartMonths.length === 0 ? (
                 <Box
                   sx={{
                     display: "flex",
@@ -801,12 +693,11 @@ export default function LandingPage() {
                   }}
                 >
                   <Typography sx={{ color: theme.palette.text.secondary }}>
-                    {text.noData || "معلومات شتون نلري"}
+                    {text.noData}
                   </Typography>
                 </Box>
               ) : (
                 <Box sx={{ position: "relative", height: 320 }}>
-                  {/* Y-axis labels */}
                   <Box
                     sx={{
                       position: "absolute",
@@ -831,7 +722,6 @@ export default function LandingPage() {
                     ))}
                   </Box>
 
-                  {/* Bars */}
                   <Box
                     sx={{
                       ml: 5,
@@ -841,69 +731,56 @@ export default function LandingPage() {
                       gap: "4px",
                     }}
                   >
-                    {hijriMonths.map((month, idx) => {
-                      const isCurrentMonth = userIsAdmin
-                        ? false // admin chart shows the full current Hijri year, no single "current month" bar highlight needed
-                        : chartData.months[idx] ===
-                          `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}`;
-
-                      return (
+                    {chartMonths.map((month, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          flex: 1,
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          height: "100%",
+                          justifyContent: "flex-end",
+                        }}
+                      >
                         <Box
-                          key={idx}
                           sx={{
-                            flex: 1,
+                            width: "100%",
                             display: "flex",
-                            flexDirection: "column",
-                            alignItems: "center",
+                            alignItems: "flex-end",
+                            justifyContent: "center",
+                            gap: "1px",
                             height: "100%",
-                            justifyContent: "flex-end",
                           }}
                         >
-                          {/* Group of bars */}
-                          <Box
-                            sx={{
-                              width: "100%",
-                              display: "flex",
-                              alignItems: "flex-end",
-                              justifyContent: "center",
-                              gap: "1px",
-                              height: "100%",
-                            }}
-                          >
-                            {chartBars.map((bar, barIdx) => {
-                              const val = bar.data[idx] || 0;
-                              const h =
-                                maxBarValue > 0 ? (val / maxBarValue) * 100 : 0;
-                              return (
-                                <Box
-                                  key={barIdx}
-                                  title={`${month} — ${bar.label}: ${val}`}
-                                  sx={{
-                                    flex: 1,
-                                    bgcolor:
-                                      isCurrentMonth && barIdx === 0
-                                        ? "#3B82F6"
-                                        : h > 0
-                                          ? bar.color
-                                          : theme.palette.divider,
-                                    borderRadius: "3px 3px 0 0",
-                                    height: h > 0 ? `${h}%` : "2px",
-                                    transition: "height 0.4s ease",
-                                    cursor: "pointer",
-                                    "&:hover": { opacity: 0.75 },
-                                  }}
-                                />
-                              );
-                            })}
-                          </Box>
+                          {chartBars.map((bar, barIdx) => {
+                            const val = (bar.data && bar.data[idx]) || 0;
+                            const h =
+                              maxBarValue > 0 ? (val / maxBarValue) * 100 : 0;
+                            return (
+                              <Box
+                                key={barIdx}
+                                title={`${month} — ${bar.label}: ${val}`}
+                                sx={{
+                                  flex: 1,
+                                  bgcolor:
+                                    h > 0 ? bar.color : theme.palette.divider,
+                                  borderRadius: "3px 3px 0 0",
+                                  height: h > 0 ? `${h}%` : "2px",
+                                  transition: "height 0.4s ease",
+                                  cursor: "pointer",
+                                  "&:hover": { opacity: 0.75 },
+                                }}
+                              />
+                            );
+                          })}
                         </Box>
-                      );
-                    })}
+                      </Box>
+                    ))}
                   </Box>
 
-                  {/* X-axis month labels */}
                   <Box sx={{ ml: 5, height: 32, display: "flex", gap: "4px" }}>
-                    {hijriMonths.map((month, idx) => (
+                    {chartMonths.map((month, idx) => (
                       <Box
                         key={idx}
                         sx={{
@@ -928,7 +805,6 @@ export default function LandingPage() {
                 </Box>
               )}
 
-              {/* Legend */}
               <Box
                 sx={{
                   display: "flex",

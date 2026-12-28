@@ -35,7 +35,8 @@
     "edit": "Edit",
     "delete": "Delete",
     "newWarada": "New Incoming",
-    "newSadera": "New Outgoing"
+    "newSadera": "New Outgoing",
+    "back": "Back"
   },
   "deleteDialog": {
     "title": "Delete Record?",

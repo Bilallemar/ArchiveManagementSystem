@@ -1,4 +1,3 @@
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import SaveIcon from "@mui/icons-material/Save";
 import {
   Box,
@@ -23,6 +22,7 @@ import { createArchive } from "../../../services/ArchiveManagement/ArchiveAPI";
 import api from "../../../services/api";
 import { convertHijriToGregorian } from "../../../utils/hijriDateUtils";
 import HijriDatePicker from "../../HijriDatePicker";
+import PageHeader from "../../PageHeader";
 
 export default function AddArchive({ archive }) {
   const { t } = useTranslation("archive");
@@ -152,7 +152,7 @@ export default function AddArchive({ archive }) {
 
   return (
     <Box sx={{ p: 1, maxWidth: 1000, mx: "auto" }}>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 3 }}>
+      {/* <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 3 }}>
         <Button
           startIcon={<ArrowBackIcon />}
           onClick={() => navigate("/archive")}
@@ -162,8 +162,12 @@ export default function AddArchive({ archive }) {
         <Typography variant="h4" fontWeight="bold">
           {pageTitle}
         </Typography>
-      </Box>
-
+      </Box> */}
+      <PageHeader
+        title={pageTitle}
+        backLabel={texts.back}
+        onBack={() => navigate("/archive")}
+      />
       {/* <Box sx={{ mb: 1 }}>
         <PageBreadcrumbs />
       </Box> */}

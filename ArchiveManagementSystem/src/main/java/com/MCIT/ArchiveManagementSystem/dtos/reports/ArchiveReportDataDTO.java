@@ -18,6 +18,7 @@ public class ArchiveReportDataDTO {
     private LocalDate generatedOn;
     private long totalIncoming;
     private long totalOutgoing;
-    private long total;
+    private long totalNasharat;
+    private long total; // totalIncoming + totalOutgoing + totalNasharat
     private List<ArchiveReportRowDTO> rows;
 }

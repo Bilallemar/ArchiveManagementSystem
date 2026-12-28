@@ -12,6 +12,9 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import getReportTexts from "../../helpers/reports/getReportTexts";
 
 export default function NarrativeReportDialog({
   open,
@@ -19,12 +22,16 @@ export default function NarrativeReportDialog({
   narrative,
   loading,
 }) {
+  const { t, i18n } = useTranslation("reports");
+  const texts = useMemo(() => getReportTexts(t), [t]);
+
   return (
     <Dialog
       open={open}
       onClose={onClose}
       maxWidth="md"
       fullWidth
+      dir={i18n.dir()}
       PaperProps={{ sx: { borderRadius: 2 } }}
     >
       <DialogTitle
@@ -38,7 +45,7 @@ export default function NarrativeReportDialog({
       >
         <Box>
           <Typography variant="h6" sx={{ fontWeight: "bold" }}>
-            {narrative?.title || "Archive Management Department Report"}
+            {narrative?.title || texts.narrativeDefaultTitle}
           </Typography>
           {narrative?.periodLabel && (
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -54,11 +61,11 @@ export default function NarrativeReportDialog({
       <DialogContent dividers sx={{ py: 3 }}>
         {loading ? (
           <Typography variant="body2" color="text.secondary">
-            Generating report...
+            {texts.generating}
           </Typography>
         ) : !narrative ? (
           <Typography variant="body2" color="text.secondary">
-            No report data available.
+            {texts.noReportData}
           </Typography>
         ) : (
           <Stack spacing={3}>
@@ -69,7 +76,7 @@ export default function NarrativeReportDialog({
                 color="primary.main"
                 gutterBottom
               >
-                Introduction
+                {texts.introduction}
               </Typography>
               <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
                 {narrative.introduction}
@@ -101,7 +108,7 @@ export default function NarrativeReportDialog({
                 color="primary.main"
                 gutterBottom
               >
-                Conclusion
+                {texts.conclusion}
               </Typography>
               <Typography
                 variant="body1"
@@ -116,7 +123,7 @@ export default function NarrativeReportDialog({
 
       <DialogActions sx={{ px: 3, py: 2 }}>
         <Button onClick={onClose} variant="contained" color="primary">
-          Close
+          {texts.close}
         </Button>
       </DialogActions>
     </Dialog>

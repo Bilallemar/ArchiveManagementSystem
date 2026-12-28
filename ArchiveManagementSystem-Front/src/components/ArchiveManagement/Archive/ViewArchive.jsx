@@ -62,12 +62,12 @@ export default function ViewArchive({ open, onClose, archive }) {
             {pageTitle}
           </Typography>
 
-          <Chip
+          {/* <Chip
             label={`ID: ${archive.id}`}
             size="small"
             color="default"
             variant="outlined"
-          />
+          /> */}
         </Box>
         <IconButton onClick={onClose} size="small">
           <CloseIcon />

@@ -1,6 +1,6 @@
 {
   "title": "د سترې محکمې د آرشیف ثبت او مدیریت",
-  "newNasharat": "نوي نشارت ثبت",
+  "newNasharat": "نوي نشرات ثبت",
   "newIncoming": "د وارده اسنادو ثبت",
   "newOutgoing": "د صادره اسنادو ثبت",
   "recordTypeForDirection": "د ریکارډ  ډول ",
@@ -31,15 +31,15 @@
 
   "view": "کتل",
   "edit": "سمون",
-  "delete": "حذف",
+  "delete": "ړنګول",
   "save": "ثبت",
   "cancel": "لغوه",
   "close": "تړل",
   "back": "شاته",
 
-  "actions": "اجراآت",
+  "actions": "کړنې",
   "rowsPerPage": "په هر مخ کې قطارونه",
-    "of": "له",
+  "of": "له",
 
   "search": "لټون",
   "fieldDocNo": "د مکتوب شمېره",

@@ -1,5 +1,5 @@
 {
-  "pageTitle": "د ریکارډ ID لپاره د ممیزی لاګونه — {{recordId}}",
+  "pageTitle": "د ریکارډ ID لپاره د  بدلونونو تاریخچهه — {{recordId}}",
   "backButton": "شاته",
 
   "noLogsFound": "د دې ریکارډ لپاره هیڅ لاګ ونه موندل شو.",
@@ -9,7 +9,7 @@
   },
 
   "table": {
-    "action": "عملیات",
+    "action": "کړنې",
     "username": "کارن نوم",
     "tableName": "جدول",
     "recordId": "ریکارډ ID",

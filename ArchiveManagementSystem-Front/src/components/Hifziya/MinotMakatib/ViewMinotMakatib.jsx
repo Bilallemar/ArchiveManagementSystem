@@ -31,7 +31,7 @@ export default function ViewMinotMakatib({ open, onClose, report }) {
     const ext = filePath.split(".").pop().toLowerCase();
     let token = localStorage.getItem("JWT_TOKEN") || "";
     if (token.startsWith("Bearer ")) token = token.substring(7);
-    const url = `http://localhost:8081/api/minot-makatib/download/${encodeURIComponent(filePath)}?token=${token}`;
+    const url = `${import.meta.env.VITE_API_URL}/api/minot-makatib/download/${encodeURIComponent(filePath)}?token=${token}`;
     if (["pdf", "jpg", "jpeg", "png", "gif", "webp"].includes(ext)) {
       window.open(url, "_blank");
     } else {
@@ -68,7 +68,7 @@ export default function ViewMinotMakatib({ open, onClose, report }) {
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           <Typography variant="h5" fontWeight="bold">
-            {text.viewTitle || "د مینوټ مکاتب تفصیلات"}
+            {text.viewTitle || "د مینوټ مکاتیب تفصیلات"}
           </Typography>
           <Chip
             label={`ID: ${report.id}`}

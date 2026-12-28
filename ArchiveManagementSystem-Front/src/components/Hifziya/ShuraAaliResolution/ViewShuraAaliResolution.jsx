@@ -90,7 +90,7 @@ export default function ViewShuraAaliResolution({ open, onClose, resolution }) {
                 {texts.senderRef}
               </Typography>
               <Typography variant="h6" fontWeight={600}>
-                {resolution.senderReference || "—"}
+                {resolution.org?.name || "—"}
               </Typography>
             </Box>
           </Grid>

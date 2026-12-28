@@ -41,7 +41,7 @@ export default function ViewMakzanSubmissionReport({ open, onClose, report }) {
     let token = localStorage.getItem("JWT_TOKEN") || "";
     if (token.startsWith("Bearer ")) token = token.substring(7);
 
-    const url = `http://localhost:8081/api/hifziya-warada-sadera/download/${encodeURIComponent(filePath)}?token=${token}`;
+const url = `${import.meta.env.VITE_API_URL}/api/hifziya-warada-sadera/download/${encodeURIComponent(filePath)}?token=${encodeURIComponent(token)}`;
 
     if (["pdf", "jpg", "jpeg", "png", "gif", "webp"].includes(ext)) {
       window.open(url, "_blank");

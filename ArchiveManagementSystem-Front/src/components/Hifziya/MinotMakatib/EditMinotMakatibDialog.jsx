@@ -26,24 +26,32 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { toHijri } from "../../../utils/hijriCalendar";
+
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
-import api from "../../../services/api";
-import { updateMinotMakatib } from "../../../services/RepositoryManagement/MinotMakatibAPI";
 import { useTranslation } from "react-i18next";
 import getMinotMakatibTexts from "../../../helpers/hifziya/MinotMakatib/MinotMakatibTexts";
+import api from "../../../services/api";
+import { updateMinotMakatib } from "../../../services/RepositoryManagement/MinotMakatibAPI";
 
-export default function EditMinotMakatibDialog({ open, onClose, minotMakatib, onSuccess }) {
+export default function EditMinotMakatibDialog({
+  open,
+  onClose,
+  minotMakatib,
+  onSuccess,
+}) {
   const [formData, setFormData] = useState({
     cartonNumber: "",
     letterNumber: "",
-    year: "",
+    year: String(toHijri(new Date()).year),
+
     subject: "",
     org: "",
     description: "",
     newFiles: [],
   });
-const { t } = useTranslation("minotMakatib");
+  const { t } = useTranslation("minotMakatib");
   const text = getMinotMakatibTexts(t);
   const [orgs, setOrgs] = useState([]);
   const [existingFiles, setExistingFiles] = useState([]);
@@ -128,7 +136,9 @@ const { t } = useTranslation("minotMakatib");
     try {
       const res = await api.get("/scanner-folder/files");
       setDetectedFiles(res.data || []);
-      toast[res.data.length ? "success" : "info"](`${res.data.length} ${text.scanSuccess}`);
+      toast[res.data.length ? "success" : "info"](
+        `${res.data.length} ${text.scanSuccess}`,
+      );
     } catch {
       toast.error(text.scanError);
     } finally {
@@ -145,11 +155,17 @@ const { t } = useTranslation("minotMakatib");
 
   const handleFileChange = (e) => {
     const files = Array.from(e.target.files || []);
-    setFormData((prev) => ({ ...prev, newFiles: [...prev.newFiles, ...files] }));
+    setFormData((prev) => ({
+      ...prev,
+      newFiles: [...prev.newFiles, ...files],
+    }));
   };
 
   const handleRemoveNewFile = (index) =>
-    setFormData((prev) => ({ ...prev, newFiles: prev.newFiles.filter((_, i) => i !== index) }));
+    setFormData((prev) => ({
+      ...prev,
+      newFiles: prev.newFiles.filter((_, i) => i !== index),
+    }));
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
@@ -159,8 +175,12 @@ const { t } = useTranslation("minotMakatib");
   const handleCabinetChange = async (e) => {
     const cabinetId = e.target.value;
     setSelectedCabinet(cabinetId);
-    setSelectedFloor(""); setSelectedShelf(""); setSelectedFile("");
-    setFloors([]); setShelves([]); setCabinetFiles([]);
+    setSelectedFloor("");
+    setSelectedShelf("");
+    setSelectedFile("");
+    setFloors([]);
+    setShelves([]);
+    setCabinetFiles([]);
     if (cabinetId) {
       const res = await api.get(`/cabinet/${cabinetId}/floors`);
       setFloors(res.data || []);
@@ -170,8 +190,10 @@ const { t } = useTranslation("minotMakatib");
   const handleFloorChange = async (e) => {
     const floorId = e.target.value;
     setSelectedFloor(floorId);
-    setSelectedShelf(""); setSelectedFile("");
-    setShelves([]); setCabinetFiles([]);
+    setSelectedShelf("");
+    setSelectedFile("");
+    setShelves([]);
+    setCabinetFiles([]);
     if (floorId) {
       const res = await api.get(`/cabinet/floors/${floorId}/shelves`);
       setShelves(res.data || []);
@@ -225,14 +247,35 @@ const { t } = useTranslation("minotMakatib");
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="lg" fullWidth>
-      <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", pb: 1 }}>
+      <DialogTitle
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          pb: 1,
+        }}
+      >
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <Typography variant="h5" fontWeight="bold">{text.editTitle} </Typography>
-          <Box sx={{ px: 2, py: 0.5, borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, bgcolor: "#2196F3", color: "white" }}>
+          <Typography variant="h5" fontWeight="bold">
+            {text.editTitle}{" "}
+          </Typography>
+          <Box
+            sx={{
+              px: 2,
+              py: 0.5,
+              borderRadius: "999px",
+              fontSize: "0.9rem",
+              fontWeight: 600,
+              bgcolor: "#2196F3",
+              color: "white",
+            }}
+          >
             {text.title || "سمون"}
           </Box>
         </Box>
-        <IconButton onClick={onClose} size="small"><CloseIcon /></IconButton>
+        <IconButton onClick={onClose} size="small">
+          <CloseIcon />
+        </IconButton>
       </DialogTitle>
 
       <DialogContent dividers sx={{ p: 3 }}>
@@ -248,21 +291,54 @@ const { t } = useTranslation("minotMakatib");
                 <Stack spacing={3}>
                   <Card variant="outlined">
                     <CardContent sx={{ textAlign: "center", py: 3 }}>
-                      <Badge badgeContent={detectedFiles.length} color="success" sx={{ mb: 2 }}>
-                        <FolderIcon sx={{ fontSize: 50, color: "primary.main" }} />
+                      <Badge
+                        badgeContent={detectedFiles.length}
+                        color="success"
+                        sx={{ mb: 2 }}
+                      >
+                        <FolderIcon
+                          sx={{ fontSize: 50, color: "primary.main" }}
+                        />
                       </Badge>
-                      <Typography variant="h6" gutterBottom>{text.scannerMode}</Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                        {detectedFiles.length > 0 ? `${detectedFiles.length} ${text.files}` : `${text.clickToScan}`}
+                      <Typography variant="h6" gutterBottom>
+                        {text.scannerMode}
                       </Typography>
-                      <Button variant="outlined" fullWidth startIcon={<ScannerIcon />} onClick={handleScan} disabled={isScanning} sx={{ mb: 1 }}>
-                        {isScanning ? <><CircularProgress size={16} sx={{ mr: 1 }} />{text.scanning}...</> : `${text.scan}`}
-
+                      <Typography
+                        variant="body2"
+                        color="text.secondary"
+                        sx={{ mb: 2 }}
+                      >
+                        {detectedFiles.length > 0
+                          ? `${detectedFiles.length} ${text.files}`
+                          : `${text.clickToScan}`}
+                      </Typography>
+                      <Button
+                        variant="outlined"
+                        fullWidth
+                        startIcon={<ScannerIcon />}
+                        onClick={handleScan}
+                        disabled={isScanning}
+                        sx={{ mb: 1 }}
+                      >
+                        {isScanning ? (
+                          <>
+                            <CircularProgress size={16} sx={{ mr: 1 }} />
+                            {text.scanning}...
+                          </>
+                        ) : (
+                          `${text.scan}`
+                        )}
                       </Button>
                       <Button
-                        variant="contained" fullWidth startIcon={<AttachFileIcon />}
-                        onClick={handleLoadFromScanner} disabled={!detectedFiles.length}
-                        sx={{ bgcolor: "#4CAF50", "&:hover": { bgcolor: "#45a049" } }}
+                        variant="contained"
+                        fullWidth
+                        startIcon={<AttachFileIcon />}
+                        onClick={handleLoadFromScanner}
+                        disabled={!detectedFiles.length}
+                        sx={{
+                          bgcolor: "#4CAF50",
+                          "&:hover": { bgcolor: "#45a049" },
+                        }}
                       >
                         {text.loadFromScanner}
                       </Button>
@@ -271,15 +347,32 @@ const { t } = useTranslation("minotMakatib");
 
                   {scannerFiles.length > 0 && (
                     <Box>
-                      <Typography variant="subtitle2" fontWeight="bold" sx={{ mb: 1 }}>
-                       {text.scannerFiles} ({scannerFiles.length})
+                      <Typography
+                        variant="subtitle2"
+                        fontWeight="bold"
+                        sx={{ mb: 1 }}
+                      >
+                        {text.scannerFiles} ({scannerFiles.length})
                       </Typography>
-                      <Stack spacing={0.5} sx={{ maxHeight: 150, overflowY: "auto" }}>
+                      <Stack
+                        spacing={0.5}
+                        sx={{ maxHeight: 150, overflowY: "auto" }}
+                      >
                         {scannerFiles.map((name, i) => (
                           <Chip
-                            key={i} label={name} size="small"
-                            onDelete={() => setScannerFiles((prev) => prev.filter((_, idx) => idx !== i))}
-                            sx={{ bgcolor: "#4CAF50", color: "#fff", "& .MuiChip-deleteIcon": { color: "#fff" } }}
+                            key={i}
+                            label={name}
+                            size="small"
+                            onDelete={() =>
+                              setScannerFiles((prev) =>
+                                prev.filter((_, idx) => idx !== i),
+                              )
+                            }
+                            sx={{
+                              bgcolor: "#4CAF50",
+                              color: "#fff",
+                              "& .MuiChip-deleteIcon": { color: "#fff" },
+                            }}
                           />
                         ))}
                       </Stack>
@@ -288,10 +381,17 @@ const { t } = useTranslation("minotMakatib");
 
                   {existingFiles.length > 0 && (
                     <Box>
-                      <Typography variant="subtitle2" color="text.secondary" gutterBottom>
+                      <Typography
+                        variant="subtitle2"
+                        color="text.secondary"
+                        gutterBottom
+                      >
                         {text.existingFiles}({existingFiles.length})
                       </Typography>
-                      <Stack spacing={0.8} sx={{ maxHeight: 180, overflowY: "auto" }}>
+                      <Stack
+                        spacing={0.8}
+                        sx={{ maxHeight: 180, overflowY: "auto" }}
+                      >
                         {existingFiles.map((file) => (
                           <Chip
                             key={file.id}
@@ -305,9 +405,20 @@ const { t } = useTranslation("minotMakatib");
                     </Box>
                   )}
 
-                  <Button variant="outlined" component="label" fullWidth startIcon={<AttachFileIcon />}>
+                  <Button
+                    variant="outlined"
+                    component="label"
+                    fullWidth
+                    startIcon={<AttachFileIcon />}
+                  >
                     {text.uploadNew}
-                    <input type="file" hidden multiple onChange={handleFileChange} accept="image/*,.pdf,.doc,.docx" />
+                    <input
+                      type="file"
+                      hidden
+                      multiple
+                      onChange={handleFileChange}
+                      accept="image/*,.pdf,.doc,.docx"
+                    />
                   </Button>
 
                   {formData.newFiles.length > 0 && (
@@ -315,17 +426,29 @@ const { t } = useTranslation("minotMakatib");
                       <Typography variant="subtitle2" gutterBottom>
                         {text.newFiles}({formData.newFiles.length})
                       </Typography>
-                      <Stack spacing={0.8} sx={{ maxHeight: 180, overflowY: "auto" }}>
+                      <Stack
+                        spacing={0.8}
+                        sx={{ maxHeight: 180, overflowY: "auto" }}
+                      >
                         {formData.newFiles.map((file, i) => (
-                          <Chip key={i} label={file.name} size="small" color="success" onDelete={() => handleRemoveNewFile(i)} />
+                          <Chip
+                            key={i}
+                            label={file.name}
+                            size="small"
+                            color="success"
+                            onDelete={() => handleRemoveNewFile(i)}
+                          />
                         ))}
                       </Stack>
                     </Box>
                   )}
 
-                  {existingFiles.length === 0 && formData.newFiles.length === 0 && (
-                    <Alert severity="info" icon={<FolderIcon />}>{text.noFilesAttached}</Alert>
-                  )}
+                  {existingFiles.length === 0 &&
+                    formData.newFiles.length === 0 && (
+                      <Alert severity="info" icon={<FolderIcon />}>
+                        {text.noFilesAttached}
+                      </Alert>
+                    )}
                 </Stack>
               </Grid>
 
@@ -333,39 +456,77 @@ const { t } = useTranslation("minotMakatib");
               <Grid item xs={12} md={8}>
                 <Grid container spacing={2.5}>
                   <Grid item xs={12} sm={6}>
-                    <TextField fullWidth size="small" required name="cartonNumber" label={text.cartonNumber}
-                      value={formData.cartonNumber} onChange={handleInputChange} error={!formData.cartonNumber.trim()} />
+                    <TextField
+                      fullWidth
+                      size="small"
+                      required
+                      name="cartonNumber"
+                      label={text.cartonNumber}
+                      value={formData.cartonNumber}
+                      onChange={handleInputChange}
+                      error={!formData.cartonNumber.trim()}
+                    />
                   </Grid>
 
                   <Grid item xs={12} sm={6}>
-                    <TextField fullWidth size="small" name="letterNumber" label={text.letterNumber}
-                      value={formData.letterNumber} onChange={handleInputChange} />
+                    <TextField
+                      fullWidth
+                      size="small"
+                      name="letterNumber"
+                      label={text.letterNumber}
+                      value={formData.letterNumber}
+                      onChange={handleInputChange}
+                    />
                   </Grid>
 
                   <Grid item xs={12} sm={6}>
-                    <TextField fullWidth size="small" name="year" label={text.year} type="number"
-                      value={formData.year} onChange={handleInputChange} />
+                    <TextField
+                      fullWidth
+                      size="small"
+                      name="year"
+                      label={(text.year || "کال") + " (هجری)"}
+                      value={formData.year}
+                      onChange={handleInputChange}
+                      type="number"
+                    />
                   </Grid>
 
                   <Grid item xs={12} sm={6}>
                     <FormControl fullWidth size="small">
                       <InputLabel>{text.org}</InputLabel>
-                      <Select name="org" value={formData.org} onChange={handleInputChange} label={text.org}>
+                      <Select
+                        name="org"
+                        value={formData.org}
+                        onChange={handleInputChange}
+                        label={text.org}
+                      >
                         {orgs.map((o) => (
-                          <MenuItem key={o.id} value={o.id}>{o.name}</MenuItem>
+                          <MenuItem key={o.id} value={o.id}>
+                            {o.name}
+                          </MenuItem>
                         ))}
                       </Select>
                     </FormControl>
                   </Grid>
 
                   <Grid item xs={12}>
-                    <TextField fullWidth size="small" name="subject" label={text.subject}
-                      value={formData.subject} onChange={handleInputChange} />
+                    <TextField
+                      fullWidth
+                      size="small"
+                      name="subject"
+                      label={text.subject}
+                      value={formData.subject}
+                      onChange={handleInputChange}
+                    />
                   </Grid>
 
                   {/* Cabinet Address */}
                   <Grid item xs={12}>
-                    <Typography variant="subtitle2" fontWeight="bold" sx={{ mb: 1 }}>
+                    <Typography
+                      variant="subtitle2"
+                      fontWeight="bold"
+                      sx={{ mb: 1 }}
+                    >
                       {text.cabinetAddress}
                     </Typography>
                   </Grid>
@@ -373,50 +534,94 @@ const { t } = useTranslation("minotMakatib");
                   <Grid item xs={12} sm={6}>
                     <FormControl fullWidth size="small">
                       <InputLabel>{text.cabinet}</InputLabel>
-                      <Select value={String(selectedCabinet)} onChange={handleCabinetChange} label={text.cabinet}>
+                      <Select
+                        value={String(selectedCabinet)}
+                        onChange={handleCabinetChange}
+                        label={text.cabinet}
+                      >
                         {cabinets.map((c) => (
-                          <MenuItem key={c.id} value={String(c.id)}>{c.name}</MenuItem>
+                          <MenuItem key={c.id} value={String(c.id)}>
+                            {c.name}
+                          </MenuItem>
                         ))}
                       </Select>
                     </FormControl>
                   </Grid>
 
                   <Grid item xs={12} sm={6}>
-                    <FormControl fullWidth size="small" disabled={!selectedCabinet}>
+                    <FormControl
+                      fullWidth
+                      size="small"
+                      disabled={!selectedCabinet}
+                    >
                       <InputLabel>{text.floor}</InputLabel>
-                      <Select value={String(selectedFloor)} onChange={handleFloorChange} label={text.floor}>
+                      <Select
+                        value={String(selectedFloor)}
+                        onChange={handleFloorChange}
+                        label={text.floor}
+                      >
                         {floors.map((f) => (
-                          <MenuItem key={f.id} value={String(f.id)}>{f.name}</MenuItem>
+                          <MenuItem key={f.id} value={String(f.id)}>
+                            {f.name}
+                          </MenuItem>
                         ))}
                       </Select>
                     </FormControl>
                   </Grid>
 
                   <Grid item xs={12} sm={6}>
-                    <FormControl fullWidth size="small" disabled={!selectedFloor}>
+                    <FormControl
+                      fullWidth
+                      size="small"
+                      disabled={!selectedFloor}
+                    >
                       <InputLabel>{text.shelf}</InputLabel>
-                      <Select value={String(selectedShelf)} onChange={handleShelfChange} label={text.shelf}>
+                      <Select
+                        value={String(selectedShelf)}
+                        onChange={handleShelfChange}
+                        label={text.shelf}
+                      >
                         {shelves.map((s) => (
-                          <MenuItem key={s.id} value={String(s.id)}>{s.name}</MenuItem>
+                          <MenuItem key={s.id} value={String(s.id)}>
+                            {s.name}
+                          </MenuItem>
                         ))}
                       </Select>
                     </FormControl>
                   </Grid>
 
                   <Grid item xs={12} sm={6}>
-                    <FormControl fullWidth size="small" disabled={!selectedShelf}>
+                    <FormControl
+                      fullWidth
+                      size="small"
+                      disabled={!selectedShelf}
+                    >
                       <InputLabel>{text.file}</InputLabel>
-                      <Select value={String(selectedFile)} onChange={(e) => setSelectedFile(e.target.value)} label={text.file}>
+                      <Select
+                        value={String(selectedFile)}
+                        onChange={(e) => setSelectedFile(e.target.value)}
+                        label={text.file}
+                      >
                         {cabinetFiles.map((f) => (
-                          <MenuItem key={f.id} value={String(f.id)}>{f.name}</MenuItem>
+                          <MenuItem key={f.id} value={String(f.id)}>
+                            {f.name}
+                          </MenuItem>
                         ))}
                       </Select>
                     </FormControl>
                   </Grid>
 
                   <Grid item xs={12}>
-                    <TextField fullWidth size="small" multiline rows={4} name="description" label={text.description}
-                      value={formData.description} onChange={handleInputChange} />
+                    <TextField
+                      fullWidth
+                      size="small"
+                      multiline
+                      rows={4}
+                      name="description"
+                      label={text.description}
+                      value={formData.description}
+                      onChange={handleInputChange}
+                    />
                   </Grid>
                 </Grid>
               </Grid>
@@ -426,10 +631,16 @@ const { t } = useTranslation("minotMakatib");
       </DialogContent>
 
       <DialogActions sx={{ px: 3, py: 2 }}>
-        <Button onClick={onClose} variant="outlined" disabled={isSubmitting}>{text.cancel}</Button>
+        <Button onClick={onClose} variant="outlined" disabled={isSubmitting}>
+          {text.cancel}
+        </Button>
         <Button
-          onClick={handleSubmit} variant="contained" disabled={isSubmitting}
-          startIcon={isSubmitting ? <CircularProgress size={20} /> : <SaveIcon />}
+          onClick={handleSubmit}
+          variant="contained"
+          disabled={isSubmitting}
+          startIcon={
+            isSubmitting ? <CircularProgress size={20} /> : <SaveIcon />
+          }
           sx={{ bgcolor: "#2196F3", "&:hover": { bgcolor: "#1976D2" } }}
         >
           {isSubmitting ? text.saving : text.save}

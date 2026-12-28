@@ -1,19 +1,19 @@
 {
-  "title": "مدیریت اطلاعات پایه",
+  "title": "مدیریت ا اطلاعات   ",
 
-  "organizations": "سازمان‌ها",
+  "organizations": "ادارت",
   "departments": "بخش‌ها",
-  "types": "انواع",
-  "subTypes": "زیرنوع‌ها",
+  "types": "محل وظیفوی",
+  "subTypes": "انواع کارمندان",
   "docTypes": "انواع اسناد",
   "locations": "موقعیت‌ها",
 
-  "cabinetManagement": "مدیریت آلماري",
+  "cabinetManagement": "مدیریت الماري",
 
-  "newOrganization": "سازمان جدید",
+  "newOrganization": "ادارت جدید",
   "newDepartment": "بخش جدید",
-  "newType": "نوع جدید",
-  "newSubType": "زیرنوع جدید",
+  "newType": "ریکارد جدید",
+  "newSubType": "ریکارد جدید",
   "newDocType": "نوع سند جدید",
 
   "name": "نام",
@@ -25,12 +25,12 @@
 
   "save": "ذخیره",
   "cancel": "انصراف",
-  "edit": "ویرایش",
+  "edit": "اصلاح",
   "delete": "حذف",
 
-  "id": "شناسه",
+  "id": "کد",
   "actions": "عملیات",
-  "organization": "سازمان",
+  "organization": "اداره",
   "type": "نوع",
 
   "confirmDelete": "آیا مطمئن هستید که می‌خواهید حذف کنید؟",
@@ -39,33 +39,33 @@
   "operationFailed": "عملیات ناموفق بود",
   "requiredName": "نام الزامی است",
 
-  "orgNameLabel": "نام سازمان",
+  "orgNameLabel": "نام اداره",
   "departmentNameLabel": "نام بخش",
   "typeNameLabel": "نام نوع",
   "subTypeNameLabel": "نام زیرنوع",
   "docTypeNameLabel": "نام نوع سند",
 
-  "editOrganizationTitle": "ویرایش سازمان",
-  "newOrganizationTitle": "سازمان جدید",
+  "editOrganizationTitle": "اصلاح اداره",
+  "newOrganizationTitle": "اداره جدید",
 
-  "editDepartmentTitle": "ویرایش بخش",
+  "editDepartmentTitle": "اصلاح بخش",
   "newDepartmentTitle": "بخش جدید",
 
-  "editTypeTitle": "ویرایش نوع",
+  "editTypeTitle": "اصلاح نوع",
   "newTypeTitle": "نوع جدید",
 
-  "editSubTypeTitle": "ویرایش زیرنوع",
+  "editSubTypeTitle": "اصلاح زیرنوع",
   "newSubTypeTitle": "زیرنوع جدید",
 
-  "editDocTypeTitle": "ویرایش نوع سند",
+  "editDocTypeTitle": "اصلاح نوع سند",
   "newDocTypeTitle": "نوع سند جدید",
 
-  "nameAndOrgRequired": "نام و سازمان الزامی هستند",
+  "nameAndOrgRequired": "نام و اداره الزامی هستند",
   "nameAndTypeRequired": "نام و نوع الزامی هستند",
 
-  "organizationUpdated": "سازمان با موفقیت به‌روزرسانی شد",
-  "organizationAdded": "سازمان با موفقیت اضافه شد",
-  "organizationDeleted": "سازمان با موفقیت حذف شد",
+  "organizationUpdated": "اداره با موفقیت به‌روزرسانی شد",
+  "organizationAdded": "اداره با موفقیت اضافه شد",
+  "organizationDeleted": "اداره با موفقیت حذف شد",
 
   "departmentUpdated": "بخش با موفقیت به‌روزرسانی شد",
   "departmentAdded": "بخش با موفقیت اضافه شد",
@@ -87,7 +87,7 @@
   "toggleStatusFailed": "تغییر وضعیت ناموفق بود",
 
   "deleteFailed": "حذف ناموفق بود",
-  "loadOrgsError": "بارگذاری سازمان‌ها ناموفق بود",
+  "loadOrgsError": "بارگذاری ادارات ناموفق بود",
   "loadDepartmentsError": "بارگذاری بخش‌ها ناموفق بود",
   "loadTypesError": "بارگذاری انواع ناموفق بود"
 }

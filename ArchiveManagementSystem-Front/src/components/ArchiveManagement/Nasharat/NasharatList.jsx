@@ -6,11 +6,6 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import {
   Box,
   Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
   IconButton,
   Menu,
   MenuItem,
@@ -29,6 +24,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import getCommonTexts from "../../../helpers/getCommonTexts";
 import {
   deleteNasharat,
   getAllNasharats,
@@ -36,6 +32,7 @@ import {
 } from "../../../services/ArchiveManagement/NasharatAPI";
 import { formatHijriDateForDisplay } from "../../../utils/hijriDateUtils";
 import PageBreadcrumbs from "../../Breadcrumbs/PageBreadcrumbs";
+import ConfirmDeleteDialog from "../../ConfirmDeleteDialog";
 import Filter from "../../Filter";
 import EditNasharatDialog from "./EditNasharatDialog";
 import ViewNasharat from "./ViewNasharat";
@@ -43,6 +40,8 @@ import ViewNasharat from "./ViewNasharat";
 export default function NasharatList() {
   const { t } = useTranslation("nasharat");
   const navigate = useNavigate();
+  const { t: tc } = useTranslation("common");
+  const common = useMemo(() => getCommonTexts(tc), [tc]);
 
   const [nasharats, setNasharats] = useState([]);
   const [page, setPage] = useState(0);
@@ -62,7 +61,11 @@ export default function NasharatList() {
   const columns = useMemo(
     () => [
       { id: "docNo", label: t("docNo", "نمبر مکتوب / پارسل"), minWidth: 130 },
-      { id: "receiveDate", label: t("incomingDate", "تاریخ دریافت"), minWidth: 120 },
+      {
+        id: "receiveDate",
+        label: t("incomingDate", "تاریخ دریافت"),
+        minWidth: 120,
+      },
       { id: "sendDate", label: t("sendDate", "تاریخ ارسال"), minWidth: 120 },
       { id: "senderOrg", label: t("sender", "مرسل"), minWidth: 180 },
       { id: "receiverOrg", label: t("receiver", "مرسل الیه"), minWidth: 180 },
@@ -224,7 +227,11 @@ export default function NasharatList() {
             <TableBody>
               {nasharats.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={columns.length} align="center" sx={{ py: 6 }}>
+                  <TableCell
+                    colSpan={columns.length}
+                    align="center"
+                    sx={{ py: 6 }}
+                  >
                     <Typography color="text.secondary">
                       {t("noData", "هیڅ ډیټا موجود نه ده")}
                     </Typography>
@@ -240,9 +247,15 @@ export default function NasharatList() {
                     <TableCell align="center">
                       {formatHijriDateForDisplay(row.sendDate) || "—"}
                     </TableCell>
-                    <TableCell align="center">{row.senderOrgName || "—"}</TableCell>
-                    <TableCell align="center">{row.receiverOrgName || "—"}</TableCell>
-                    <TableCell align="center">{row.docTypeName || "—"}</TableCell>
+                    <TableCell align="center">
+                      {row.senderOrgName || "—"}
+                    </TableCell>
+                    <TableCell align="center">
+                      {row.receiverOrgName || "—"}
+                    </TableCell>
+                    <TableCell align="center">
+                      {row.docTypeName || "—"}
+                    </TableCell>
                     <TableCell align="center">
                       <IconButton onClick={(e) => handleClick(e, row)}>
                         <MoreVertIcon />
@@ -255,23 +268,22 @@ export default function NasharatList() {
           </Table>
         </TableContainer>
 
-
-          <TablePagination
-            rowsPerPageOptions={[10, 25, 50, 100]}
-            component="div"
-            count={totalCount}
-            rowsPerPage={rowsPerPage}
-            page={page}
-            onPageChange={(_, newPage) => setPage(newPage)}
-            onRowsPerPageChange={(e) => {
-              setRowsPerPage(+e.target.value);
-              setPage(0);
-            }}
-            labelRowsPerPage={t("rowsPerPage", "په هره پاڼه کې قطارونه")}
-            labelDisplayedRows={({ from, to, count }) =>
-              `${from}-${to} ${t("of", "له")} ${count !== -1 ? count : `${to}+`}`
-            }
-          />
+        <TablePagination
+          rowsPerPageOptions={[10, 25, 50, 100]}
+          component="div"
+          count={totalCount}
+          rowsPerPage={rowsPerPage}
+          page={page}
+          onPageChange={(_, newPage) => setPage(newPage)}
+          onRowsPerPageChange={(e) => {
+            setRowsPerPage(+e.target.value);
+            setPage(0);
+          }}
+          labelRowsPerPage={t("rowsPerPage", "په هره پاڼه کې قطارونه")}
+          labelDisplayedRows={({ from, to, count }) =>
+            `${from}-${to} ${t("of", "له")} ${count !== -1 ? count : `${to}+`}`
+          }
+        />
       </Paper>
 
       {/* Action Menu */}
@@ -302,25 +314,11 @@ export default function NasharatList() {
         nasharat={selectedNasharat}
         onSuccess={loadNasharats}
       />
-      <Dialog open={openDeleteDialog} onClose={() => setOpenDeleteDialog(false)}>
-        <DialogTitle>{t("deleteConfirm", "ډاډمن یاست؟")}</DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            {t(
-              "deleteMessage",
-              "ایا مطمئن یاست چې دا نشرات ړنګ کړئ؟ دا کار بیرته نه شي کیدلی."
-            )}
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenDeleteDialog(false)}>
-            {t("cancel", "لغوه")}
-          </Button>
-          <Button onClick={handleDelete} color="error" variant="contained">
-            {t("delete", "ړنګول")}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <ConfirmDeleteDialog
+        open={openDeleteDialog}
+        onClose={() => setOpenDeleteDialog(false)}
+        onConfirm={handleDelete}
+      />
     </Box>
   );
 }

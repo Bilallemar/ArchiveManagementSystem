@@ -41,7 +41,7 @@ export default function ViewMakzanAnnualReport({ open, onClose, report }) {
     let token = localStorage.getItem("JWT_TOKEN") || "";
     if (token.startsWith("Bearer ")) token = token.substring(7);
 
-    const url = `http://localhost:8081/api/hifziya-warada-sadera/download/${encodeURIComponent(filePath)}?token=${token}`;
+const url = `${import.meta.env.VITE_API_URL}/api/hifziya-warada-sadera/download/${encodeURIComponent(filePath)}?token=${encodeURIComponent(token)}`;
 
     if (["pdf", "jpg", "jpeg", "png", "gif", "webp"].includes(ext)) {
       window.open(url, "_blank");
@@ -159,7 +159,7 @@ export default function ViewMakzanAnnualReport({ open, onClose, report }) {
               </Typography>
             </Box>
           </Grid>
-  {report.cabinetFile && (
+          {report.cabinetFile && (
             <>
               <Grid item xs={12}>
                 <Typography
@@ -167,8 +167,7 @@ export default function ViewMakzanAnnualReport({ open, onClose, report }) {
                   fontWeight="bold"
                   color="primary.main"
                 >
-                                      {texts.cabinetAddress|| "پته کابینه (Cabinet Location)"}
-
+                  {texts.cabinetAddress || "پته کابینه (Cabinet Location)"}
                 </Typography>
                 <Divider sx={{ mt: 1 }} />
               </Grid>

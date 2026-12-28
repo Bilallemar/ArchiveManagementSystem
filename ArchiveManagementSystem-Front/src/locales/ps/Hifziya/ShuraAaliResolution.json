@@ -7,7 +7,7 @@
     "newYadasht": "د عالي شورا نوې یاداشت",
     "editYadasht": "د عالي شورا د یاداشت سمون",
     "viewYadasht": "د عالي شورا د یاداشت کتنه",
-    "viewMosawaba":"د عالي شورا د مصوبه کتنه",
+    "viewMosawaba": "د عالي شورا د مصوبه کتنه",
     "back": "بېرته ستنېدل"
   },
   "table": {
@@ -22,12 +22,12 @@
     "year": "د تصویب کال",
     "badgetype": "ډول",
     "remarks": "ملاحظات",
-    "actions": "اجراآت"
+    "actions": "کړنې"
   },
   "form": {
     "sendDate": "د لېږلو نېټه",
     "subject": "موضوع",
-    "senderReference": "د لېږونکي مرجع",
+    "senderReference": "مرسل",
     "title": "عنوان",
     "resolutionType": "د مصوبې ډول",
     "yadashtType": "د یاداشت ډول",
@@ -42,7 +42,7 @@
   "actions": {
     "view": "کتنه",
     "edit": "سمون",
-    "delete": "حذف",
+    "delete": "ړنګول",
     "save": "ثبت",
     "saveChanges": "د بدلونونو ثبت",
     "cancel": "لغوه",
@@ -56,28 +56,27 @@
   },
   "messages": {
     "loadError": "د مصوبو د بارولو پر مهال تېروتنه رامنځته شوه",
-    "deleteSuccess": "مصوبه په بریالیتوب سره حذف شوه",
-    "deleteFailed": "د مصوبې د حذف پر مهال تېروتنه رامنځته شوه",
+    "deleteSuccess": "مصوبه په بریالیتوب سره ړنګ شوه",
+    "deleteFailed": "د مصوبې د ړنګولو پر مهال تېروتنه رامنځته شوه",
     "updateSuccess": "مصوبه په بریالیتوب سره تازه شوه",
     "updateFailed": "د مصوبې د تازه کولو پر مهال تېروتنه رامنځته شوه",
     "created": "مصوبه په بریالیتوب سره ثبت شوه",
     "createFailed": "د مصوبې د ثبت پر مهال تېروتنه رامنځته شوه"
-
   },
   "deleteDialog": {
-    "confirmDelete": "د حذف تایید",
-    "deleteWarning": "ایا تاسو ډاډه یاست چې غواړئ دا مصوبه حذف کړئ؟ دا عمل بېرته نه راګرځي."
+    "confirmDelete": "د ړنګولو تایید",
+    "deleteWarning": "ایا تاسو ډاډه یاست چې غواړئ دا مصوبه ړنګ کړئ؟ دا عمل بېرته نه راګرځي."
   },
 
-    "cabinetAddress": "د آلماري پته اضافه کړئ",
-  "cabinet": "آلماري",
+  "cabinetAddress": "د الماری پته اضافه کړئ",
+  "cabinet": "الماري",
   "floor": "پوړ",
   "shelf": "شیلف",
   "file": "فایل",
   "files": "فایلونه",
   "shelfs": "شیلفونه",
   "floors": "پوړونه",
-      "subjectRequired": "د موضوع درج کول الزامي دي",
-      "rowsPerPage": "په هر مخ کې قطارونه",
-     "of": "له"
+  "subjectRequired": "د موضوع درج کول الزامي دي",
+  "rowsPerPage": "په هر مخ کې قطارونه",
+  "of": "له"
 }

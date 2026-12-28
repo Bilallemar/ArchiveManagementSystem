@@ -19,6 +19,9 @@ import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import api from "../../../services/api";
+import { toHijri } from "../../../utils/hijriCalendar";
+import { convertHijriToGregorian } from "../../../utils/hijriDateUtils";
+import PageHeader from "../../PageHeader";
 
 import getShuraAaliResolutionTexts from "../../../helpers/hifziya/ShuraAaliResolutionTexts";
 import { createShuraAaliResolution } from "../../../services/RepositoryManagement/shuraAaliResolutionApi";
@@ -50,16 +53,20 @@ export default function AddShuraAaliResolution() {
   const [form, setForm] = useState({
     sendDate: "",
     subject: "",
-    senderReference: "",
+    org: "",
     title: "",
     resolutionType: "",
     direction: validType,
     letterNumber: "",
     resolutionNo: "",
-    approvalYear: "",
+    approvalYear: String(toHijri(new Date()).year),
     remarks: "",
   });
-
+  const [orgs, setOrgs] = useState([]);
+  useEffect(() => {
+    api.get("/cabinet").then((res) => setCabinets(res.data || []));
+    api.get("/org").then((res) => setOrgs(res.data || []));
+  }, []);
   const [saving, setSaving] = useState(false);
   const pageTitle =
     validType === "MOSAWABA"
@@ -130,10 +137,12 @@ export default function AddShuraAaliResolution() {
     try {
       const payload = {
         ...form,
-        cabinetFile: selectedFile ? { id: parseInt(selectedFile) } : null, // ✅ add this
+        sendDate: convertHijriToGregorian(form.sendDate) || null,
+        org: form.org ? { id: parseInt(form.org) } : null,
+        cabinetFile: selectedFile ? { id: parseInt(selectedFile) } : null,
       };
 
-      await createShuraAaliResolution(payload); // ✅ send payload, not form
+      await createShuraAaliResolution(payload);
       toast.success(texts.created);
       navigate("/shura-aali-resolutions");
     } catch (err) {
@@ -145,17 +154,11 @@ export default function AddShuraAaliResolution() {
   };
   return (
     <Box sx={{ p: 3, maxWidth: 1400, mx: "auto" }}>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 3 }}>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(-1)}>
-          {texts.back}
-        </Button>
-        <Typography variant="h4" fontWeight="bold">
-          {pageTitle}
-        </Typography>
-      </Box>
-
-      {/* <PageBreadcrumbs /> */}
-
+      <PageHeader
+        title={pageTitle}
+        backLabel={texts.back}
+        onBack={() => navigate("/shura-aali-resolutions")}
+      />
       <Card
         sx={{
           borderRadius: 2,
@@ -189,13 +192,27 @@ export default function AddShuraAaliResolution() {
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <TextField
-                  fullWidth
-                  label={texts.senderReference}
-                  name="senderReference"
-                  value={form.senderReference}
-                  onChange={handleChange}
-                />
+                <FormControl fullWidth required error={!form.org}>
+                  <InputLabel id="sender-select-label">
+                    {texts.senderReference || "Sender (مرسل)"}
+                  </InputLabel>
+                  <Select
+                    labelId="sender-select-label"
+                    name="org"
+                    value={form.org || ""}
+                    label={texts.senderReference || "Sender"}
+                    onChange={handleChange}
+                  >
+                    <MenuItem value="">
+                      <em>{texts.selectOrg || "Select organization"}</em>
+                    </MenuItem>
+                    {orgs.map((org) => (
+                      <MenuItem key={org.id} value={org.id}>
+                        {org.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
               </Grid>
               <Grid item xs={12} sm={6}>
                 <TextField
@@ -243,7 +260,7 @@ export default function AddShuraAaliResolution() {
               <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
-                  label={texts.approvalYear}
+                  label={(texts.approvalYear || "د تصویب کال") + " (هجری)"}
                   name="approvalYear"
                   type="number"
                   value={form.approvalYear}
@@ -256,14 +273,15 @@ export default function AddShuraAaliResolution() {
                   fontWeight="bold"
                   sx={{ mb: 1 }}
                 >
-                  {texts.cabinetAddress || "د ذخیره کولو ځای (Storage Location)"}
+                  {texts.cabinetAddress ||
+                    "د ذخیره کولو ځای (Storage Location)"}
                 </Typography>
               </Grid>
               <Grid item xs={12} md={6}>
                 <FormControl fullWidth size="small">
                   <InputLabel>{texts.cabinet || "کابینه (Cabinet)"}</InputLabel>
                   <Select
-                    value={String(selectedCabinet)} // ✅ String()
+                    value={String(selectedCabinet)}
                     onChange={handleCabinetChange}
                     label={texts.cabinet || "کابینه (Cabinet)"}
                   >
@@ -281,7 +299,7 @@ export default function AddShuraAaliResolution() {
                 <FormControl fullWidth size="small" disabled={!selectedCabinet}>
                   <InputLabel>{texts.floor || "پوړ (Floor)"}</InputLabel>
                   <Select
-                    value={String(selectedFloor)} // ✅ String()
+                    value={String(selectedFloor)}
                     onChange={handleFloorChange}
                     label={texts.floor || "پوړ (Floor)"}
                   >
@@ -299,7 +317,7 @@ export default function AddShuraAaliResolution() {
                 <FormControl fullWidth size="small" disabled={!selectedFloor}>
                   <InputLabel>{texts.shelf || "ځای (Shelf)"}</InputLabel>
                   <Select
-                    value={String(selectedShelf)} // ✅ String()
+                    value={String(selectedShelf)}
                     onChange={handleShelfChange}
                     label={texts.shelf || "ځای (Shelf)"}
                   >
@@ -317,7 +335,7 @@ export default function AddShuraAaliResolution() {
                 <FormControl fullWidth size="small" disabled={!selectedShelf}>
                   <InputLabel>{texts.file || "فایل (File)"}</InputLabel>
                   <Select
-                    value={String(selectedFile)} // ✅ String()
+                    value={String(selectedFile)}
                     onChange={(e) => setSelectedFile(e.target.value)}
                     label={texts.file || "فایل (File)"}
                   >

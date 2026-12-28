@@ -28,6 +28,8 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { toHijri } from "../../../utils/hijriCalendar";
+
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
@@ -47,7 +49,7 @@ export default function EditMakzanAnnualReportDialog({
   const [formData, setFormData] = useState({
     provinceId: "",
     districtId: "",
-    year: "",
+    year: String(toHijri(new Date()).year),
     docTypeId: "",
     summaryWaseqa: "",
     description: "",
@@ -751,7 +753,9 @@ export default function EditMakzanAnnualReportDialog({
 
                   <Grid item xs={12} sm={6}>
                     <FormControl fullWidth size="small">
-                      <InputLabel>{texts.cabinet || "کابینه (Cabinet)"}</InputLabel>
+                      <InputLabel>
+                        {texts.cabinet || "کابینه (Cabinet)"}
+                      </InputLabel>
                       <Select
                         value={String(selectedCabinet)}
                         onChange={handleCabinetChange}

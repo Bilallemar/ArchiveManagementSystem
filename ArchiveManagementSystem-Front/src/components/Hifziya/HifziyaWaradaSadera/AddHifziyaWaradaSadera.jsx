@@ -1,4 +1,3 @@
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 import DeleteIcon from "@mui/icons-material/Delete";
 import FolderIcon from "@mui/icons-material/Folder";
@@ -31,6 +30,7 @@ import api from "../../../services/api";
 import { createHifziyaWaradaSadera } from "../../../services/RepositoryManagement/HifziyaWaradaSaderaAPI";
 import { convertHijriToGregorian } from "../../../utils/hijriDateUtils";
 import HijriDatePicker from "../../HijriDatePicker";
+import PageHeader from "../../PageHeader";
 
 export default function AddHifziyaWaradaSadera() {
   const { t } = useTranslation("hifziyaWaradaSadera");
@@ -326,20 +326,12 @@ export default function AddHifziyaWaradaSadera() {
   return (
     <Box sx={{ p: 2, maxWidth: 1400, mx: "auto" }}>
       {/* Header */}
-      <Box sx={{ mb: 4, display: "flex", alignItems: "center", gap: 2 }}>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate("/hifziya-warada-sadera")}
-          sx={{ color: "text.secondary" }}
-        >
-          {text.backToList || "Back"}
-        </Button>
-        <Typography variant="h4" fontWeight="bold">
-          {pageTitle}
-        </Typography>
-        {/* ✅ Badge showing وارده or صادره */}
-      </Box>
-
+      
+      <PageHeader
+        title={pageTitle}
+        backLabel={text.back}
+        onBack={() => navigate("/hifziya-warada-sadera")}
+      />
       <Card elevation={3} sx={{ borderRadius: 2 }}>
         <CardContent sx={{ p: { xs: 3, md: 5 } }}>
           <Box component="form" onSubmit={handleSubmit}>
@@ -714,16 +706,16 @@ export default function AddHifziyaWaradaSadera() {
                       fontWeight="bold"
                       sx={{ mb: 1 }}
                     >
-                      د کابینې پته (Cabinet Address)
+                     {text.cabinetAddress}
                     </Typography>
                   </Grid>
                   <Grid item xs={12} md={6}>
                     <FormControl fullWidth size="small">
-                      <InputLabel>کابینه (Cabinet)</InputLabel>
+                      <InputLabel> {text.cabinet || "کابینه"}</InputLabel>
                       <Select
                         value={String(selectedCabinet)} // ✅ String()
                         onChange={handleCabinetChange}
-                        label="کابینه (Cabinet)"
+                        label={text.cabinet || "کابینه"}
                       >
                         {cabinets.map((c) => (
                           <MenuItem key={c.id} value={String(c.id)}>
@@ -741,11 +733,11 @@ export default function AddHifziyaWaradaSadera() {
                       size="small"
                       disabled={!selectedCabinet}
                     >
-                      <InputLabel>پوړ (Floor)</InputLabel>
+                      <InputLabel> {text.floor || "پوړ"}</InputLabel>
                       <Select
                         value={String(selectedFloor)} // ✅ String()
                         onChange={handleFloorChange}
-                        label="پوړ (Floor)"
+                        label={text.floor || "پوړ"}
                       >
                         {floors.map((f) => (
                           <MenuItem key={f.id} value={String(f.id)}>
@@ -763,11 +755,11 @@ export default function AddHifziyaWaradaSadera() {
                       size="small"
                       disabled={!selectedFloor}
                     >
-                      <InputLabel>شیلف (Shelf)</InputLabel>
+                      <InputLabel> {text.shelf || "شیلف"}</InputLabel>
                       <Select
                         value={String(selectedShelf)} // ✅ String()
                         onChange={handleShelfChange}
-                        label="شیلف (Shelf)"
+                        label={text.shelf || "شیلف"}
                       >
                         {shelves.map((s) => (
                           <MenuItem key={s.id} value={String(s.id)}>
@@ -785,11 +777,11 @@ export default function AddHifziyaWaradaSadera() {
                       size="small"
                       disabled={!selectedShelf}
                     >
-                      <InputLabel>فایل (File)</InputLabel>
+                      <InputLabel> {text.file || "فایل"}</InputLabel>
                       <Select
                         value={String(selectedFile)} // ✅ String()
                         onChange={(e) => setSelectedFile(e.target.value)}
-                        label="فایل (File)"
+                        label={text.file || "فایل"}
                       >
                         {cabinetFiles.map((f) => (
                           <MenuItem key={f.id} value={String(f.id)}>

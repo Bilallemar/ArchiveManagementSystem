@@ -1,4 +1,3 @@
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 import DeleteIcon from "@mui/icons-material/Delete";
 import FolderIcon from "@mui/icons-material/Folder";
@@ -29,6 +28,8 @@ import { useNavigate } from "react-router-dom";
 import getMinotMakatibTexts from "../../../helpers/hifziya/MinotMakatib/MinotMakatibTexts";
 import api from "../../../services/api";
 import { createMinotMakatib } from "../../../services/RepositoryManagement/MinotMakatibAPI";
+import { toHijri } from "../../../utils/hijriCalendar";
+import PageHeader from "../../PageHeader";
 
 export default function AddMinotMakatib() {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ export default function AddMinotMakatib() {
   const [formData, setFormData] = useState({
     cartonNumber: "",
     letterNumber: "",
-    year: "",
+    year: String(toHijri(new Date()).year),
     subject: "",
     org: "",
     description: "",
@@ -50,7 +51,6 @@ export default function AddMinotMakatib() {
   const [isScanning, setIsScanning] = useState(false);
   const [scannerFiles, setScannerFiles] = useState([]);
 
-  // Cabinet states
   const [cabinets, setCabinets] = useState([]);
   const [floors, setFloors] = useState([]);
   const [shelves, setShelves] = useState([]);
@@ -192,26 +192,17 @@ export default function AddMinotMakatib() {
 
   return (
     <Box sx={{ p: 3, maxWidth: 1400, mx: "auto" }}>
-      <Box sx={{ mb: 4, display: "flex", alignItems: "center", gap: 2 }}>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate("/minot-makatib")}
-          sx={{ color: "text.secondary" }}
-        >
-          {text.back || "شاته"}
-        </Button>
-        <Typography variant="h4" fontWeight="bold">
-          {text.title || "نوی می نوټ مکتب ثبت کړئ"}
-        </Typography>
-      </Box>
-
+      <PageHeader
+        title={text.title}
+        backLabel={text.back}
+        onBack={() => navigate("/minot-makatib")}
+      />
       <Card
         sx={{ borderRadius: 2, boxShadow: "0px 4px 15px rgba(0,0,0,0.07)" }}
       >
         <CardContent sx={{ p: { xs: 3, md: 5 } }}>
           <form onSubmit={handleSubmit}>
             <Grid container spacing={4}>
-              {/* LEFT — Files & Scanner */}
               <Grid item xs={12} md={4}>
                 <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
                   <Card
@@ -406,7 +397,6 @@ export default function AddMinotMakatib() {
                 </Box>
               </Grid>
 
-              {/* RIGHT — Form Fields */}
               <Grid item xs={12} md={8}>
                 <Grid container spacing={2}>
                   <Grid item xs={12} sm={6}>
@@ -438,7 +428,7 @@ export default function AddMinotMakatib() {
                       fullWidth
                       size="small"
                       name="year"
-                      label={text.year || "کال"}
+                      label={(text.year || "کال") + " (هجری)"}
                       value={formData.year}
                       onChange={handleInputChange}
                       type="number"
@@ -474,7 +464,6 @@ export default function AddMinotMakatib() {
                     />
                   </Grid>
 
-                  {/* Cabinet Address */}
                   <Grid item xs={12}>
                     <Typography
                       variant="subtitle2"

@@ -29,5 +29,5 @@ export const deleteHifziyaHazari = (id) => api.delete(`/hifziya-hazari/${id}`);
 // HifziyaHazariAPI.jsx
 export const getFileDownloadUrl = (filename) => {
   const token = localStorage.getItem("jwtToken"); // ← use your actual key
-  return `http://localhost:8081/api/hifziya-hazari/download/${encodeURIComponent(filename)}?token=${token}`;
+  return `${import.meta.env.VITE_API_URL}/api/hifziya-hazari/download/${encodeURIComponent(filename)}?token=${encodeURIComponent(token)}`;
 };

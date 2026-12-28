@@ -30,9 +30,8 @@ import {
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
-import api from "../../services/api";
 import { useTranslation } from "react-i18next";
-import { t } from "i18next";
+import api from "../../services/api";
 
 // ─── API helpers ────────────────────────────────────────────────────────────
 const cabinetAPI = {
@@ -60,8 +59,7 @@ const cabinetAPI = {
 // ─── Small reusable dialog ───────────────────────────────────────────────────
 function FormDialog({ open, onClose, title, fields, onSave, loading }) {
   const [values, setValues] = useState({});
-    const { t } = useTranslation("CabinetManagement");
-  
+  const { t } = useTranslation("CabinetManagement");
 
   useEffect(() => {
     if (open) {
@@ -104,7 +102,7 @@ function FormDialog({ open, onClose, title, fields, onSave, loading }) {
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
         <Button onClick={onClose} variant="outlined" disabled={loading}>
-          {t("Cancel")}
+          {t("cancel")}
         </Button>
         <Button
           onClick={handleSave}
@@ -112,7 +110,7 @@ function FormDialog({ open, onClose, title, fields, onSave, loading }) {
           disabled={loading}
           startIcon={loading ? <CircularProgress size={16} /> : null}
         >
-          {t("Save")}
+          {t("save")}
         </Button>
       </DialogActions>
     </Dialog>
@@ -121,20 +119,20 @@ function FormDialog({ open, onClose, title, fields, onSave, loading }) {
 
 // ─── Delete confirm dialog ───────────────────────────────────────────────────
 function DeleteDialog({ open, onClose, onConfirm, name, loading }) {
-    const { t } = useTranslation("CabinetManagement");
+  const { t } = useTranslation("CabinetManagement");
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
       <DialogTitle sx={{ color: "error.main", fontWeight: "bold" }}>
-       {t("confirmDelete")}
+        {t("confirmDelete")}
       </DialogTitle>
       <DialogContent>
         <Typography>
-         {t("notRecoverable")} <strong>{name}</strong> {t("confirmDelete")}
+          {t("notRecoverable")} <strong>{name}</strong> {t("confirmDelete")}
         </Typography>
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
         <Button onClick={onClose} variant="outlined" disabled={loading}>
-          {t("Cancel")}
+          {t("cancel")}
         </Button>
         <Button
           onClick={onConfirm}
@@ -143,7 +141,7 @@ function DeleteDialog({ open, onClose, onConfirm, name, loading }) {
           disabled={loading}
           startIcon={loading ? <CircularProgress size={16} /> : null}
         >
-          {t("Delete")}
+          {t("delete")}
         </Button>
       </DialogActions>
     </Dialog>
@@ -302,7 +300,6 @@ function ShelfFiles({ shelfId, shelfName }) {
             ) : files.length === 0 ? (
               <Alert severity="info" sx={{ py: 0.5, fontSize: "0.8rem" }}>
                 {t("noFile")}
-
               </Alert>
             ) : (
               <List dense disablePadding>
@@ -419,7 +416,8 @@ function FloorShelves({ floorId }) {
   const [selected, setSelected] = useState(null);
   const [saving, setSaving] = useState(false);
 
- const { t } = useTranslation("CabinetManagement");
+  const { t, i18n } = useTranslation("CabinetManagement");
+  const isRTL = ["ps", "fa"].includes(i18n.language?.split("-")[0]);
   const load = async () => {
     setLoading(true);
     try {
@@ -979,8 +977,9 @@ export default function CabinetManagement() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [selected, setSelected] = useState(null);
   const [saving, setSaving] = useState(false);
-  const { t } = useTranslation("CabinetManagement");
+  const { t, i18n } = useTranslation("CabinetManagement");
 
+  const isRTL = ["ps", "fa"].includes(i18n.language?.split("-")[0]);
   const load = async () => {
     setLoading(true);
     try {
@@ -1066,10 +1065,11 @@ export default function CabinetManagement() {
           <Box>
             <Typography variant="h4" fontWeight="bold" color="primary.main">
               {t("cabinetManagement")}
-
             </Typography>
-            <Typography variant="body2" color="text.secondary">
-              {t("cabinet")} → {t("floor")} → {t("shelf")} → {t("file")}
+            <Typography variant="body2" color="text.secondary" dir="ltr">
+              {isRTL
+                ? "الماری ← پوړ ← شیلف ← فایل"
+                : "Cabinet → Floor → Shelf → File"}
             </Typography>
           </Box>
         </Box>
@@ -1080,7 +1080,8 @@ export default function CabinetManagement() {
           size="large"
           sx={{ borderRadius: 2, px: 3 }}
         >
-          {t("addCabinet")}        </Button>
+          {t("addCabinet")}{" "}
+        </Button>
       </Box>
 
       {/* Legend */}
@@ -1121,7 +1122,8 @@ export default function CabinetManagement() {
           color="text.secondary"
           sx={{ alignSelf: "center" }}
         >
-          {t("clickToExpand")}        </Typography>
+          {t("clickToExpand")}{" "}
+        </Typography>
       </Box>
 
       {/* Content */}
@@ -1182,7 +1184,11 @@ export default function CabinetManagement() {
             required: true,
             defaultValue: selected?.name,
           },
-          { name: "location", label: t("location"), defaultValue: selected?.location },
+          {
+            name: "location",
+            label: t("location"),
+            defaultValue: selected?.location,
+          },
           {
             name: "description",
             label: t("description"),

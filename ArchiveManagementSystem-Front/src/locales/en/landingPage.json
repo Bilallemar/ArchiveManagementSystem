@@ -36,5 +36,36 @@
     "Oct",
     "Nov",
     "Dec"
-  ]
+  ],
+  "chartDateFilter": "Date Filter for Chart",
+  "startDate": "Start Date",
+  "endDate": "End Date",
+  "filter": "Filter",
+  "clear": "Clear",
+  "thisYear": "this year",
+  "thisMonth": "this month",
+  "noData": "No data available",
+
+  "dashboardKeys": {
+    "totalArchive": "Total Archive",
+    "totalHifziya": "Total Hifziya",
+    "totalMakhzan": "Total Makhzan",
+    "totalIncoming": "Total Incoming",
+    "totalOutgoing": "Total Outgoing",
+    "totalNasharat": "Total Nasharat",
+    "archive": "Archive",
+    "hifziya": "Hifziya",
+    "makhzan": "Makhzan",
+    "incoming": "Incoming",
+    "outgoing": "Outgoing",
+    "nasharat": "Nasharat",
+    "sawanih": "Sawanih",
+    "hazari": "Attendance",
+    "waradaSadera": "Incoming/Outgoing",
+    "minotMakatib": "Letter Minutes",
+    "shuraAali": "Supreme Council Resolutions",
+    "receipts": "Receipts",
+    "annualReports": "Annual Reports",
+    "submissionReports": "Submission Reports"
+  }
 }

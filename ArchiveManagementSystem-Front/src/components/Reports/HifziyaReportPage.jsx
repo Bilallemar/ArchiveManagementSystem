@@ -8,49 +8,99 @@ import {
   CardContent,
   Chip,
   CircularProgress,
+  FormControl,
   Grid,
+  InputLabel,
+  MenuItem,
+  Paper,
+  Select,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
   TextField,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from "@mui/material";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
+import getReportTexts from "../../helpers/getReportTexts";
 import api from "../../services/api";
+import { toHijri } from "../../utils/hijriCalendar";
+import { convertHijriToGregorian } from "../../utils/hijriDateUtils";
+import { getQuarterDateRange, QUARTER_OPTIONS } from "../../utils/quarterUtils";
+import HijriDatePicker from "../HijriDatePicker";
 
 const FIELD_HEIGHT = 40;
 
 export default function HifziyaReportPage() {
-  const [yearFrom, setYearFrom] = useState("");
-  const [yearTo, setYearTo] = useState("");
+  const { t, i18n } = useTranslation("reports");
+  // Recomputed whenever the language changes (t changes with the language)
+  const texts = useMemo(() => getReportTexts(t), [t, i18n.language]);
+  const dir = i18n.dir();
+  const cellAlign = dir === "rtl" ? "right" : "left";
+
+  // Language sent to the backend: "fa" (Dari) or "ps" (Pashto)
+  const rawLang = (i18n.resolvedLanguage || i18n.language || "ps")
+    .split("-")[0]
+    .toLowerCase();
+  const lang = ["fa", "dr", "prs"].includes(rawLang) ? "fa" : "ps";
+
+  const [filterMode, setFilterMode] = useState("range");
+
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+
+  const [quarterYear, setQuarterYear] = useState(toHijri(new Date()).year);
+  const [quarter, setQuarter] = useState(1);
 
   const [reportData, setReportData] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
-  const buildParams = () => ({
-    yearFrom: yearFrom || undefined,
-    yearTo: yearTo || undefined,
-  });
+  const handleHijriDateChange = (setter) => (hijriDate) => setter(hijriDate);
+
+  const buildParams = () => {
+    if (filterMode === "quarter") {
+      const { dateFrom: qFrom, dateTo: qTo } = getQuarterDateRange(
+        quarterYear,
+        quarter,
+      );
+      return { dateFrom: qFrom, dateTo: qTo };
+    }
+    return {
+      dateFrom: dateFrom ? convertHijriToGregorian(dateFrom) : undefined,
+      dateTo: dateTo ? convertHijriToGregorian(dateTo) : undefined,
+    };
+  };
 
   const handleSearch = async () => {
     try {
       setLoadingPreview(true);
       setHasSearched(true);
       const response = await api.get("/reports/hifziya/preview", {
-        params: buildParams(),
+        params: { ...buildParams(), lang },
       });
       setReportData(response.data);
     } catch (err) {
       console.error("Report preview error:", err);
-      toast.error("د معلوماتو په راخیستلو کې ستونزه رامنځته شوه");
+      setReportData(null);
+      toast.error(texts.previewError);
     } finally {
       setLoadingPreview(false);
     }
   };
 
   const handleReset = () => {
-    setYearFrom("");
-    setYearTo("");
+    setDateFrom("");
+    setDateTo("");
+    setQuarterYear(toHijri(new Date()).year);
+    setQuarter(1);
     setReportData(null);
     setHasSearched(false);
   };
@@ -59,7 +109,7 @@ export default function HifziyaReportPage() {
     try {
       setDownloading(true);
       const response = await api.get("/reports/hifziya", {
-        params: buildParams(),
+        params: { ...buildParams(), lang },
         responseType: "blob",
       });
 
@@ -76,10 +126,10 @@ export default function HifziyaReportPage() {
       link.remove();
       window.URL.revokeObjectURL(url);
 
-      toast.success("راپور ډاونلوډ شو");
+      toast.success(texts.downloadSuccess);
     } catch (err) {
       console.error("Report download error:", err);
-      toast.error("د راپور جوړولو کې ستونزه رامنځته شوه");
+      toast.error(texts.downloadError);
     } finally {
       setDownloading(false);
     }
@@ -87,11 +137,31 @@ export default function HifziyaReportPage() {
 
   const grandTotal = reportData?.grandTotal ?? 0;
 
+  // One row per category, built from the counts the preview endpoint returns
+  const summaryRows = reportData
+    ? [
+        { label: texts.sawanih, count: reportData.totalSawanih },
+        { label: texts.hazari, count: reportData.totalHazari },
+        { label: texts.indraj, count: reportData.totalIndraj },
+        {
+          label: texts.incoming,
+          count: reportData.totalWaradaSaderaIncoming,
+        },
+        {
+          label: texts.outgoing,
+          count: reportData.totalWaradaSaderaOutgoing,
+        },
+        { label: texts.minotMakatib, count: reportData.totalMinotMakatib },
+        { label: texts.mosawaba, count: reportData.totalMosawaba },
+        { label: texts.yadasht, count: reportData.totalYadasht },
+      ]
+    : [];
+
   return (
-    <Box sx={{ p: 2, maxWidth: 1000, mx: "auto" }} dir="rtl">
+    <Box sx={{ p: 2, maxWidth: 1200, mx: "auto" }} dir={dir}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" fontWeight="bold">
-          د حفظیه راپور
+          {texts.hifziyaTitle}
         </Typography>
       </Box>
 
@@ -105,29 +175,72 @@ export default function HifziyaReportPage() {
       >
         <CardContent sx={{ p: { xs: 3, md: 5 } }}>
           <Grid container spacing={2} alignItems="center">
-            <Grid item xs={12} sm={6} md={3}>
-              <TextField
-                fullWidth
+            <Grid item xs={12}>
+              <ToggleButtonGroup
                 size="small"
-                type="number"
-                label="د کال نه"
-                value={yearFrom}
-                onChange={(e) => setYearFrom(e.target.value)}
-                InputLabelProps={{ shrink: true }}
-              />
+                value={filterMode}
+                exclusive
+                onChange={(e, val) => val && setFilterMode(val)}
+                sx={{ mb: 2 }}
+              >
+                <ToggleButton value="range">{texts.filterRange}</ToggleButton>
+                <ToggleButton value="quarter">
+                  {texts.filterQuarter}
+                </ToggleButton>
+              </ToggleButtonGroup>
             </Grid>
 
-            <Grid item xs={12} sm={6} md={3}>
-              <TextField
-                fullWidth
-                size="small"
-                type="number"
-                label="تر کال پورې"
-                value={yearTo}
-                onChange={(e) => setYearTo(e.target.value)}
-                InputLabelProps={{ shrink: true }}
-              />
-            </Grid>
+            {filterMode === "quarter" ? (
+              <>
+                <Grid item xs={12} sm={6} md={3}>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    type="number"
+                    label={texts.yearHijri}
+                    value={quarterYear}
+                    onChange={(e) => setQuarterYear(Number(e.target.value))}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6} md={3}>
+                  <FormControl fullWidth size="small">
+                    <InputLabel>{texts.quarter}</InputLabel>
+                    <Select
+                      value={quarter}
+                      label={texts.quarter}
+                      onChange={(e) => setQuarter(Number(e.target.value))}
+                    >
+                      {QUARTER_OPTIONS.map((q) => (
+                        <MenuItem key={q.value} value={q.value}>
+                          {texts.quarterLabel(q.value)}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                </Grid>
+              </>
+            ) : (
+              <>
+                <Grid item xs={12} sm={6} md={3}>
+                  <HijriDatePicker
+                    fullWidth
+                    size="small"
+                    label={texts.startDate}
+                    value={dateFrom}
+                    onChange={handleHijriDateChange(setDateFrom)}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6} md={3}>
+                  <HijriDatePicker
+                    fullWidth
+                    size="small"
+                    label={texts.endDate}
+                    value={dateTo}
+                    onChange={handleHijriDateChange(setDateTo)}
+                  />
+                </Grid>
+              </>
+            )}
 
             <Grid item xs={12} sm={6} md={3}>
               <Button
@@ -148,7 +261,7 @@ export default function HifziyaReportPage() {
                   "&:hover": { bgcolor: "#1e88e5" },
                 }}
               >
-                {loadingPreview ? "روان دی..." : "لټون"}
+                {loadingPreview ? texts.loading : texts.search}
               </Button>
             </Grid>
 
@@ -169,10 +282,9 @@ export default function HifziyaReportPage() {
                     disabled={loadingPreview}
                     sx={{ height: FIELD_HEIGHT }}
                   >
-                    پاکول
+                    {texts.reset}
                   </Button>
                 )}
-
                 <Button
                   variant="outlined"
                   startIcon={
@@ -186,7 +298,7 @@ export default function HifziyaReportPage() {
                   disabled={downloading || !hasSearched || grandTotal === 0}
                   sx={{ height: FIELD_HEIGHT }}
                 >
-                  {downloading ? "روان دی..." : "راپور ډاونلوډ کړئ"}
+                  {downloading ? texts.loading : texts.download}
                 </Button>
               </Box>
             </Grid>
@@ -194,33 +306,54 @@ export default function HifziyaReportPage() {
             {reportData && (
               <Grid item xs={12}>
                 <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 1 }}>
-                  <Chip size="small" label={`ټول: ${grandTotal}`} />
                   <Chip
                     size="small"
-                    variant="outlined"
-                    label={`سوانح: ${reportData.totalSawanih}`}
+                    label={`${texts.totalLabel}: ${grandTotal}`}
                   />
                   <Chip
                     size="small"
                     variant="outlined"
-                    label={`حضري: ${reportData.totalHazari}`}
+                    label={`${texts.sawanih}: ${reportData.totalSawanih}`}
                   />
                   <Chip
                     size="small"
                     variant="outlined"
-                    label={`انداج: ${reportData.totalIndraj}`}
+                    label={`${texts.hazari}: ${reportData.totalHazari}`}
+                  />
+                  <Chip
+                    size="small"
+                    variant="outlined"
+                    label={`${texts.indraj}: ${reportData.totalIndraj}`}
                   />
                   <Chip
                     size="small"
                     color="success"
                     variant="outlined"
-                    label={`واردات: ${reportData.totalWaradaSaderaIncoming}`}
+                    label={`${texts.incoming}: ${reportData.totalWaradaSaderaIncoming}`}
                   />
                   <Chip
                     size="small"
                     color="info"
                     variant="outlined"
-                    label={`صادرات: ${reportData.totalWaradaSaderaOutgoing}`}
+                    label={`${texts.outgoing}: ${reportData.totalWaradaSaderaOutgoing}`}
+                  />
+                  <Chip
+                    size="small"
+                    color="secondary"
+                    variant="outlined"
+                    label={`${texts.minotMakatib}: ${reportData.totalMinotMakatib}`}
+                  />
+                  <Chip
+                    size="small"
+                    color="warning"
+                    variant="outlined"
+                    label={`${texts.mosawaba}: ${reportData.totalMosawaba}`}
+                  />
+                  <Chip
+                    size="small"
+                    color="warning"
+                    variant="outlined"
+                    label={`${texts.yadasht}: ${reportData.totalYadasht}`}
                   />
                 </Box>
               </Grid>
@@ -229,18 +362,58 @@ export default function HifziyaReportPage() {
         </CardContent>
       </Card>
 
-      {hasSearched &&
-        !loadingPreview &&
-        (grandTotal === 0 ? (
-          <Alert severity="warning">
-            د دې فلټر پر بنسټ هېڅ سند ونه موندل شو
+      <Card sx={{ borderRadius: 2, overflow: "hidden" }}>
+        {!hasSearched ? (
+          <Alert severity="info" sx={{ borderRadius: 0 }}>
+            {texts.hifziyaHint ?? texts.archiveHint}
+          </Alert>
+        ) : loadingPreview ? (
+          <Box sx={{ display: "flex", justifyContent: "center", p: 5 }}>
+            <CircularProgress size={28} />
+          </Box>
+        ) : !reportData || grandTotal === 0 ? (
+          <Alert severity="warning" sx={{ borderRadius: 0 }}>
+            {texts.noDocsFound}
           </Alert>
         ) : (
-          <Alert severity="success">
-            راپور چمتو دی — د ډاونلوډ تڼۍ کېکاږئ ترڅو د لنډیز راپور فایل ترلاسه
-            کړئ
-          </Alert>
-        ))}
+          <>
+            <Alert severity="success" sx={{ borderRadius: 0 }}>
+              {texts.hifziyaReady}
+            </Alert>
+            <TableContainer component={Paper} elevation={0}>
+              <Table size="small">
+                <TableHead>
+                  <TableRow sx={{ bgcolor: "grey.100" }}>
+                    <TableCell align={cellAlign}>{texts.colNo}</TableCell>
+                    <TableCell align={cellAlign}>{texts.colCategory}</TableCell>
+                    <TableCell align={cellAlign}>
+                      {texts.colCount ?? texts.totalLabel}
+                    </TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {summaryRows.map((row, idx) => (
+                    <TableRow key={idx} hover>
+                      <TableCell align={cellAlign}>{idx + 1}</TableCell>
+                      <TableCell align={cellAlign}>{row.label}</TableCell>
+                      <TableCell align={cellAlign}>{row.count ?? 0}</TableCell>
+                    </TableRow>
+                  ))}
+                  <TableRow sx={{ bgcolor: "grey.50" }}>
+                    <TableCell align={cellAlign} />
+                    <TableCell align={cellAlign} sx={{ fontWeight: "bold" }}>
+                      {texts.totalLabel}
+                    </TableCell>
+                    <TableCell align={cellAlign} sx={{ fontWeight: "bold" }}>
+                      {grandTotal}
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </>
+        )}
+      </Card>
     </Box>
   );
 }

@@ -1,22 +1,22 @@
 {
-  "cabinetManagement": "د آلماریو مدیریت",
-  "cabinet": "آلماری",
+  "cabinetManagement": "د الماریو مدیریت",
+  "cabinet": "الماری",
   "floor": "پوړ",
   "shelf": "شیلف",
   "file": "فایل",
-  
+
   "files": "فایلونه",
   "shelfs": "شیلفونه",
 
   "floors": "پوړونه",
-  "newCabinet": "نوی آلماری",
+  "newCabinet": "نوی الماری",
   "newFloor": "نوی پوړ",
   "newShelf": "نوی شیلف",
   "newFile": "نوی فایل",
 
-  "addCabinet": "نوې آلماری اضافه کړئ",
-  "editCabinet": "آلماری سمول",
-  "deleteCabinet": "آلماری حذف",
+  "addCabinet": "نوې الماری اضافه کړئ",
+  "editCabinet": "الماری سمول",
+  "deleteCabinet": "الماری حذف",
 
   "addFloor": "نوی پوړ اضافه کړئ",
   "editFloor": "پوړ سمول",
@@ -39,7 +39,7 @@
   "cancel": "لغوه",
   "delete": "حذف",
 
-  "noCabinet": "هیڅ آلماری نشته — لومړی اضافه کړئ",
+  "noCabinet": "هیڅ الماری نشته — لومړی اضافه کړئ",
   "noFloor": "هیڅ پوړ نشته — لومړی اضافه کړئ",
   "noShelf": "هیڅ شیلف نشته",
   "noFile": "هیڅ فایل نشته",

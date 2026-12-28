@@ -179,11 +179,16 @@ public class AdminController {
         return ResponseEntity.ok("Credentials expiry status updated");
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/update-password")
     public ResponseEntity<String> updatePassword(@RequestParam Long userId,
-            @RequestParam String password) {
+            @RequestParam String newPassword) {
+        if (newPassword == null || newPassword.length() < 6) {
+            return ResponseEntity.badRequest()
+                    .body("Password must be at least 6 characters");
+        }
         try {
-            userService.updatePassword(userId, password);
+            userService.updatePassword(userId, newPassword);
             return ResponseEntity.ok("Password updated");
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());

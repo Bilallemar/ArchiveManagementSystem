@@ -16,7 +16,7 @@
       "summary": "د مطلب خلاصه",
       "description": "ملاحظات",
       "direction": "نوعیت",
-      "actions": "عملیات"
+      "actions": "کړنې"
     }
   },
   "filter": {
@@ -31,17 +31,18 @@
   "actions": {
     "view": "کتل",
     "edit": "سمون",
-    "delete": "حذف",
+    "delete": "ړنګول",
     "newWarada": "نوی وارده",
-    "newSadera": "نوی صادره"
+    "newSadera": "نوی صادره",
+    "back": "شاته"
   },
   "deleteDialog": {
-    "title": "سند حذف شي؟",
-    "text": "آیا باوري یاست چې دا سند حذف کړئ؟ دا عمل بېرته نه راګرځي.",
+    "title": "سند ړنګ شي؟",
+    "text": "آیا باوري یاست چې دا سند ړنګ کړئ؟ دا عمل بېرته نه راګرځي.",
     "cancel": "لغوه",
-    "confirm": "حذف",
-    "success": "سند په بریالیتوب حذف شو",
-    "error": "د سند حذف ناکام شو"
+    "confirm": "ړنګول",
+    "success": "سند په بریالیتوب ړنګ شو",
+    "error": "د سند ړنګول ناکام شو"
   },
   "scanner": {
     "folderPath": "د سکنر فولډر",
@@ -60,7 +61,7 @@
     "loadError": "د فایل پورته کولو ستونزه"
   },
   "upload": {
-    "manualUpload": "فایل په لاس اضافه کړئ",
+    "manualUpload": "فایل  ضمیمه کړئ",
     "readyToUpload": "د پورته کولو لپاره چمتو",
     "removeAll": "ټول لرې کړئ"
   },
@@ -116,8 +117,8 @@
   },
   "viewOutgoing": "د صادره اسنادو لیدل",
   "viewIncoming": "د وارده اسنادو لیدل",
-  "cabinetAddress": "د آلماري پته اضافه کړئ",
-  "cabinet": "آلماري",
+  "cabinetAddress": "د الماری پته اضافه کړئ",
+  "cabinet": "الماري",
   "floor": "پوړ",
   "shelf": "شیلف",
   "file": "فایل",

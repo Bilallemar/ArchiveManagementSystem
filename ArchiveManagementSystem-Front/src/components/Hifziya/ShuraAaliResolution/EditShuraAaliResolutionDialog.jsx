@@ -19,6 +19,7 @@ import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
+import { toHijri } from "../../../utils/hijriCalendar";
 
 import getShuraAaliResolutionTexts from "../../../helpers/hifziya/ShuraAaliResolutionTexts";
 import api from "../../../services/api"; // ✅ add this import
@@ -47,18 +48,20 @@ export default function EditShuraAaliResolutionDialog({
   const [formData, setFormData] = useState({
     sendDate: "",
     subject: "",
-    senderReference: "",
+    org: "",
     title: "",
     resolutionType: "",
     letterNumber: "",
     resolutionNo: "",
-    approvalYear: "",
+    approvalYear: String(toHijri(new Date()).year),
+
     remarks: "",
     direction: validType,
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [orgs, setOrgs] = useState([]);
 
   // ✅ Cabinet states
   const [cabinets, setCabinets] = useState([]);
@@ -73,6 +76,7 @@ export default function EditShuraAaliResolutionDialog({
   // ✅ Load cabinets once on mount
   useEffect(() => {
     api.get("/cabinet").then((res) => setCabinets(res.data || []));
+    api.get("/org").then((res) => setOrgs(res.data || []));
   }, []);
 
   // ✅ Load form data + existing cabinet selection when dialog opens
@@ -81,7 +85,7 @@ export default function EditShuraAaliResolutionDialog({
       setFormData({
         sendDate: convertGregorianToHijri(resolution.sendDate) || "",
         subject: resolution.subject || "",
-        senderReference: resolution.senderReference || "",
+        org: resolution.org?.id ? String(resolution.org.id) : "",
         title: resolution.title || "",
         resolutionType: resolution.resolutionType || "",
         direction: resolution.direction || "MOSAWABA",
@@ -186,8 +190,8 @@ export default function EditShuraAaliResolutionDialog({
 
   const pageTitle =
     formData.direction === "MOSAWABA"
-      ? texts.editResolution || "ویرایش مصوبه"
-      : texts.editYadasht || "ویرایش یاداشت";
+      ? texts.editResolution || "اصلاح مصوبه"
+      : texts.editYadasht || "اصلاح یاداشت";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -203,7 +207,7 @@ export default function EditShuraAaliResolutionDialog({
       const payload = {
         sendDate: convertHijriToGregorian(formData.sendDate) || null,
         subject: formData.subject.trim(),
-        senderReference: formData.senderReference?.trim() || null,
+        org: formData.org ? { id: parseInt(formData.org) } : null,
         title: formData.title?.trim() || null,
         resolutionType: formData.resolutionType?.trim() || null,
         direction: formData.direction,
@@ -269,13 +273,27 @@ export default function EditShuraAaliResolutionDialog({
               </Grid>
 
               <Grid item xs={12} sm={6}>
-                <TextField
-                  fullWidth
-                  name="senderReference"
-                  label={texts.senderReference}
-                  value={formData.senderReference}
-                  onChange={handleInputChange}
-                />
+                <FormControl fullWidth required error={!formData.org}>
+                  <InputLabel id="sender-select-label">
+                    {texts.senderReference || "Sender (مرسل)"}
+                  </InputLabel>
+                  <Select
+                    labelId="sender-select-label"
+                    name="org"
+                    value={formData.org || ""}
+                    label={texts.senderReference || "Sender"}
+                    onChange={handleInputChange}
+                  >
+                    <MenuItem value="">
+                      <em>{texts.selectOrg || "Select organization"}</em>
+                    </MenuItem>
+                    {orgs.map((org) => (
+                      <MenuItem key={org.id} value={org.id}>
+                        {org.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
               </Grid>
 
               <Grid item xs={12} sm={6}>
@@ -322,7 +340,7 @@ export default function EditShuraAaliResolutionDialog({
                 />
               </Grid>
 
-              <Grid item xs={12} sm={6}>
+              {/* <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
                   name="approvalYear"
@@ -332,9 +350,19 @@ export default function EditShuraAaliResolutionDialog({
                   onChange={handleInputChange}
                   inputProps={{ min: 1300, max: 1500 }}
                 />
+              </Grid> */}
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  fullWidth
+                  label={(texts.approvalYear || "د تصویب کال") + " (هجری)"}
+                  name="approvalYear"
+                  type="number"
+                  value={formData.approvalYear}
+                  onChange={handleInputChange}
+                />
               </Grid>
 
-              <Grid item xs={12}>
+              {/* <Grid item xs={12}>
                 <TextField
                   fullWidth
                   multiline
@@ -345,7 +373,7 @@ export default function EditShuraAaliResolutionDialog({
                   onChange={handleInputChange}
                   placeholder={texts.remarksPlaceholder}
                 />
-              </Grid>
+              </Grid> */}
 
               {/* ✅ Cabinet Section */}
               <Grid item xs={12}>
@@ -354,7 +382,7 @@ export default function EditShuraAaliResolutionDialog({
                   fontWeight="bold"
                   sx={{ mb: 1 }}
                 >
-                 {texts.cabinetAddress || "آدرس کابینه"}
+                  {texts.cabinetAddress || "آدرس کابینه"}
                 </Typography>
               </Grid>
 

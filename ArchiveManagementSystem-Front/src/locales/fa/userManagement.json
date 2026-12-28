@@ -1,12 +1,12 @@
 {
-  "userManagementPageTitle": "تخصیص مدیریت کاربران",
+  "userManagementPageTitle": "تعین دسترسی مدیریت استفاده کننده گان",
   "userManagementPageDescription": "هر کاربر را به یک بخش مدیریت تخصیص دهید.",
   "assignInfo": "هر کاربر را به یک بخش مدیریت تخصیص دهید. کاربران تنها به اطلاعات بخش خود دسترسی دارند. مدیران به تمام بخش‌ها دسترسی دارند.",
   "username": "نام کاربری",
   "email": "ایمیل",
-  "role": "نقش",
+  "role": "صلاحیت",
   "currentManagement": "مدیریت فعلی",
-  "assignNewManagement": "تخصیص مدیریت جدید",
+  "assignNewManagement": " تعین کاربر جدید",
   "actions": "عملیات",
   "createdDate": "تاریخ ایجاد",
   "newUser": "کاربر جدید",
@@ -22,5 +22,21 @@
   "errorLoadData": "بارگذاری اطلاعات ناموفق بود",
   "successAssign": "مدیریت با موفقیت تخصیص یافت!",
   "errorAssign": "تخصیص مدیریت ناموفق بود",
-  "errorSelectManagement": "لطفاً یک مدیریت انتخاب کنید"
+  "errorSelectManagement": "لطفاً یک مدیریت انتخاب کنید",
+
+  "activate": "فعال کردن",
+  "deactivate": "غیرفعال کردن",
+  "changePassword": "تغییر رمز عبور",
+  "changePasswordFor": "تغییر رمز عبور - {{name}}",
+  "newPassword": "رمز عبور جدید",
+  "confirm": "تأیید",
+  "cancel": "لغو",
+  "confirmActivate": "آیا مطمئن هستید که این کاربر را فعال کنید؟",
+  "confirmDeactivate": "آیا مطمئن هستید که این کاربر را غیرفعال کنید؟",
+  "userActivated": "کاربر فعال شد",
+  "userDeactivated": "کاربر غیرفعال شد",
+  "passwordMinLength": "رمز عبور باید حداقل ۶ حرف باشد",
+  "passwordChanged": "رمز عبور با موفقیت تغییر کرد",
+  "errorGeneric": "مشکلی پیش آمد",
+  "none": "هیچ"
 }

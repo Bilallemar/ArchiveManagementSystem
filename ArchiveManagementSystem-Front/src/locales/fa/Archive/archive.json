@@ -33,17 +33,16 @@
   "descriptionPlaceholder": "ملاحظات مربوطه را درج نمایید",
 
   "view": "مشاهده",
-  "edit": "ویرایش",
+  "edit": "اصلاح",
   "delete": "حذف",
   "save": "ثبت",
   "cancel": "انصراف",
   "close": "بستن",
   "back": "بازگشت",
 
-  "actions": "اجراآت",
+  "actions": "عمل",
   "rowsPerPage": "تعداد در هر صفحه",
-     "of": "از",
-
+  "of": "از",
 
   "search": "جستجو",
   "filter": "فیلتر",
