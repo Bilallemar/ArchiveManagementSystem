@@ -122,6 +122,17 @@ public class AuthController {
             return new ResponseEntity<Object>(map, HttpStatus.FORBIDDEN);
         }
 
+        // 2FA users get only a temporary token until the code is verified
+        if (user.isTwoFactorEnabled()) {
+            return ResponseEntity.ok(Map.of(
+                    "is2faRequired", true,
+                    "tempToken", jwtUtils.generateTwoFactorToken(user.getUserName())));
+        }
+
+        return ResponseEntity.ok(buildLoginResponse(userDetails, user));
+    }
+
+    private Map<String, Object> buildLoginResponse(UserDetailsImpl userDetails, User user) {
         // Generate JWT with management information
         String jwtToken = jwtUtils.generateTokenFromUsername(userDetails);
 
@@ -152,7 +163,7 @@ public class AuthController {
                     " | No management required");
         }
 
-        return ResponseEntity.ok(response);
+        return response;
     }
 
     @PostMapping("/public/signup")
@@ -319,17 +330,20 @@ public class AuthController {
     }
 
     @PostMapping("/public/verify-2fa-login")
-    public ResponseEntity<String> verify2FALogin(@RequestParam int code,
+    public ResponseEntity<?> verify2FALogin(@RequestParam int code,
             @RequestParam String jwtToken) {
-        String username = jwtUtils.getUserNameFromJwtToken(jwtToken);
-        User user = userService.findByUsername(username);
-        boolean isValid = userService.validate2FACode(user.getUserId(), code);
-        if (isValid) {
-            return ResponseEntity.ok("2FA Verified");
-        } else {
+        if (!jwtUtils.validateJwtToken(jwtToken) || !jwtUtils.isTwoFactorToken(jwtToken)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body("Invalid 2FA Code");
+                    .body(new MessageResponse("Login expired. Please sign in again."));
         }
+
+        User user = userService.findByUsername(jwtUtils.getUserNameFromJwtToken(jwtToken));
+        if (!user.isEnabled() || !userService.validate2FACode(user.getUserId(), code)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(new MessageResponse("Invalid 2FA Code"));
+        }
+
+        return ResponseEntity.ok(buildLoginResponse(UserDetailsImpl.build(user), user));
     }
 
     @GetMapping("/profile")

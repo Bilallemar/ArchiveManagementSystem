@@ -43,7 +43,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
                 jwt = request.getParameter("token"); // ← for file downloads
             }
 
-            if (jwt != null && jwtUtils.validateJwtToken(jwt)) {
+            if (jwt != null && jwtUtils.validateJwtToken(jwt) && !jwtUtils.isTwoFactorToken(jwt)) {
                 String username = jwtUtils.getUserNameFromJwtToken(jwt);
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
                 // A disabled user's old token must stop working immediately

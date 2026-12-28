@@ -5,9 +5,11 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.MCIT.ArchiveManagementSystem.models.FileEntity;
 import com.MCIT.ArchiveManagementSystem.repositories.FileRepository;
+import com.MCIT.ArchiveManagementSystem.security.ManagementSecurityService;
 
 import java.io.File;
 import java.io.IOException;
@@ -30,10 +32,47 @@ public class FileService {
     @Value("${spring.file.directory}")
     private String uploadDir;
     
-    private final FileRepository fileRepository;
+    private static final Long HIFZIYA_ID = 2L;
+    private static final Long MAKHZAN_ID = 3L;
 
-    public FileService(FileRepository fileRepository) {
+    private final FileRepository fileRepository;
+    private final ManagementSecurityService managementSecurity;
+
+    public FileService(FileRepository fileRepository, ManagementSecurityService managementSecurity) {
         this.fileRepository = fileRepository;
+        this.managementSecurity = managementSecurity;
+    }
+
+    // A user may open a file only if one of its records belongs to the user's department
+    private boolean canOpenFile(String fileName) {
+        if (hasAccessTo(null)) {
+            return true; // admin
+        }
+        return fileRepository.findAllByFilePath(fileName).stream()
+                .map(this::getOwnerManagementId)
+                .anyMatch(ownerId -> ownerId != null && hasAccessTo(ownerId));
+    }
+
+    private Long getOwnerManagementId(FileEntity f) {
+        if (f.getMakzanReceipt() != null || f.getMakhzanWaradaSadera() != null
+                || f.getMakzanAnnualReport() != null || f.getMakzanSubmissionReport() != null) {
+            return MAKHZAN_ID;
+        }
+        if (f.getHifziyaWaradaSadera() != null || f.getHifziyaHazari() != null
+                || f.getSawanih() != null || f.getMinotMakatib() != null) {
+            return HIFZIYA_ID;
+        }
+        return null;
+    }
+
+    // With null, only an admin passes
+    private boolean hasAccessTo(Long managementId) {
+        try {
+            managementSecurity.validateManagementAccess(managementId);
+            return true;
+        } catch (ResponseStatusException e) {
+            return false;
+        }
     }
 
     // Save a single file
@@ -145,6 +184,12 @@ public class FileService {
      * Enhanced with clear Pashto error messages
      */
     public Resource loadFileAsResource(String fileName) {
+        if (!canOpenFile(fileName)) {
+            logger.warn("File access denied (not in the user's department): {}", fileName);
+            // Same answer as a missing file, so nobody learns that the file exists
+            throw new RuntimeException("فایل په سرور کې نشته: " + fileName);
+        }
+
         try {
             logger.info("🔍 د فایل لټون پیل کیږي: {}", fileName);
             logger.info("📁 اپلوډ ډایرکټوری: {}", uploadDir);

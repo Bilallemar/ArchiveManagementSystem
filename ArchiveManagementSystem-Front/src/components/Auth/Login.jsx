@@ -1,4 +1,3 @@
-import { jwtDecode } from "jwt-decode";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
@@ -77,17 +76,13 @@ const Login = () => {
       setLoading(true);
       const response = await api.post("/auth/public/signin", data);
 
-      if (response.status === 200 && response.data.jwtToken) {
-        const decodedToken = jwtDecode(response.data.jwtToken);
-
-        if (decodedToken.is2faEnabled) {
-          setTempJwtToken(response.data.jwtToken);
-          toast.success(texts.verify2FADescription);
-          setStep(2);
-        } else {
-          handleSuccessfulLogin(response.data);
-        }
-
+      if (response.data.is2faRequired) {
+        setTempJwtToken(response.data.tempToken);
+        toast.success(texts.verify2FADescription);
+        setStep(2);
+        reset();
+      } else if (response.data.jwtToken) {
+        handleSuccessfulLogin(response.data);
         reset();
       }
     } catch (error) {

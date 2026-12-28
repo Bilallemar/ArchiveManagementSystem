@@ -24,6 +24,7 @@ public class UserDTO {
     private boolean enabled;
     private LocalDate credentialsExpiryDate;
     private LocalDate accountExpiryDate;
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private String twoFactorSecret;
     private boolean isTwoFactorEnabled;
     private String signUpMethod;
