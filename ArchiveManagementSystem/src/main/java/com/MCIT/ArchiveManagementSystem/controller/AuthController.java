@@ -299,6 +299,10 @@ public class AuthController {
     @PostMapping("/public/reset-password")
     public ResponseEntity<?> resetPassword(@RequestParam String token,
             @RequestParam String newPassword) {
+        if (newPassword.length() < 8) {
+            return ResponseEntity.badRequest()
+                    .body(new MessageResponse("پاسورډ باید لږ تر لږه ۸ توري ولري"));
+        }
         try {
             userService.resetPassword(token, newPassword);
             return ResponseEntity.ok(new MessageResponse("Password reset successful"));
@@ -417,9 +421,9 @@ public class AuthController {
     @PostMapping("/change-password")
     public ResponseEntity<?> changePassword(@RequestParam String currentPassword,
             @RequestParam String newPassword) {
-        if (newPassword == null || newPassword.length() < 6) {
+        if (newPassword == null || newPassword.length() < 8) {
             return ResponseEntity.badRequest()
-                    .body("Password must be at least 6 characters");
+                    .body("Password must be at least 8 characters");
         }
         try {
             Long userId = authUtil.loggedInUserId();

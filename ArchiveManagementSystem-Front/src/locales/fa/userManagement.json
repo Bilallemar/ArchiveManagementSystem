@@ -35,7 +35,7 @@
   "confirmDeactivate": "آیا مطمئن هستید که این کاربر را غیرفعال کنید؟",
   "userActivated": "کاربر فعال شد",
   "userDeactivated": "کاربر غیرفعال شد",
-  "passwordMinLength": "رمز عبور باید حداقل ۶ حرف باشد",
+  "passwordMinLength": "رمز عبور باید حداقل ۸ حرف باشد",
   "passwordChanged": "رمز عبور با موفقیت تغییر کرد",
   "errorGeneric": "مشکلی پیش آمد",
   "none": "هیچ"

@@ -26,7 +26,11 @@ api.interceptors.request.use(
     }
     if (config.data instanceof FormData) {
       delete config.headers["Content-Type"];
+      config.timeout = 5 * 60 * 1000; // uploads can be slow
       console.log(`📦 FormData request detected`);
+    }
+    if (config.responseType === "blob") {
+      config.timeout = 2 * 60 * 1000; // reports and downloads
     }
     return config;
   },
@@ -122,6 +126,7 @@ api.interceptors.response.use(
       400: errorData?.message || "Invalid request data",
       404: errorData?.message || "Resource not found",
       409: errorData?.message || "Conflict with existing data",
+      413: "فایل ډېر لوی دی",
       422: errorData?.message || "Validation failed",
       500: errorData?.message || "Server error. Please try again later",
       503: errorData?.message || "Service temporarily unavailable",

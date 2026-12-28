@@ -31,11 +31,7 @@ import jakarta.transaction.Transactional;
 
 @Service
 public class MakzanAnnualReportService {
-        @Value("${spring.file.directory}") // ✅ add this
-        private String uploadDir;
 
-        @Value("${scanner.folder.path}") // ✅ add this
-        private String scannerFolderPath;
         private static final Logger logger = LoggerFactory.getLogger(MakzanAnnualReportService.class);
         private static final String TABLE_NAME = "makzan_annual_report";
 
@@ -117,7 +113,7 @@ public class MakzanAnnualReportService {
                                 if (file == null || file.isEmpty())
                                         continue;
 
-                                String safeName = sanitizeFileName(file.getOriginalFilename());
+                                String safeName = file.getOriginalFilename(); // keep Pashto/Dari names
 
                                 FileEntity fileEntity = new FileEntity();
                                 fileEntity.setFilePath(storedPaths.get(i));
@@ -128,41 +124,19 @@ public class MakzanAnnualReportService {
                                 fileEntities.add(fileEntity);
                                 logger.info("File queued for save: {}", safeName);
                         }
-
-                        if (scannerFiles != null && !scannerFiles.isEmpty()) {
-                                for (String scannerFileName : scannerFiles) {
-                                        try {
-                                                Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                                                String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                                                Path destPath = Paths.get(uploadDir, uniqueName);
-
-                                                Files.createDirectories(Paths.get(uploadDir));
-                                                Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                                                String fileType = Files.probeContentType(sourcePath);
-
-                                                FileEntity fe = new FileEntity();
-                                                fe.setFilePath(uniqueName);
-                                                fe.setFileName(scannerFileName);
-                                                fe.setFileType(fileType != null ? fileType
-                                                                : "application/octet-stream");
-                                                fe.setFileSize(Files.size(sourcePath));
-                                                fe.setMakzanAnnualReport(annualReport);
-                                                fileRepository.save(fe);
-                                                fileEntities.add(fe);
-                                                System.out.println("✅ Scanner file copied: " + scannerFileName);
-
-                                        } catch (java.io.IOException e) { // ✅ fully qualified to be safe
-                                                System.err.println("❌ Failed to copy scanner file: "
-                                                                + scannerFileName + " - " + e.getMessage());
-                                        }
-                                }
-                        }
-
-                        annualReport.setFiles(fileEntities);
-                        // ✅ cascade=CascadeType.ALL saves the files automatically
-                        makzanAnnualReportRepository.save(annualReport);
                 }
+
+                if (scannerFiles != null && !scannerFiles.isEmpty()) {
+                        for (String scannerFileName : scannerFiles) {
+                            FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                            fe.setMakzanAnnualReport(annualReport);
+                            fileRepository.save(fe);
+                            fileEntities.add(fe);
+                        }
+                }
+
+                annualReport.setFiles(fileEntities);
+                makzanAnnualReportRepository.save(annualReport);
 
                 // 3. Audit log
                 auditLogHelper.logCreate(
@@ -234,31 +208,11 @@ public class MakzanAnnualReportService {
                 // ── Handle scanner files ───────────────────────────────
                 if (hasScannerFiles) {
                         for (String scannerFileName : scannerFiles) {
-                                try {
-                                        Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                                        String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                                        Path destPath = Paths.get(uploadDir, uniqueName);
-
-                                        Files.createDirectories(Paths.get(uploadDir));
-                                        Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                                        String fileType = Files.probeContentType(sourcePath);
-
-                                        FileEntity fe = new FileEntity();
-                                        fe.setFilePath(uniqueName);
-                                        fe.setFileName(scannerFileName);
-                                        fe.setFileType(fileType != null ? fileType : "application/octet-stream");
-                                        fe.setFileSize(Files.size(sourcePath));
-                                        fe.setMakzanAnnualReport(existingReport);
-                                        fileRepository.save(fe);
-                                        existingReport.getFiles().add(fe);
-                                        System.out.println("✅ Scanner file on update: " + scannerFileName);
-
-                                } catch (java.io.IOException e) {
-                                        System.err.println("❌ Scanner file failed: " + scannerFileName + " - "
-                                                        + e.getMessage());
+                            FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                            fe.setMakzanAnnualReport(existingReport);
+                            fileRepository.save(fe);
+                            existingReport.getFiles().add(fe);
                         }
-                }
                 }
 
                 MakzanAnnualReport updated = makzanAnnualReportRepository.save(existingReport);
@@ -268,6 +222,7 @@ public class MakzanAnnualReportService {
         }
 
         // ─── DELETE ─────────────────────────────────────────────────────────────────
+        @Transactional
         public void deleteAnnualReport(Integer id) {
                 MakzanAnnualReport annualReport = makzanAnnualReportRepository.findById(id)
                                 .orElseThrow(() -> new RuntimeException("annualReport not found with id: " + id));
@@ -277,6 +232,9 @@ public class MakzanAnnualReportService {
                                 id.longValue(),
                                 annualReport.getDescription());
 
+                if (annualReport.getFiles() != null) {
+                        annualReport.getFiles().forEach(f -> fileService.deleteFile(f.getFilePath()));
+                }
                 makzanAnnualReportRepository.delete(annualReport);
                 logger.info("Deleted MakzanAnnualReport id: {}", id);
         }

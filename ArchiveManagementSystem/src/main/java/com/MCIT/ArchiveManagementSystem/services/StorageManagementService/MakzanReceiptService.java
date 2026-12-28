@@ -36,11 +36,7 @@ import jakarta.transaction.Transactional;
 @Service
 public class MakzanReceiptService {
 
-    @Value("${spring.file.directory}") // ✅ add this
-    private String uploadDir;
 
-    @Value("${scanner.folder.path}") // ✅ add this
-    private String scannerFolderPath;
 
     private static final String TABLE_NAME = "makzan_receipt";
     private final AuditLogHelper auditLogHelper;
@@ -137,39 +133,18 @@ public class MakzanReceiptService {
 
                 System.out.println("Saved file " + (i + 1) + ": " + file.getOriginalFilename());
             }
-
-            if (scannerFileNames != null && !scannerFileNames.isEmpty()) {
-                for (String scannerFileName : scannerFileNames) {
-                    try {
-                        Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                        String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                        Path destPath = Paths.get(uploadDir, uniqueName);
-
-                        Files.createDirectories(Paths.get(uploadDir));
-                        Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                        String fileType = Files.probeContentType(sourcePath);
-
-                        FileEntity fe = new FileEntity();
-                        fe.setFilePath(uniqueName);
-                        fe.setFileName(scannerFileName);
-                        fe.setFileType(fileType != null ? fileType : "application/octet-stream");
-                        fe.setFileSize(Files.size(sourcePath));
-                        fe.setMakzanReceipt(makzanReceipts);
-                        fileRepository.save(fe);
-                        fileEntities.add(fe);
-                        System.out.println("✅ Scanner file copied: " + scannerFileName);
-
-                    } catch (java.io.IOException e) { // ✅ fully qualified to be safe
-                        System.err.println("❌ Failed to copy scanner file: "
-                                + scannerFileName + " - " + e.getMessage());
-                    }
-                }
-            }
-
-            makzanReceipts.setFiles(fileEntities);
-
         }
+
+        if (scannerFileNames != null && !scannerFileNames.isEmpty()) {
+            for (String scannerFileName : scannerFileNames) {
+                FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                fe.setMakzanReceipt(makzanReceipts);
+                fileRepository.save(fe);
+                fileEntities.add(fe);
+            }
+        }
+
+        makzanReceipts.setFiles(fileEntities);
 
         auditLogHelper.logCreate(TABLE_NAME, makzanReceipts.getId().longValue(),
                 makzanReceipts.getDescription());
@@ -195,7 +170,7 @@ public class MakzanReceiptService {
         makzanReceipts.setLetterDate(makzanReceiptDetails.getLetterDate());
         makzanReceipts.setSubjectType(makzanReceiptDetails.getSubjectType());
         makzanReceipts.setDescription(makzanReceiptDetails.getDescription());
-        makzanReceipts.setCabinetFile(makzanReceipts.getCabinetFile());
+        makzanReceipts.setCabinetFile(makzanReceiptDetails.getCabinetFile());
 
         logger.info("Updating MakzanReceipt id: {}", id);
 
@@ -237,31 +212,11 @@ public class MakzanReceiptService {
         // ── Handle scanner files ───────────────────────────────
         if (hasScannerFiles) {
             for (String scannerFileName : scannerFileNames) {
-                try {
-                    Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                    String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                    Path destPath = Paths.get(uploadDir, uniqueName);
-
-                    Files.createDirectories(Paths.get(uploadDir));
-                    Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                    String fileType = Files.probeContentType(sourcePath);
-
-                    FileEntity fe = new FileEntity();
-                    fe.setFilePath(uniqueName);
-                    fe.setFileName(scannerFileName);
-                    fe.setFileType(fileType != null ? fileType : "application/octet-stream");
-                    fe.setFileSize(Files.size(sourcePath));
-                    fe.setMakzanReceipt(makzanReceipts);
-                    fileRepository.save(fe);
-                    makzanReceipts.getFiles().add(fe);
-                    System.out.println("✅ Scanner file on update: " + scannerFileName);
-
-                } catch (java.io.IOException e) {
-                    System.err.println("❌ Scanner file failed: " + scannerFileName + " - "
-                            + e.getMessage());
+                FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                fe.setMakzanReceipt(makzanReceipts);
+                fileRepository.save(fe);
+                makzanReceipts.getFiles().add(fe);
             }
-        }
         }
 
         MakzanReceipt updated = makzanReceiptRepository.save(makzanReceipts);
@@ -270,12 +225,16 @@ public class MakzanReceiptService {
         return updated;
     }
 
+    @Transactional
     public void deleteReceipt(Integer id) {
         MakzanReceipt makzanReceipts = makzanReceiptRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Receipt not found with id: " + id));
 
         auditLogHelper.logDelete(TABLE_NAME, id.longValue(), makzanReceipts.getDescription());
 
+        if (makzanReceipts.getFiles() != null) {
+            makzanReceipts.getFiles().forEach(f -> fileService.deleteFile(f.getFilePath()));
+        }
         makzanReceiptRepository.delete(makzanReceipts);
     }
 

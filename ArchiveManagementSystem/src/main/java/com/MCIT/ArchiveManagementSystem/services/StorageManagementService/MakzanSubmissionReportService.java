@@ -31,11 +31,7 @@ import jakarta.transaction.Transactional;
 
 @Service
 public class MakzanSubmissionReportService {
-        @Value("${spring.file.directory}")
-        private String uploadDir;
 
-        @Value("${scanner.folder.path}")
-        private String scannerFolderPath;
         private final MakzanSubmissionReportRepository makzanSubmissionReportRepository;
         private final AuditLogHelper auditLogHelper;
         private static final Logger logger = LoggerFactory.getLogger(MakzanSubmissionReportService.class);
@@ -119,29 +115,10 @@ public class MakzanSubmissionReportService {
                 // ── Scanner files ─────────────────────────────────────────
                 if (scannerFileNames != null && !scannerFileNames.isEmpty()) {
                         for (String scannerFileName : scannerFileNames) {
-                                try {
-                                        Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                                        String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                                        Path destPath = Paths.get(uploadDir, uniqueName);
-
-                                        Files.createDirectories(Paths.get(uploadDir));
-                                        Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                                        String fileType = Files.probeContentType(sourcePath);
-
-                                        FileEntity fe = new FileEntity();
-                                        fe.setFilePath(uniqueName);
-                                        fe.setFileName(scannerFileName);
-                                        fe.setFileType(fileType != null ? fileType : "application/octet-stream");
-                                        fe.setFileSize(Files.size(sourcePath));
-                                        fe.setMakzanSubmissionReport(report);
-                                        fileRepository.save(fe);
-                                        fileEntities.add(fe);
-                                        System.out.println("✅ Scanner file saved: " + scannerFileName);
-
-                                } catch (java.io.IOException e) {
-                                        logger.error("❌ Failed to copy scanner file: {}", scannerFileName, e);
-                        }
+                            FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                            fe.setMakzanSubmissionReport(report);
+                            fileRepository.save(fe);
+                            fileEntities.add(fe);
                         }
                 }
 
@@ -208,24 +185,10 @@ public class MakzanSubmissionReportService {
                 // ── Scanner files ─────────────────────────────────────
                 if (hasScannerFiles) {
                         for (String scannerFileName : scannerFileNames) {
-                                try {
-                                        Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                                        String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                                        Path destPath = Paths.get(uploadDir, uniqueName);
-                                        Files.createDirectories(Paths.get(uploadDir));
-                                        Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                                        FileEntity fe = new FileEntity();
-                                        fe.setFilePath(uniqueName);
-                                        fe.setFileName(scannerFileName);
-                                        fe.setFileType(Files.probeContentType(sourcePath));
-                                        fe.setFileSize(Files.size(sourcePath));
-                                        fe.setMakzanSubmissionReport(existing); // ✅ set correct parent
-                                        fileRepository.save(fe);
-                                        existing.getFiles().add(fe);
-                                } catch (java.io.IOException e) {
-                                        logger.error("Failed to copy scanner file: {}", scannerFileName, e);
-                                }
+                            FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                            fe.setMakzanSubmissionReport(existing);
+                            fileRepository.save(fe);
+                            existing.getFiles().add(fe);
                         }
                 }
 
@@ -233,6 +196,7 @@ public class MakzanSubmissionReportService {
                 auditLogHelper.logUpdate(TABLE_NAME, id.longValue(), existing.getDescription());
         }
 
+        @Transactional
         public void deleteMakzanSubmissionReport(Integer id) {
                 MakzanSubmissionReport annualReport = makzanSubmissionReportRepository.findById(id)
                                 .orElseThrow(() -> new RuntimeException("annualReportInfo not found with id: " + id));
@@ -240,6 +204,9 @@ public class MakzanSubmissionReportService {
                 // ✅ Log BEFORE delete
                 auditLogHelper.logDelete(TABLE_NAME, id.longValue(), annualReport.getDescription());
 
+                if (annualReport.getFiles() != null) {
+                        annualReport.getFiles().forEach(f -> fileService.deleteFile(f.getFilePath()));
+                }
                 makzanSubmissionReportRepository.delete(annualReport);
         }
 }

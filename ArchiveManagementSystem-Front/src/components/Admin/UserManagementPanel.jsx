@@ -191,7 +191,7 @@ const UserManagementPanel = () => {
   };
 
   const handleAdminUpdatePassword = async () => {
-    if (!newPassword || newPassword.length < 6) {
+    if (!newPassword || newPassword.length < 8) {
       toast.error(texts.passwordMinLength);
       return;
     }

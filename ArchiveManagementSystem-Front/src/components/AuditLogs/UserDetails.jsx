@@ -112,7 +112,7 @@ const UserDetails = () => {
     try {
       const formData = new URLSearchParams();
       formData.append("userId", userId);
-      formData.append("password", newPassword);
+      formData.append("newPassword", newPassword);
 
       await api.put(`/admin/update-password`, formData, {
         headers: {

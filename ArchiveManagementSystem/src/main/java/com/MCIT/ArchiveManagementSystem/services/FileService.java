@@ -3,7 +3,14 @@ package com.MCIT.ArchiveManagementSystem.services;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -13,12 +20,16 @@ import com.MCIT.ArchiveManagementSystem.security.ManagementSecurityService;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import org.slf4j.Logger;
@@ -32,6 +43,18 @@ public class FileService {
     @Value("${spring.file.directory}")
     private String uploadDir;
     
+    @Value("${scanner.folder.path:C:/ScannerOutput}")
+    private String scannerFolderPath;
+
+    // Only these types may open inside the browser; everything else is downloaded
+    private static final Map<String, String> INLINE_TYPES = Map.of(
+            "pdf", "application/pdf",
+            "jpg", "image/jpeg",
+            "jpeg", "image/jpeg",
+            "png", "image/png",
+            "gif", "image/gif",
+            "webp", "image/webp");
+
     private static final Long HIFZIYA_ID = 2L;
     private static final Long MAKHZAN_ID = 3L;
 
@@ -75,6 +98,101 @@ public class FileService {
         }
     }
 
+    /**
+     * Copies one file from the scanner folder to the upload folder.
+     * The caller sets the parent record and saves the entity.
+     * Throws an error (and so cancels the whole save) when the file cannot be copied.
+     */
+    public FileEntity copyScannerFile(String scannerFileName) {
+        Path source = resolveScannerFile(scannerFileName);
+        String originalName = source.getFileName().toString();
+        String uniqueName = UUID.randomUUID() + "_" + originalName;
+
+        try {
+            Path uploadPath = Paths.get(uploadDir);
+            Files.createDirectories(uploadPath);
+            Path target = uploadPath.resolve(uniqueName);
+            deleteOnRollback(target);
+            Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
+
+            String fileType = Files.probeContentType(target);
+            FileEntity fe = new FileEntity();
+            fe.setFilePath(uniqueName);
+            fe.setFileName(originalName);
+            fe.setFileType(fileType != null ? fileType : "application/octet-stream");
+            fe.setFileSize(Files.size(target));
+            return fe;
+        } catch (IOException e) {
+            logger.error("Failed to copy scanner file: {}", originalName, e);
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                    "د سکنر فایل کاپي نشو: " + originalName);
+        }
+    }
+
+    // Accepts only a file that is directly inside the scanner folder
+    private Path resolveScannerFile(String name) {
+        Path folder = Paths.get(scannerFolderPath).toAbsolutePath().normalize();
+        Path source = null;
+        try {
+            if (name != null && !name.isBlank()) {
+                source = folder.resolve(name).normalize();
+            }
+        } catch (InvalidPathException e) {
+            logger.warn("Invalid scanner file name");
+        }
+        if (source == null || !folder.equals(source.getParent())
+                || !Files.isRegularFile(source, LinkOption.NOFOLLOW_LINKS)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "د سکنر فایل ونه موندل شو. د فایلونو لیست تازه کړئ: " + name);
+        }
+        return source;
+    }
+
+    /**
+     * Shows PDF files and images in the browser. All other types (html, svg, ...)
+     * are sent as a download, so a script inside them can never run on our site.
+     */
+    public ResponseEntity<Resource> buildDownloadResponse(Resource resource) {
+        String name = resource.getFilename() == null ? "file" : resource.getFilename();
+        // Remove the "uuid_" prefix, so the user sees the original name
+        name = name.replaceFirst("^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}_", "");
+        String extension = name.substring(name.lastIndexOf('.') + 1).toLowerCase();
+        String inlineType = INLINE_TYPES.get(extension);
+
+        ContentDisposition disposition = (inlineType != null
+                ? ContentDisposition.inline()
+                : ContentDisposition.attachment())
+                .filename(name, StandardCharsets.UTF_8)
+                .build();
+
+        return ResponseEntity.ok()
+                .contentType(inlineType != null
+                        ? MediaType.parseMediaType(inlineType)
+                        : MediaType.APPLICATION_OCTET_STREAM)
+                .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
+                .header("X-Content-Type-Options", "nosniff")
+                .body(resource);
+    }
+
+    // If the database save fails, do not leave the new file on the disk
+    private void deleteOnRollback(Path file) {
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
+            return;
+        }
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCompletion(int status) {
+                if (status == STATUS_ROLLED_BACK) {
+                    try {
+                        Files.deleteIfExists(file);
+                    } catch (IOException e) {
+                        logger.warn("Could not remove file after rollback: {}", file);
+                    }
+                }
+            }
+        });
+    }
+
     // Save a single file
     public String savefile(MultipartFile file, Object entity) {
         try {
@@ -88,6 +206,7 @@ public class FileService {
             String uniqueFileName = UUID.randomUUID().toString() + "_" + originalFileName;
             Path filePath = Paths.get(uploadDir, uniqueFileName);
             
+            deleteOnRollback(filePath);
             Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
             
             logger.info("✅ فایل په بریالیتوب سره ذخیره شو: {}", uniqueFileName);
@@ -116,6 +235,7 @@ public class FileService {
                     String uniqueFileName = UUID.randomUUID().toString() + "_" + originalFileName;
                     Path filePath = Paths.get(uploadDir, uniqueFileName);
                     
+                    deleteOnRollback(filePath);
                     Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
                     savedPaths.add(uniqueFileName);
                     
@@ -132,7 +252,22 @@ public class FileService {
     }
 
     // Safe file deletion
+    // Inside a transaction the file is removed only after the database commit,
+    // so a failed save never destroys the old file
     public void deleteFile(String fileName) {
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    deleteFromDisk(fileName);
+                }
+            });
+            return;
+        }
+        deleteFromDisk(fileName);
+    }
+
+    private void deleteFromDisk(String fileName) {
         try {
             Path filePath = Paths.get(uploadDir, fileName);
             File file = filePath.toFile();

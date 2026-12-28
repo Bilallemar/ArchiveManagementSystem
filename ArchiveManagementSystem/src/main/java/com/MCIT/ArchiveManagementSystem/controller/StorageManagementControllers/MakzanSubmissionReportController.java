@@ -155,6 +155,8 @@ public class MakzanSubmissionReportController {
 
                         return ResponseEntity.ok("Updated successfully");
 
+                } catch (org.springframework.web.server.ResponseStatusException e) {
+                        throw e;
                 } catch (Exception e) {
 
                         return ResponseEntity

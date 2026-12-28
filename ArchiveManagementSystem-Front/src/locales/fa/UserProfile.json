@@ -36,7 +36,7 @@
   "newPassword": "رمز عبور جدید",
   "confirmNewPassword": "تأیید رمز عبور جدید",
   "fillAllFields": "لطفاً همه فیلدها را پر کنید",
-  "passwordMinLength": "رمز عبور باید حداقل ۶ حرف باشد",
+  "passwordMinLength": "رمز عبور باید حداقل ۸ حرف باشد",
   "passwordMismatch": "رمز عبور جدید و تأیید آن مطابقت ندارد",
   "passwordChanged": "رمز عبور با موفقیت تغییر کرد",
   "currentPasswordWrong": "رمز عبور فعلی نادرست است",

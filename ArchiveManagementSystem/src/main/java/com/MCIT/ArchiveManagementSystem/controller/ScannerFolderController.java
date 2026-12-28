@@ -74,7 +74,9 @@ public class ScannerFolderController {
     @GetMapping("/files/{filename}/download")
     public ResponseEntity<Resource> downloadFile(@PathVariable String filename) {
         try {
-            Path filePath = Paths.get(watcherService.getScannerFolderPath()).resolve(filename);
+            // getFileName() keeps only the name, never a path to another folder
+            Path filePath = Paths.get(watcherService.getScannerFolderPath())
+                    .resolve(Paths.get(filename).getFileName());
             Resource resource = new UrlResource(filePath.toUri());
             
             if (resource.exists() && resource.isReadable()) {

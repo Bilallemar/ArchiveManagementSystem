@@ -94,6 +94,19 @@ public class AdminController {
             String roleName = request.get("role");
 
             // Check if username already exists
+            if (username == null || username.isBlank() || username.length() > 20) {
+                return ResponseEntity.badRequest()
+                        .body(new MessageResponse("نوم کاربر باید له ۱ تر ۲۰ تورو وي"));
+            }
+            if (email == null || email.isBlank() || email.length() > 50) {
+                return ResponseEntity.badRequest()
+                        .body(new MessageResponse("سم ایمیل ولیکئ"));
+            }
+            if (password == null || password.length() < 8) {
+                return ResponseEntity.badRequest()
+                        .body(new MessageResponse("پاسورډ باید لږ تر لږه ۸ توري ولري"));
+            }
+
             if (userRepository.existsByUserName(username)) {
                 return ResponseEntity.badRequest()
                         .body(new MessageResponse("این نام کاربری قبلاً ثبت شده است"));
@@ -183,9 +196,9 @@ public class AdminController {
     @PutMapping("/update-password")
     public ResponseEntity<String> updatePassword(@RequestParam Long userId,
             @RequestParam String newPassword) {
-        if (newPassword == null || newPassword.length() < 6) {
+        if (newPassword == null || newPassword.length() < 8) {
             return ResponseEntity.badRequest()
-                    .body("Password must be at least 6 characters");
+                    .body("Password must be at least 8 characters");
         }
         try {
             userService.updatePassword(userId, newPassword);

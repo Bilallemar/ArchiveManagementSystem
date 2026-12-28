@@ -35,11 +35,7 @@ public class HifziyaHazariService {
     private final FileRepository fileRepository;
     private static final String TABLE_NAME = "hifziya_hazari";
     private final AuditLogHelper auditLogHelper;
-    @Value("${scanner.folder.path:C:/ScannerOutput}")
-    private String scannerFolderPath;
 
-    @Value("${spring.file.directory:C:/uploads}")
-    private String uploadDir;
 
     private static final Logger logger = LoggerFactory.getLogger(HifziyaWaradaSaderaService.class);
 
@@ -81,11 +77,10 @@ public class HifziyaHazariService {
     }
 
     // ✅ UPDATED: Now accepts multiple files
+    @Transactional
     public HifziyaHazari createHifziyaHazari(HifziyaHazari hifziyaHazari, MultipartFile[] fileURL,
             List<String> scannerFiles) {
         System.out.println("🔍 scannerFiles received: " + scannerFiles);
-        System.out.println("🔍 scannerFolderPath: " + scannerFolderPath);
-        System.out.println("🔍 uploadDir: " + uploadDir);
 
         // Save the main entity first
         hifziyaHazari = hifziyaHazariRepository.save(hifziyaHazari);
@@ -113,30 +108,10 @@ public class HifziyaHazariService {
         if (scannerFiles != null && !scannerFiles.isEmpty()) {
             System.out.println("📁 Processing " + scannerFiles.size() + " scanner files");
             for (String name : scannerFiles) {
-                try {
-                    Path src = Paths.get(scannerFolderPath).resolve(name).normalize();
-                    System.out.println("🔍 Looking for: " + src.toAbsolutePath());
-                    if (!Files.exists(src)) {
-                        System.err.println("❌ Not found: " + src.toAbsolutePath());
-                        continue;
-                    }
-                    String uuid = UUID.randomUUID().toString();
-                    String newName = uuid + "_" + name;
-                    Path dest = Paths.get(uploadDir).resolve(newName).normalize();
-                    // Files.move(src, dest, StandardCopyOption.REPLACE_EXISTING);
-                    Files.copy(src, dest, StandardCopyOption.REPLACE_EXISTING);
-
-                    FileEntity fe = new FileEntity();
-                    fe.setFileName(name);
-                    fe.setFilePath(newName);
-                    fe.setFileType(name.endsWith(".pdf") ? "application/pdf" : "application/octet-stream");
-                    fe.setHifziyaHazari(hifziyaHazari);
-                    fileRepository.save(fe);
-                    fileEntities.add(fe);
-                    System.out.println("✅ Moved scanner file: " + name + " → " + newName);
-                } catch (Exception e) {
-                    System.err.println("❌ Failed to move: " + name + " → " + e.getMessage());
-                }
+                FileEntity fe = fileService.copyScannerFile(name);
+                fe.setHifziyaHazari(hifziyaHazari);
+                fileRepository.save(fe);
+                fileEntities.add(fe);
             }
         } // ← Block 2 ends here
 
@@ -202,29 +177,10 @@ public class HifziyaHazariService {
         // ── Handle scanner files ───────────────────────────────
         if (hasScannerFiles) {
             for (String scannerFileName : scannerFiles) {
-                try {
-                    Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                    String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                    Path destPath = Paths.get(uploadDir, uniqueName);
-
-                    Files.createDirectories(Paths.get(uploadDir));
-                    Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                    String fileType = Files.probeContentType(sourcePath);
-
-                    FileEntity fe = new FileEntity();
-                    fe.setFilePath(uniqueName);
-                    fe.setFileName(scannerFileName);
-                    fe.setFileType(fileType != null ? fileType : "application/octet-stream");
-                    fe.setFileSize(Files.size(sourcePath));
-                    fe.setHifziyaHazari(existingDoc);
-                    fileRepository.save(fe);
-                    existingDoc.getFiles().add(fe);
-                    System.out.println("✅ Scanner file on update: " + scannerFileName);
-
-                } catch (java.io.IOException e) {
-                    System.err.println("❌ Scanner file failed: " + scannerFileName + " - " + e.getMessage());
-        }
+                FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                fe.setHifziyaHazari(existingDoc);
+                fileRepository.save(fe);
+                existingDoc.getFiles().add(fe);
             }
         }
 
@@ -234,6 +190,7 @@ public class HifziyaHazariService {
         return updated;
     }
 
+    @Transactional
     public void deleteHifziyaHazari(Integer id) {
         HifziyaHazari hifziyaHazari = hifziyaHazariRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("HifziyaHazari not found with id: " + id));
