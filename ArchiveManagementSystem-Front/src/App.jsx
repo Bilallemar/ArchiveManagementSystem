@@ -423,7 +423,14 @@ const App = () => {
           />
 
           {/* Other Routes */}
-          <Route path="/master-data" element={<MasterDataManagement />} />
+          <Route
+            path="/master-data"
+            element={
+              <ProtectedRoute adminPage={true}>
+                <MasterDataManagement />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/contact" element={<ContactPage />} />
           {/* <Route path="/about" element={<AboutPage />} /> */}
           <Route

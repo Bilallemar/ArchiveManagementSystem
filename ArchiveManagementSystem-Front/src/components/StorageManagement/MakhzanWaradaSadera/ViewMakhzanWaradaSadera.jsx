@@ -64,7 +64,7 @@ export default function ViewMakhzanWaradaSadera({ open, onClose, record }) {
     let token = localStorage.getItem("JWT_TOKEN") || "";
     if (token.startsWith("Bearer ")) token = token.substring(7);
 
-    const url = `${import.meta.env.VITE_API_URL}/api/hifziya-warada-sadera/download/${encodeURIComponent(filePath)}?token=${token}`;
+    const url = `${import.meta.env.VITE_API_URL}/api/makhzan-warada-sadera/download/${encodeURIComponent(filePath)}?token=${token}`;
 
     if (["pdf", "jpg", "jpeg", "png", "gif", "webp"].includes(ext)) {
       window.open(url, "_blank");

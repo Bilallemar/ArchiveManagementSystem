@@ -24,6 +24,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { jwtDecode } from "jwt-decode";
 import moment from "moment";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -37,7 +38,17 @@ import api from "../../services/api";
 import CreateUserDialog from "../AuditLogs/CreateUserDialog";
 import { getUserManagementTexts } from "./userManagementTexts";
 
+// JWT subject = username of the logged-in admin
+const getLoggedInUsername = () => {
+  try {
+    return jwtDecode(localStorage.getItem("JWT_TOKEN")).sub;
+  } catch {
+    return null;
+  }
+};
+
 const UserManagementPanel = () => {
+  const loggedInUsername = getLoggedInUsername();
   const { t } = useTranslation("userManagement");
   const texts = getUserManagementTexts(t);
 
@@ -141,6 +152,28 @@ const UserManagementPanel = () => {
     } finally {
       setConfirmOpen(false);
       setSelectedUser(null);
+    }
+  };
+
+  const handleToggleRole = async (user, isAdmin) => {
+    const question = isAdmin
+      ? t("confirmRemoveAdmin", "د دې کارن د اډمین صلاحیت لرې شي؟")
+      : t("confirmMakeAdmin", "دا کارن اډمین شي؟");
+    if (!window.confirm(`${user.userName}: ${question}`)) return;
+
+    try {
+      const formData = new URLSearchParams();
+      formData.append("userId", user.userId);
+      formData.append("roleName", isAdmin ? "ROLE_USER" : "ROLE_ADMIN");
+
+      await api.put("/admin/update-role", formData, {
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      });
+
+      toast.success(t("roleChanged", "رول بدل شو"));
+      loadData();
+    } catch (error) {
+      toast.error(texts.errorGeneric);
     }
   };
 
@@ -397,11 +430,11 @@ const UserManagementPanel = () => {
 
                     {/* Actions — assign + disable + change password */}
                     <TableCell>
-                      {isAdmin ? (
+                      {user.userName === loggedInUsername ? (
                         <Typography
                           sx={{ color: "text.secondary", fontSize: "0.875rem" }}
                         >
-                          {texts.adminAccessNote}
+                          {t("ownAccount", "ستاسو خپل حساب")}
                         </Typography>
                       ) : (
                         <Box
@@ -411,17 +444,29 @@ const UserManagementPanel = () => {
                             flexDirection: "column",
                           }}
                         >
+                          {!isAdmin && (
+                            <Button
+                              variant="contained"
+                              size="small"
+                              onClick={() => handleAssignManagement(user.userId)}
+                              disabled={
+                                !selectedManagements[user.userId] ||
+                                selectedManagements[user.userId] ===
+                                  currentManagement?.managementId
+                              }
+                            >
+                              {texts.assignButton}
+                            </Button>
+                          )}
                           <Button
-                            variant="contained"
+                            variant="outlined"
                             size="small"
-                            onClick={() => handleAssignManagement(user.userId)}
-                            disabled={
-                              !selectedManagements[user.userId] ||
-                              selectedManagements[user.userId] ===
-                                currentManagement?.managementId
-                            }
+                            color="warning"
+                            onClick={() => handleToggleRole(user, isAdmin)}
                           >
-                            {texts.assignButton}
+                            {isAdmin
+                              ? t("removeAdmin", "اډمین لرې کول")
+                              : t("makeAdmin", "اډمین کول")}
                           </Button>
                           <Button
                             variant="outlined"

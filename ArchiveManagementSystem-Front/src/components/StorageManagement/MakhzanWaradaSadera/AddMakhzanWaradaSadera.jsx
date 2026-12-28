@@ -826,7 +826,7 @@ export default function AddMakhzanWaradaSadera() {
                     >
                       <Button
                         variant="outlined"
-                        onClick={() => navigate("/hifziya-warada-sadera")}
+                        onClick={() => navigate("/makhzan-warada-sadera")}
                         disabled={isSubmitting}
                       >
                         {text.cancel || "لغوه"}
