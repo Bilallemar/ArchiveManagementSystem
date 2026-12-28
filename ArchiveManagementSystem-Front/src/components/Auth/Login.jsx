@@ -86,6 +86,7 @@ const Login = () => {
         reset();
       }
     } catch (error) {
+      if (error.response?.status === 429) return; // api.jsx already shows the message
       if (error.response?.status === 403) {
         toast.error(texts.dontHaveAccount);
       } else {
@@ -111,7 +112,8 @@ const Login = () => {
       );
 
       handleSuccessfulLogin(response.data);
-    } catch {
+    } catch (error) {
+      if (error.response?.status === 429) return; // api.jsx already shows the message
       toast.error(texts.codeRequired);
     } finally {
       setLoading(false);

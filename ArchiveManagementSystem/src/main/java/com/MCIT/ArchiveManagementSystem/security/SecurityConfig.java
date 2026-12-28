@@ -90,13 +90,14 @@ public class SecurityConfig {
                                                 .requestMatchers("/api/user-management/**").hasRole("ADMIN")
                                                 // Not used by the frontend and has no department check of its own
                                                 .requestMatchers("/api/files/**").hasRole("ADMIN")
-                                                .requestMatchers("/api/reports/hifziya/**").access(inDepartment(HIFZIYA_ID))
-                                                .requestMatchers("/api/reports/makhzan/**").access(inDepartment(MAKHZAN_ID))
+                                                .requestMatchers("/api/reports/hifziya/**")
+                                                .access(inDepartment(HIFZIYA_ID))
+                                                .requestMatchers("/api/reports/makhzan/**")
+                                                .access(inDepartment(MAKHZAN_ID))
                                                 .requestMatchers("/api/reports/**").access(inDepartment(ARCHIVE_ID))
                                                 .requestMatchers(HttpMethod.GET, MASTER_DATA).authenticated()
                                                 .requestMatchers(MASTER_DATA).hasRole("ADMIN")
                                                 .anyRequest().authenticated())
-                                .oauth2Login(oauth2 -> oauth2.successHandler(oAuth2LoginSuccessHandler))
                                 .addFilterBefore(authTokenFilter, UsernamePasswordAuthenticationFilter.class);
 
                 return http.build();
@@ -123,7 +124,8 @@ public class SecurityConfig {
                 config.setAllowedOriginPatterns(Arrays.asList(
                                 "http://localhost:*",
                                 "http://127.0.0.1:*",
-                                "http://103.132.98.157:8085"));
+                                "http://103.132.98.157:8085",
+                                "http://180.94.71.139:8085"));
 
                 config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
                 config.setAllowedHeaders(Arrays.asList("*"));

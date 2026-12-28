@@ -38,6 +38,7 @@ import com.MCIT.ArchiveManagementSystem.models.User;
 import com.MCIT.ArchiveManagementSystem.repositories.ManagementRepository;
 import com.MCIT.ArchiveManagementSystem.repositories.RoleRepository;
 import com.MCIT.ArchiveManagementSystem.repositories.UserRepository;
+import com.MCIT.ArchiveManagementSystem.security.LoginAttemptService;
 import com.MCIT.ArchiveManagementSystem.security.jwt.JwtUtils;
 import com.MCIT.ArchiveManagementSystem.security.request.LoginRequest;
 import com.MCIT.ArchiveManagementSystem.security.request.SignupRequest;
@@ -49,6 +50,7 @@ import com.MCIT.ArchiveManagementSystem.services.UserService;
 import com.MCIT.ArchiveManagementSystem.util.AuthUtil;
 import com.warrenstrange.googleauth.GoogleAuthenticatorKey;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 @RestController
@@ -84,8 +86,18 @@ public class AuthController {
     @Autowired
     TotpService totpService;
 
+    @Autowired
+    LoginAttemptService loginAttempts;
+
     @PostMapping("/public/signin")
-    public ResponseEntity<?> authenticateUser(@RequestBody LoginRequest loginRequest) {
+    public ResponseEntity<?> authenticateUser(@RequestBody LoginRequest loginRequest,
+            HttpServletRequest request) {
+        String attemptKey = String.valueOf(loginRequest.getUsername()).toLowerCase()
+                + "|" + request.getRemoteAddr();
+        if (loginAttempts.isBlocked(attemptKey)) {
+            return tooManyAttempts();
+        }
+
         Authentication authentication;
         try {
             authentication = authenticationManager
@@ -93,12 +105,14 @@ public class AuthController {
                             loginRequest.getUsername(),
                             loginRequest.getPassword()));
         } catch (AuthenticationException exception) {
+            loginAttempts.loginFailed(attemptKey);
             Map<String, Object> map = new HashMap<>();
             map.put("message", "Bad credentials");
             map.put("status", false);
             return new ResponseEntity<Object>(map, HttpStatus.NOT_FOUND);
         }
 
+        loginAttempts.loginSucceeded(attemptKey);
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
@@ -130,6 +144,11 @@ public class AuthController {
         }
 
         return ResponseEntity.ok(buildLoginResponse(userDetails, user));
+    }
+
+    private ResponseEntity<?> tooManyAttempts() {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .body(new MessageResponse("ډېرې ناسمې هڅې وشوې. ۱۵ دقیقې وروسته بیا هڅه وکړئ"));
     }
 
     private Map<String, Object> buildLoginResponse(UserDetailsImpl userDetails, User user) {
@@ -338,11 +357,19 @@ public class AuthController {
         }
 
         User user = userService.findByUsername(jwtUtils.getUserNameFromJwtToken(jwtToken));
+        // Separate counter, so a correct password does not reset wrong 2FA codes
+        String attemptKey = "2fa|" + user.getUserId();
+        if (loginAttempts.isBlocked(attemptKey)) {
+            return tooManyAttempts();
+        }
+
         if (!user.isEnabled() || !userService.validate2FACode(user.getUserId(), code)) {
+            loginAttempts.loginFailed(attemptKey);
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(new MessageResponse("Invalid 2FA Code"));
         }
 
+        loginAttempts.loginSucceeded(attemptKey);
         return ResponseEntity.ok(buildLoginResponse(UserDetailsImpl.build(user), user));
     }
 
