@@ -1,0 +1,27 @@
+{
+  "dashboard": "داشبورد",
+  "archiveManagement": "مدیریت آرشیف",
+  "hifziyaManagement": "مدیریت حفظیه",
+  "makhzanManagement": "مدیریت مخزن",
+  "settings": "تنظیمات",
+  "bookAttendance": "کتاب حاضری",
+  "incomingOutgoing": "وارده صادره",
+  "incidents": "سوانح",
+  "shuraAaliResolutions": "مصوبات و یاداشت ها شورای عالی",
+  "archive": "آرشیف",
+  "reports": "راپور",
+  "minotMakatib": "منوت ها مکاتیب ",
+
+  "makhzanwaradaSadera": "  وارده و صادره",
+
+  "annualReports": "راپور سال تمام",
+  "receipts": "رسیدات",
+  "reportInformation": "ارایه معلومات راپور",
+  "masterData": "معلومات اساسی",
+  "nasharat": "نشرات",
+  "managementNames": {
+    "archive": "آرشیف",
+    "hifziya": "حفظیه",
+    "makhzan": "مخزن"
+  }
+}

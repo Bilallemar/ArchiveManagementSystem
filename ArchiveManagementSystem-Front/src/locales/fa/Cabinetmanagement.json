@@ -1,0 +1,53 @@
+{
+  "cabinetManagement": "مدیریت الماري",
+  "cabinet": "الماري",
+  "floor": "طبقه",
+  "shelf": "شیلف",
+  "file": "فایل",
+  "files": "فایل‌ها",
+  "shelfs": "شیلف‌ها",
+  "floors": "طبقه‌ها",
+
+  "addCabinet": "افزودن الماریجدید",
+  "editCabinet": "اصلاح الماري",
+  "deleteCabinet": "حذف الماري",
+
+  "addFloor": "افزودن طبقه جدید",
+  "editFloor": "اصلاح طبقه",
+  "deleteFloor": "حذف طبقه",
+
+  "addShelf": "افزودن شیلف جدید",
+  "editShelf": "اصلاح شیلف",
+  "deleteShelf": "حذف شیلف",
+
+  "addFile": "افزودن فایل جدید",
+  "editFile": "اصلاح فایل",
+  "deleteFile": "حذف فایل",
+
+  "name": "نام",
+  "location": "موقعیت",
+  "description": "توضیحات",
+  "fileNumber": "شماره فایل",
+
+  "save": "ذخیره",
+  "cancel": "لغو",
+  "delete": "حذف",
+
+  "noCabinet": "هیچ الماريی وجود ندارد — ابتدا اضافه کنید",
+  "noFloor": "هیچ طبقه‌ای وجود ندارد — ابتدا اضافه کنید",
+  "noShelf": "هیچ شیلفی وجود ندارد",
+  "noFile": "هیچ فایلی وجود ندارد",
+
+  "confirmDelete": "آیا مطمئن هستید که می‌خواهید حذف کنید؟",
+  "notRecoverable": "این عمل قابل بازگشت نیست",
+
+  "loadError": "خطا در بارگذاری اطلاعات",
+  "saveError": "خطا در ذخیره اطلاعات",
+  "deleteError": "خطا در حذف اطلاعات",
+
+  "successAdd": "با موفقیت اضافه شد",
+  "successUpdate": "با موفقیت اصلاح شد",
+  "successDelete": "با موفقیت حذف شد",
+
+  "clickToExpand": "برای باز کردن کلیک کنید"
+}

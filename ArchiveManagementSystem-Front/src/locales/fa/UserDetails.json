@@ -17,7 +17,7 @@
         "placeholder": "رمز عبور خود را وارد کنید",
         "requiredMessage": "*رمز عبور الزامی است",
         "saveButton": "ذخیره",
-        "editButton": "برای ویرایش رمز عبور کلیک کنید",
+        "editButton": "برای اصلاح رمز عبور کلیک کنید",
         "cancelButton": "لغو",
         "updateSuccess": "به‌روزرسانی رمز عبور موفق بود"
       }

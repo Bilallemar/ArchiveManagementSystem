@@ -29,5 +29,16 @@
   "verify2FA": "Verify 2FA",
   "twoFAVerifySuccess": "✅ Two-factor authentication verified successfully",
   "twoFAVerifyFail": "❌ Entered code is incorrect",
-  "twoFAError": "Two-factor authentication code is invalid"
+  "twoFAError": "Two-factor authentication code is invalid",
+
+  "changePassword": "Change password",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "confirmNewPassword": "Confirm new password",
+  "fillAllFields": "Please fill in all fields",
+  "passwordMinLength": "Password must be at least 6 characters",
+  "passwordMismatch": "New password and confirmation do not match",
+  "passwordChanged": "Password changed successfully",
+  "currentPasswordWrong": "Current password is incorrect",
+  "department": "Department"
 }

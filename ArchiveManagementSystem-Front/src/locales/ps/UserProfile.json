@@ -29,5 +29,16 @@
   "verify2FA": "تصدیق کړئ",
   "twoFAVerifySuccess": "✅ دوه‌مرحلې تایید بریالی شو",
   "twoFAVerifyFail": "❌ داخل شوی کوډ ناسم دی",
-  "twoFAError": "دوه‌مرحلې تصدیق کوډ نامعتبر دی"
+  "twoFAError": "دوه‌مرحلې تصدیق کوډ نامعتبر دی",
+
+  "changePassword": "پاسورډ بدلول",
+  "currentPassword": "اوسنی پاسورډ",
+  "newPassword": "نوی پاسورډ",
+  "confirmNewPassword": "د نوي پاسورډ تایید",
+  "fillAllFields": "ټولې ساحې ډکې کړئ",
+  "passwordMinLength": "پاسورډ باید لږ تر لږه ۶ توري ولري",
+  "passwordMismatch": "نوی پاسورډ او تایید سره سمون نه لري",
+  "passwordChanged": "پاسورډ په بریالیتوب سره بدل شو",
+  "currentPasswordWrong": "اوسنی پاسورډ ناسم دی",
+  "department": "څانګه"
 }

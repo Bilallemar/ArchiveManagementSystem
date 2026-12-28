@@ -36,5 +36,37 @@
     "جدی",
     "دلو",
     "حوت"
-  ]
+  ],
+
+  "chartDateFilter": "د چارت لپاره د نیټې فلټر",
+  "startDate": "د پیل نیټه",
+  "endDate": "د پای نیټه",
+  "filter": "فلټر",
+  "clear": "پاکول",
+  "thisYear": "دا کال",
+  "thisMonth": "دا میاشت",
+  "noData": "معلومات شتون نلري",
+
+  "dashboardKeys": {
+    "totalArchive": "ټول آرشیف",
+    "totalHifziya": "ټول حفظیه",
+    "totalMakhzan": "ټول مخزن",
+    "totalIncoming": "ټول واردات",
+    "totalOutgoing": "ټول صادرات",
+    "totalNasharat": "ټول نشرات",
+    "archive": "آرشیف",
+    "hifziya": "حفظیه",
+    "makhzan": "مخزن",
+    "incoming": "واردات",
+    "outgoing": "صادرات",
+    "nasharat": "نشرات",
+    "sawanih": "سوانح",
+    "hazari": "حاضري",
+    "waradaSadera": "واردات/صادرات",
+    "minotMakatib": "منت مکاتیب",
+    "shuraAali": "د شورای عالي قرارونه",
+    "receipts": "رسیدونه",
+    "annualReports": "کلني راپورونه",
+    "submissionReports": "تسلیمي راپورونه"
+  }
 }

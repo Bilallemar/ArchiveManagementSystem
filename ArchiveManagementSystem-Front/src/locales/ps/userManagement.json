@@ -8,6 +8,8 @@
   "currentManagement": "اوسنۍ اداره",
   "assignNewManagement": "نوې اداره ټاکل",
   "actions": "عملونه",
+  "createdDate": "د جوړیدو  نیټه",
+  "newUser": "نوې کارونکی",
   "selectManagement": "اداره غوره کړئ",
   "assignButton": "تعیینول",
   "adminLabel": "مدیر",
@@ -20,5 +22,22 @@
   "errorLoadData": "د معلوماتو لوستل ناکام شو",
   "successAssign": "اداره په بریالیتوب ټاکل شوه!",
   "errorAssign": "د ادارې ټاکل ناکام شو",
-  "errorSelectManagement": "مهرباني وکړئ یوه اداره وټاکئ"
+  "errorSelectManagement": "مهرباني وکړئ یوه اداره وټاکئ",
+  
+  "activate": "فعالول ",
+  "deactivate": "غیر فعالول ",
+  "changePassword": "پاسورډ بدلول",
+  "changePasswordFor": "پاسورډ بدلول - {{name}}",
+  "newPassword": "نوی پاسورډ",
+  "confirm": "تایید",
+  "cancel": "لغوه",
+  "confirmActivate": "ایا تاسو ډاډه یاست چې دا کاربر فعال کړئ؟",
+  "confirmDeactivate": "ایا تاسو ډاډه یاست چې دا کاربر غیر فعال کړئ؟",
+  "userActivated": "کاربر فعال شو",
+  "userDeactivated": "کاربر غیر فعال شو",
+  "passwordMinLength": "پاسورډ باید لږ تر لږه ۶ توري ولري",
+  "passwordChanged": "پاسورډ په بریالیتوب سره بدل شو",
+  "errorGeneric": "ستونزه پېښه شوه",
+  "none": "هیڅ"
+
 }
