@@ -65,6 +65,26 @@ public class JwtUtils {
         return token;
     }
 
+    // Short token between the password step and the 2FA code. It opens nothing else.
+    public String generateTwoFactorToken(String username) {
+        return Jwts.builder()
+                .subject(username)
+                .claim("twoFactorPending", true)
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + 5 * 60 * 1000))
+                .signWith(key())
+                .compact();
+    }
+
+    public boolean isTwoFactorToken(String token) {
+        return Boolean.TRUE.equals(Jwts.parser()
+                .verifyWith((SecretKey) key())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .get("twoFactorPending", Boolean.class));
+    }
+
     public String getUserNameFromJwtToken(String token) {
         return Jwts.parser()
                 .verifyWith((SecretKey) key())

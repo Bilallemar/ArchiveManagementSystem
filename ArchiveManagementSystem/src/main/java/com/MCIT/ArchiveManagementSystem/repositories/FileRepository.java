@@ -16,6 +16,11 @@ public interface FileRepository extends JpaRepository<FileEntity, Long> {
     Optional<FileEntity> findByFilePath(String filePath);
 
     /**
+     * All records that point to the same stored file
+     */
+    List<FileEntity> findAllByFilePath(String filePath);
+
+    /**
      * Find all files by their file paths
      */
     List<FileEntity> findAllByFilePathIn(List<String> filePaths);

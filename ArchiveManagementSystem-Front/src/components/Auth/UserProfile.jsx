@@ -129,7 +129,7 @@ const UserProfile = () => {
       toast.error(texts.fillAllFields);
       return;
     }
-    if (newPassword.length < 6) {
+    if (newPassword.length < 8) {
       toast.error(texts.passwordMinLength);
       return;
     }

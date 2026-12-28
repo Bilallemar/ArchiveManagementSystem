@@ -144,6 +144,8 @@ public class MakzanAnnualReportController {
                         // ✅ Return success message only — no entity serialization
                         return ResponseEntity.ok("Updated successfully");
 
+                } catch (org.springframework.web.server.ResponseStatusException e) {
+                        throw e;
                 } catch (Exception e) {
                         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                                         .body("Update failed: " + e.getMessage());

@@ -22,6 +22,7 @@ public class UserDetailsImpl implements UserDetails {
     private String username;
     private String email;
     private Management management;
+    private boolean active = true;
 
 
     @JsonIgnore
@@ -55,6 +56,7 @@ public class UserDetailsImpl implements UserDetails {
 
     // management اضافه کول
     userDetails.setManagement(user.getManagement());
+    userDetails.setActive(user.isEnabled());
 
     return userDetails;
 } 

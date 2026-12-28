@@ -35,7 +35,7 @@
   "confirmDeactivate": "ایا تاسو ډاډه یاست چې دا کاربر غیر فعال کړئ؟",
   "userActivated": "کاربر فعال شو",
   "userDeactivated": "کاربر غیر فعال شو",
-  "passwordMinLength": "پاسورډ باید لږ تر لږه ۶ توري ولري",
+  "passwordMinLength": "پاسورډ باید لږ تر لږه ۸ توري ولري",
   "passwordChanged": "پاسورډ په بریالیتوب سره بدل شو",
   "errorGeneric": "ستونزه پېښه شوه",
   "none": "هیڅ"

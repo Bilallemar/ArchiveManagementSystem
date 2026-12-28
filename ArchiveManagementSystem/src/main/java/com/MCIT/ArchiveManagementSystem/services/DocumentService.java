@@ -84,12 +84,11 @@ public class DocumentService {
                 return ResponseEntity.notFound().build(); // 404
             }
 
-            String contentType = doc.getContentType() != null ? doc.getContentType() : "application/octet-stream";
-
+            // Always a download: the stored type comes from the uploader and is not trusted
             return ResponseEntity.ok()
-                .contentType(MediaType.parseMediaType(contentType))
-                .header(HttpHeaders.CONTENT_DISPOSITION, 
-                       "inline; filename=\"" + doc.getOriginalFilename() + "\"")  // inline for preview
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                       "attachment; filename=\"" + filePath.getFileName() + "\"")
                 .body(resource);
 
         } catch (Exception e) {

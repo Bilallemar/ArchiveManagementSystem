@@ -126,6 +126,8 @@ public class HifziyaHazariController {
 
             return ResponseEntity.ok(updatedHifziyaHazari);
 
+        } catch (org.springframework.web.server.ResponseStatusException e) {
+            throw e;
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("د تازه کولو کې ستونزه: " + e.getMessage());
@@ -150,43 +152,8 @@ public class HifziyaHazariController {
             Resource resource = fileService.loadFileAsResource(filename);
             httpResponse.setHeader("Access-Control-Allow-Origin", "http://localhost:5173");
             httpResponse.setHeader("Access-Control-Allow-Credentials", "true");
-            // Detect content type
-            String contentType = "application/octet-stream";
-            try {
-                Path filePath = resource.getFile().toPath();
-                String detectedType = Files.probeContentType(filePath);
-                if (detectedType != null) {
-                    contentType = detectedType;
-                }
-            } catch (IOException e) {
-                // Fallback: guess from extension
-                String fileName = resource.getFilename();
-                if (fileName != null) {
-                    if (fileName.endsWith(".pdf")) {
-                        contentType = "application/pdf";
-                    } else if (fileName.endsWith(".jpg") || fileName.endsWith(".jpeg")) {
-                        contentType = "image/jpeg";
-                    } else if (fileName.endsWith(".png")) {
-                        contentType = "image/png";
-                    } else if (fileName.endsWith(".gif")) {
-                        contentType = "image/gif";
-                    } else if (fileName.endsWith(".webp")) {
-                        contentType = "image/webp";
-                    } else if (fileName.endsWith(".svg")) {
-                        contentType = "image/svg+xml";
-                    } else if (fileName.endsWith(".doc") || fileName.endsWith(".docx")) {
-                        contentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-                    } else if (fileName.endsWith(".xls") || fileName.endsWith(".xlsx")) {
-                        contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-                    }
-                }
-            }
 
-            return ResponseEntity.ok()
-                    .contentType(MediaType.parseMediaType(contentType))
-                    .header(HttpHeaders.CONTENT_DISPOSITION,
-                            "inline; filename=\"" + resource.getFilename() + "\"")
-                    .body(resource);
+            return fileService.buildDownloadResponse(resource);
 
         } catch (RuntimeException e) {
             // Check if it's a file not found error

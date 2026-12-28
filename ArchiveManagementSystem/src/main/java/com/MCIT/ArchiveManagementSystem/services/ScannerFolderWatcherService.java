@@ -192,7 +192,7 @@ public class ScannerFolderWatcherService {
      */
     public boolean deleteFile(String filename) {
         try {
-            Path filePath = Paths.get(scannerFolderPath, filename);
+            Path filePath = Paths.get(scannerFolderPath).resolve(Paths.get(filename).getFileName());
             Files.deleteIfExists(filePath);
             detectedFiles.remove(filename);
             logger.info("Deleted file: {}", filename);

@@ -38,6 +38,7 @@ import com.MCIT.ArchiveManagementSystem.models.User;
 import com.MCIT.ArchiveManagementSystem.repositories.ManagementRepository;
 import com.MCIT.ArchiveManagementSystem.repositories.RoleRepository;
 import com.MCIT.ArchiveManagementSystem.repositories.UserRepository;
+import com.MCIT.ArchiveManagementSystem.security.LoginAttemptService;
 import com.MCIT.ArchiveManagementSystem.security.jwt.JwtUtils;
 import com.MCIT.ArchiveManagementSystem.security.request.LoginRequest;
 import com.MCIT.ArchiveManagementSystem.security.request.SignupRequest;
@@ -49,6 +50,7 @@ import com.MCIT.ArchiveManagementSystem.services.UserService;
 import com.MCIT.ArchiveManagementSystem.util.AuthUtil;
 import com.warrenstrange.googleauth.GoogleAuthenticatorKey;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 @RestController
@@ -84,8 +86,18 @@ public class AuthController {
     @Autowired
     TotpService totpService;
 
+    @Autowired
+    LoginAttemptService loginAttempts;
+
     @PostMapping("/public/signin")
-    public ResponseEntity<?> authenticateUser(@RequestBody LoginRequest loginRequest) {
+    public ResponseEntity<?> authenticateUser(@RequestBody LoginRequest loginRequest,
+            HttpServletRequest request) {
+        String attemptKey = String.valueOf(loginRequest.getUsername()).toLowerCase()
+                + "|" + request.getRemoteAddr();
+        if (loginAttempts.isBlocked(attemptKey)) {
+            return tooManyAttempts();
+        }
+
         Authentication authentication;
         try {
             authentication = authenticationManager
@@ -93,12 +105,14 @@ public class AuthController {
                             loginRequest.getUsername(),
                             loginRequest.getPassword()));
         } catch (AuthenticationException exception) {
+            loginAttempts.loginFailed(attemptKey);
             Map<String, Object> map = new HashMap<>();
             map.put("message", "Bad credentials");
             map.put("status", false);
             return new ResponseEntity<Object>(map, HttpStatus.NOT_FOUND);
         }
 
+        loginAttempts.loginSucceeded(attemptKey);
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
@@ -122,6 +136,22 @@ public class AuthController {
             return new ResponseEntity<Object>(map, HttpStatus.FORBIDDEN);
         }
 
+        // 2FA users get only a temporary token until the code is verified
+        if (user.isTwoFactorEnabled()) {
+            return ResponseEntity.ok(Map.of(
+                    "is2faRequired", true,
+                    "tempToken", jwtUtils.generateTwoFactorToken(user.getUserName())));
+        }
+
+        return ResponseEntity.ok(buildLoginResponse(userDetails, user));
+    }
+
+    private ResponseEntity<?> tooManyAttempts() {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .body(new MessageResponse("ډېرې ناسمې هڅې وشوې. ۱۵ دقیقې وروسته بیا هڅه وکړئ"));
+    }
+
+    private Map<String, Object> buildLoginResponse(UserDetailsImpl userDetails, User user) {
         // Generate JWT with management information
         String jwtToken = jwtUtils.generateTokenFromUsername(userDetails);
 
@@ -152,7 +182,7 @@ public class AuthController {
                     " | No management required");
         }
 
-        return ResponseEntity.ok(response);
+        return response;
     }
 
     @PostMapping("/public/signup")
@@ -269,6 +299,10 @@ public class AuthController {
     @PostMapping("/public/reset-password")
     public ResponseEntity<?> resetPassword(@RequestParam String token,
             @RequestParam String newPassword) {
+        if (newPassword.length() < 8) {
+            return ResponseEntity.badRequest()
+                    .body(new MessageResponse("پاسورډ باید لږ تر لږه ۸ توري ولري"));
+        }
         try {
             userService.resetPassword(token, newPassword);
             return ResponseEntity.ok(new MessageResponse("Password reset successful"));
@@ -319,17 +353,28 @@ public class AuthController {
     }
 
     @PostMapping("/public/verify-2fa-login")
-    public ResponseEntity<String> verify2FALogin(@RequestParam int code,
+    public ResponseEntity<?> verify2FALogin(@RequestParam int code,
             @RequestParam String jwtToken) {
-        String username = jwtUtils.getUserNameFromJwtToken(jwtToken);
-        User user = userService.findByUsername(username);
-        boolean isValid = userService.validate2FACode(user.getUserId(), code);
-        if (isValid) {
-            return ResponseEntity.ok("2FA Verified");
-        } else {
+        if (!jwtUtils.validateJwtToken(jwtToken) || !jwtUtils.isTwoFactorToken(jwtToken)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body("Invalid 2FA Code");
+                    .body(new MessageResponse("Login expired. Please sign in again."));
         }
+
+        User user = userService.findByUsername(jwtUtils.getUserNameFromJwtToken(jwtToken));
+        // Separate counter, so a correct password does not reset wrong 2FA codes
+        String attemptKey = "2fa|" + user.getUserId();
+        if (loginAttempts.isBlocked(attemptKey)) {
+            return tooManyAttempts();
+        }
+
+        if (!user.isEnabled() || !userService.validate2FACode(user.getUserId(), code)) {
+            loginAttempts.loginFailed(attemptKey);
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(new MessageResponse("Invalid 2FA Code"));
+        }
+
+        loginAttempts.loginSucceeded(attemptKey);
+        return ResponseEntity.ok(buildLoginResponse(UserDetailsImpl.build(user), user));
     }
 
     @GetMapping("/profile")
@@ -376,9 +421,9 @@ public class AuthController {
     @PostMapping("/change-password")
     public ResponseEntity<?> changePassword(@RequestParam String currentPassword,
             @RequestParam String newPassword) {
-        if (newPassword == null || newPassword.length() < 6) {
+        if (newPassword == null || newPassword.length() < 8) {
             return ResponseEntity.badRequest()
-                    .body("Password must be at least 6 characters");
+                    .body("Password must be at least 8 characters");
         }
         try {
             Long userId = authUtil.loggedInUserId();

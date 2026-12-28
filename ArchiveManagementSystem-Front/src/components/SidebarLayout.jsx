@@ -620,14 +620,16 @@ export default function SidebarLayout({ children }) {
         >
           <Person fontSize="small" sx={{ mr: 1 }} /> {text.profile}
         </MenuItem>
-        <MenuItem
-          onClick={() => {
-            navigate("/master-data");
-            setAnchorEl(null);
-          }}
-        >
-          <Settings fontSize="small" sx={{ mr: 1 }} /> {text.settings}
-        </MenuItem>
+        {isAdmin && (
+          <MenuItem
+            onClick={() => {
+              navigate("/master-data");
+              setAnchorEl(null);
+            }}
+          >
+            <Settings fontSize="small" sx={{ mr: 1 }} /> {text.settings}
+          </MenuItem>
+        )}
         {isAdmin && (
           <>
             <Divider />

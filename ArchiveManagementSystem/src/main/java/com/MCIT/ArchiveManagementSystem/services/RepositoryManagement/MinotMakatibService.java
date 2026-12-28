@@ -30,18 +30,14 @@ import jakarta.transaction.Transactional;
 
 @Service
 public class MinotMakatibService {
-    @Value("${spring.file.directory}") // ✅ add this
-    private String uploadDir;
 
-    @Value("${scanner.folder.path}") // ✅ add this
-    private String scannerFolderPath;
     private static final Logger logger = LoggerFactory.getLogger(HifziyaWaradaSaderaService.class);
 
     private final MinotMakatibRepository minotMakatibRepository;
     private final FileService fileService;
     private final FileRepository fileRepository;
     private final AuditLogHelper auditLogHelper;
-    private static final String TABLE_NAME = "sawanih";
+    private static final String TABLE_NAME = "minot_makatib";
 
     public MinotMakatibService(
             MinotMakatibRepository minotMakatibRepository,
@@ -112,24 +108,10 @@ public class MinotMakatibService {
         // Scanner files
         if (scannerFileNames != null && !scannerFileNames.isEmpty()) {
             for (String scannerFileName : scannerFileNames) {
-                try {
-                    Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                    String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                    Path destPath = Paths.get(uploadDir, uniqueName);
-                    Files.createDirectories(Paths.get(uploadDir));
-                    Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                    FileEntity fe = new FileEntity();
-                    fe.setFilePath(uniqueName);
-                    fe.setFileName(scannerFileName);
-                    fe.setFileType(Files.probeContentType(sourcePath));
-                    fe.setFileSize(Files.size(sourcePath));
-                    fe.setMinotMakatib(minotMakatib);
-                    fileRepository.save(fe);
-                    fileEntities.add(fe);
-                } catch (java.io.IOException e) {
-                    System.err.println("Error processing scanner file " + scannerFileName + ": " + e.getMessage());
-                }
+                FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                fe.setMinotMakatib(minotMakatib);
+                fileRepository.save(fe);
+                fileEntities.add(fe);
             }
         }
 
@@ -190,29 +172,10 @@ public class MinotMakatibService {
         // ── Handle scanner files ───────────────────────────────
         if (hasScannerFiles) {
             for (String scannerFileName : scannerFileNames) {
-                try {
-                    Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                    String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                    Path destPath = Paths.get(uploadDir, uniqueName);
-
-                    Files.createDirectories(Paths.get(uploadDir));
-                    Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                    String fileType = Files.probeContentType(sourcePath);
-
-                    FileEntity fe = new FileEntity();
-                    fe.setFilePath(uniqueName);
-                    fe.setFileName(scannerFileName);
-                    fe.setFileType(fileType != null ? fileType : "application/octet-stream");
-                    fe.setFileSize(Files.size(sourcePath));
-                    fe.setMinotMakatib(existingMinotMakatib);
-                    fileRepository.save(fe);
-                    existingMinotMakatib.getFiles().add(fe);
-                    System.out.println("✅ Scanner file on update: " + scannerFileName);
-
-                } catch (java.io.IOException e) {
-                    System.err.println("❌ Scanner file failed: " + scannerFileName + " - " + e.getMessage());
-                }
+                FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                fe.setMinotMakatib(existingMinotMakatib);
+                fileRepository.save(fe);
+                existingMinotMakatib.getFiles().add(fe);
             }
         }
 
@@ -222,6 +185,7 @@ public class MinotMakatibService {
         return updated;
     }
 
+    @Transactional
     public void deleteMinotMakatib(Integer id) {
         MinotMakatib minotMakatib = minotMakatibRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("MinotMakatib not found with id: " + id));

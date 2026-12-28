@@ -6,12 +6,15 @@ import java.util.Arrays;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authorization.AuthorizationDecision;
+import org.springframework.security.authorization.AuthorizationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -21,6 +24,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -36,6 +40,7 @@ import com.MCIT.ArchiveManagementSystem.repositories.RoleRepository;
 import com.MCIT.ArchiveManagementSystem.repositories.UserRepository;
 import com.MCIT.ArchiveManagementSystem.security.jwt.AuthEntryPointJwt;
 import com.MCIT.ArchiveManagementSystem.security.jwt.AuthTokenFilter;
+import com.MCIT.ArchiveManagementSystem.security.services.UserDetailsImpl;
 
 @Configuration
 @EnableWebSecurity
@@ -43,6 +48,15 @@ import com.MCIT.ArchiveManagementSystem.security.jwt.AuthTokenFilter;
 public class SecurityConfig {
 
         private static final Logger logger = LoggerFactory.getLogger(SecurityConfig.class);
+
+        private static final long ARCHIVE_ID = 1L;
+        private static final long HIFZIYA_ID = 2L;
+        private static final long MAKHZAN_ID = 3L;
+
+        // Master data: everyone logged in can read it, only an admin can change it
+        private static final String[] MASTER_DATA = {
+                        "/api/org/**", "/api/cabinet/**", "/api/locations/**", "/api/departments/**",
+                        "/api/type/**", "/api/sub-type/**", "/api/doc-type/**" };
 
         @Autowired
         private AuthEntryPointJwt unauthorizedHandler;
@@ -66,24 +80,41 @@ public class SecurityConfig {
                                                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                                                 .requestMatchers("/", "/health", "/error").permitAll()
                                                 .requestMatchers("/favicon.*").permitAll()
-                                                .requestMatchers(
-                                                                "/api/scanner-folder/**",
-                                                                "/api/documents/upload",
-                                                                "/api/documents/list",
-                                                                "/api/documents/{id}",
-                                                                "/api/documents/{id}/download")
-                                                .permitAll()
+                                                // Users are created only by an admin
+                                                .requestMatchers("/api/auth/public/signup").denyAll()
                                                 .requestMatchers("/api/auth/public/**").permitAll()
                                                 .requestMatchers("/oauth2/**").permitAll()
                                                 .requestMatchers("/api/csrf-token").permitAll()
-                                                .requestMatchers("/uploads/**").permitAll()
+                                                .requestMatchers("/uploads/profile-images/**").permitAll()
                                                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                                                 .requestMatchers("/api/user-management/**").hasRole("ADMIN")
+                                                // Not used by the frontend and has no department check of its own
+                                                .requestMatchers("/api/files/**").hasRole("ADMIN")
+                                                .requestMatchers("/api/reports/hifziya/**")
+                                                .access(inDepartment(HIFZIYA_ID))
+                                                .requestMatchers("/api/reports/makhzan/**")
+                                                .access(inDepartment(MAKHZAN_ID))
+                                                .requestMatchers("/api/reports/**").access(inDepartment(ARCHIVE_ID))
+                                                .requestMatchers(HttpMethod.GET, MASTER_DATA).authenticated()
+                                                .requestMatchers(MASTER_DATA).hasRole("ADMIN")
                                                 .anyRequest().authenticated())
-                                .oauth2Login(oauth2 -> oauth2.successHandler(oAuth2LoginSuccessHandler))
                                 .addFilterBefore(authTokenFilter, UsernamePasswordAuthenticationFilter.class);
 
                 return http.build();
+        }
+
+        // Admins pass everywhere, other users only in their own department
+        private static AuthorizationManager<RequestAuthorizationContext> inDepartment(long managementId) {
+                return (authentication, context) -> {
+                        boolean allowed = authentication.get() != null
+                                        && authentication.get().getPrincipal() instanceof UserDetailsImpl user
+                                        && (user.getAuthorities().stream()
+                                                        .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))
+                                                        || (user.getManagement() != null
+                                                                        && user.getManagement().getManagementId()
+                                                                                        .equals(managementId)));
+                        return new AuthorizationDecision(allowed);
+                };
         }
 
         @Bean
@@ -93,7 +124,8 @@ public class SecurityConfig {
                 config.setAllowedOriginPatterns(Arrays.asList(
                                 "http://localhost:*",
                                 "http://127.0.0.1:*",
-                                "http://103.132.98.157:8085"));
+                                "http://103.132.98.157:8085",
+                                "http://180.94.71.139:8085"));
 
                 config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
                 config.setAllowedHeaders(Arrays.asList("*"));
@@ -120,19 +152,24 @@ public class SecurityConfig {
         public CommandLineRunner initData(RoleRepository roleRepository,
                         UserRepository userRepository,
                         PasswordEncoder passwordEncoder,
-                        ManagementRepository managementRepository) {
+                        ManagementRepository managementRepository,
+                        @Value("${ADMIN_USERNAME:admin}") String adminUsername,
+                        @Value("${ADMIN_EMAIL:}") String adminEmail,
+                        @Value("${ADMIN_PASSWORD:}") String adminPassword,
+                        @Value("${ADMIN_RESET_USERNAME:}") String resetUsername,
+                        @Value("${ADMIN_RESET_PASSWORD:}") String resetPassword) {
                 return args -> {
                         logger.info("Starting database initialization...");
 
                         // Create managements
                         Management archiveManagement = createManagementIfNotExists(managementRepository, 1L, "Archive");
-                        Management hifziyaManagement = createManagementIfNotExists(managementRepository, 2L, "Hifziya");
-                        Management makhzanManagement = createManagementIfNotExists(managementRepository, 3L, "Makhzan");
+                        createManagementIfNotExists(managementRepository, 2L, "Hifziya");
+                        createManagementIfNotExists(managementRepository, 3L, "Makhzan");
 
                         logger.info("Managements initialized: Archive, Hifziya, Makhzan");
 
                         // Create roles
-                        Role userRole = roleRepository.findByRoleName(AppRole.ROLE_USER)
+                        roleRepository.findByRoleName(AppRole.ROLE_USER)
                                         .orElseGet(() -> roleRepository.save(new Role(AppRole.ROLE_USER)));
 
                         Role adminRole = roleRepository.findByRoleName(AppRole.ROLE_ADMIN)
@@ -140,39 +177,18 @@ public class SecurityConfig {
 
                         logger.info("Roles initialized: ROLE_USER, ROLE_ADMIN");
 
-                        // Create or update admin user
-                        User admin = userRepository.findByUserName("admin")
-                                        .orElse(new User());
+                        // First admin: created only when the system has no admin at all
+                        if (!userRepository.existsByRole_RoleName(AppRole.ROLE_ADMIN)) {
+                                createFirstAdmin(userRepository, passwordEncoder, adminRole, archiveManagement,
+                                                adminUsername, adminEmail, adminPassword);
+                        }
 
-                        admin.setUserName("admin");
-                        admin.setEmail("admin@example.com");
-                        admin.setPassword(passwordEncoder.encode("adminPass"));
-                        admin.setAccountNonLocked(true);
-                        admin.setAccountNonExpired(true);
-                        admin.setCredentialsNonExpired(true);
-                        admin.setEnabled(true);
-                        admin.setCredentialsExpiryDate(LocalDate.now().plusYears(1));
-                        admin.setAccountExpiryDate(LocalDate.now().plusYears(1));
-                        admin.setTwoFactorEnabled(false);
-                        admin.setSignUpMethod("email");
-                        admin.setRole(adminRole);
-                        admin.setManagement(archiveManagement);
-
-                        userRepository.save(admin);
-                        logger.info("Admin user created/updated: username=admin, management=Archive");
-
-                        // Create test users
-                        createUserIfNotExists(userRepository, passwordEncoder, "user1", "user1@example.com",
-                                        "password1", userRole, null);
-                        createUserIfNotExists(userRepository, passwordEncoder, "archive_user", "archive@test.com",
-                                        "password123", userRole, archiveManagement);
-                        createUserIfNotExists(userRepository, passwordEncoder, "tashkeel_user", "tashkeel@test.com",
-                                        "password123", userRole, hifziyaManagement);
-                        createUserIfNotExists(userRepository, passwordEncoder, "makhzan_user", "makhzan@test.com",
-                                        "password123", userRole, makhzanManagement);
+                        // Emergency reset: runs only when both variables are set on the server
+                        if (!resetUsername.isBlank() && !resetPassword.isBlank()) {
+                                resetAdminPassword(userRepository, passwordEncoder, resetUsername, resetPassword);
+                        }
 
                         logger.info("Database initialization complete!");
-                        logger.info("Default credentials - Username: admin, Password: adminPass");
                 };
         }
 
@@ -184,25 +200,46 @@ public class SecurityConfig {
                 });
         }
 
-        private void createUserIfNotExists(UserRepository userRepository, PasswordEncoder passwordEncoder,
-                        String username, String email, String password,
-                        Role role, Management management) {
-                if (!userRepository.existsByUserName(username)) {
-                        User user = new User(username, email, passwordEncoder.encode(password));
-                        user.setAccountNonLocked(true);
-                        user.setAccountNonExpired(true);
-                        user.setCredentialsNonExpired(true);
-                        user.setEnabled(true);
-                        user.setCredentialsExpiryDate(LocalDate.now().plusYears(1));
-                        user.setAccountExpiryDate(LocalDate.now().plusYears(1));
-                        user.setTwoFactorEnabled(false);
-                        user.setSignUpMethod("email");
-                        user.setRole(role);
-                        user.setManagement(management);
-                        userRepository.save(user);
-
-                        String mgmt = management != null ? management.getManagementName() : "none";
-                        logger.info("Created user: {} (management: {})", username, mgmt);
+        private void createFirstAdmin(UserRepository userRepository, PasswordEncoder passwordEncoder,
+                        Role adminRole, Management management,
+                        String username, String email, String password) {
+                if (email.isBlank() || password.length() < 12) {
+                        logger.error("No admin exists. Set ADMIN_EMAIL and ADMIN_PASSWORD (at least 12 characters) and restart.");
+                        return;
                 }
+                if (userRepository.existsByUserName(username) || userRepository.existsByEmail(email)) {
+                        logger.error("First admin was not created: username or email is already used.");
+                        return;
+                }
+
+                User admin = new User(username, email, passwordEncoder.encode(password));
+                admin.setCredentialsExpiryDate(LocalDate.now().plusYears(1));
+                admin.setAccountExpiryDate(LocalDate.now().plusYears(1));
+                admin.setSignUpMethod("email");
+                admin.setRole(adminRole);
+                admin.setManagement(management);
+                userRepository.save(admin);
+                logger.info("First admin created: {}", username);
+        }
+
+        private void resetAdminPassword(UserRepository userRepository, PasswordEncoder passwordEncoder,
+                        String username, String password) {
+                User admin = userRepository.findByUserName(username).orElse(null);
+                if (admin == null || admin.getRole() == null
+                                || admin.getRole().getRoleName() != AppRole.ROLE_ADMIN) {
+                        logger.error("Admin reset failed: '{}' is not an admin user.", username);
+                        return;
+                }
+                if (password.length() < 12) {
+                        logger.error("Admin reset failed: password must be at least 12 characters.");
+                        return;
+                }
+
+                admin.setPassword(passwordEncoder.encode(password));
+                admin.setEnabled(true);
+                admin.setAccountNonLocked(true);
+                admin.setTwoFactorEnabled(false);
+                userRepository.save(admin);
+                logger.warn("Password of admin '{}' was reset. Remove ADMIN_RESET_* and restart.", username);
         }
 }

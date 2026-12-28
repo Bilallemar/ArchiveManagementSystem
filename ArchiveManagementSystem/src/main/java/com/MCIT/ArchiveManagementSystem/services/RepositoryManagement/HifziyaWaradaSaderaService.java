@@ -33,11 +33,7 @@ import jakarta.transaction.Transactional;
 
 @Service
 public class HifziyaWaradaSaderaService {
-    @Value("${spring.file.directory}") // ✅ add this
-    private String uploadDir;
 
-    @Value("${scanner.folder.path}") // ✅ add this
-    private String scannerFolderPath;
     private static final Logger logger = LoggerFactory.getLogger(HifziyaWaradaSaderaService.class);
     private static final String TABLE_NAME = "HifziyaWaradaSadera";
 
@@ -134,30 +130,10 @@ public class HifziyaWaradaSaderaService {
         // ── Handle scanner files ───────────────────────────────────
         if (scannerFileNames != null && !scannerFileNames.isEmpty()) {
             for (String scannerFileName : scannerFileNames) {
-                try {
-                    Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                    String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                    Path destPath = Paths.get(uploadDir, uniqueName);
-
-                    Files.createDirectories(Paths.get(uploadDir));
-                    Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                    String fileType = Files.probeContentType(sourcePath);
-
-                    FileEntity fe = new FileEntity();
-                    fe.setFilePath(uniqueName);
-                    fe.setFileName(scannerFileName);
-                    fe.setFileType(fileType != null ? fileType : "application/octet-stream");
-                    fe.setFileSize(Files.size(sourcePath));
-                    fe.setHifziyaWaradaSadera(hifziyaWaradaSadera);
-                    fileRepository.save(fe);
-                    fileEntities.add(fe);
-                    System.out.println("✅ Scanner file copied: " + scannerFileName);
-
-                } catch (java.io.IOException e) { // ✅ fully qualified to be safe
-                    System.err.println("❌ Failed to copy scanner file: "
-                            + scannerFileName + " - " + e.getMessage());
-                }
+                FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                fe.setHifziyaWaradaSadera(hifziyaWaradaSadera);
+                fileRepository.save(fe);
+                fileEntities.add(fe);
             }
         }
 
@@ -231,29 +207,10 @@ public class HifziyaWaradaSaderaService {
         // ── Handle scanner files ───────────────────────────────
         if (hasScannerFiles) {
             for (String scannerFileName : scannerFileNames) {
-                try {
-                    Path sourcePath = Paths.get(scannerFolderPath, scannerFileName);
-                    String uniqueName = UUID.randomUUID() + "_" + scannerFileName;
-                    Path destPath = Paths.get(uploadDir, uniqueName);
-
-                    Files.createDirectories(Paths.get(uploadDir));
-                    Files.copy(sourcePath, destPath, StandardCopyOption.REPLACE_EXISTING);
-
-                    String fileType = Files.probeContentType(sourcePath);
-
-                    FileEntity fe = new FileEntity();
-                    fe.setFilePath(uniqueName);
-                    fe.setFileName(scannerFileName);
-                    fe.setFileType(fileType != null ? fileType : "application/octet-stream");
-                    fe.setFileSize(Files.size(sourcePath));
-                    fe.setHifziyaWaradaSadera(existingDoc);
-                    fileRepository.save(fe);
-                    existingDoc.getFiles().add(fe);
-                    System.out.println("✅ Scanner file on update: " + scannerFileName);
-
-                } catch (java.io.IOException e) {
-                    System.err.println("❌ Scanner file failed: " + scannerFileName + " - " + e.getMessage());
-                }
+                FileEntity fe = fileService.copyScannerFile(scannerFileName);
+                fe.setHifziyaWaradaSadera(existingDoc);
+                fileRepository.save(fe);
+                existingDoc.getFiles().add(fe);
             }
         }
 
@@ -262,6 +219,7 @@ public class HifziyaWaradaSaderaService {
         return updatedDoc;
     }
 
+    @Transactional
     public void deleteHifziyaWaradaSadera(Integer id) {
         HifziyaWaradaSadera existingDoc = hifziyaWaradaSaderaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("HifziyaWaradaSadera not found with id: " + id));

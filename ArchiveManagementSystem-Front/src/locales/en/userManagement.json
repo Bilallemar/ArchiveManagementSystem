@@ -35,7 +35,7 @@
   "confirmDeactivate": "Are you sure you want to deactivate this user?",
   "userActivated": "User activated",
   "userDeactivated": "User deactivated",
-  "passwordMinLength": "Password must be at least 6 characters",
+  "passwordMinLength": "Password must be at least 8 characters",
   "passwordChanged": "Password changed successfully",
   "errorGeneric": "Something went wrong",
   "none": "None"

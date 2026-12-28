@@ -60,6 +60,10 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
       toast.error("ټول اړین فیلډونه ډک کړئ");
       return;
     }
+    if (formData.password.length < 8) {
+      toast.error("پاسورډ باید لږ تر لږه ۸ توري ولري");
+      return;
+    }
     setIsSubmitting(true);
     try {
       // Step 1 — create user
@@ -151,7 +155,7 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
             size="small"
             fullWidth
             required
-            inputProps={{ minLength: 6 }}
+            inputProps={{ minLength: 8 }}
           />
           <FormControl size="small" fullWidth>
             <InputLabel>رول</InputLabel>
