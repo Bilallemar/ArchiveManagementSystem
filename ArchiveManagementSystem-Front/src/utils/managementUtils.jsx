@@ -128,6 +128,11 @@ export const getNavigationItems = () => {
     return [
       ...baseItems,
       {
+        path: "/reports/overall",
+        label: i18n.t("managementUtils:overallReport"),
+        translationKey: "overallReport",
+      },
+      {
         path: "/hifziya-hazari",
         label: i18n.t("managementUtils:bookAttendance"),
         management: MANAGEMENTS.HIFZIYA,

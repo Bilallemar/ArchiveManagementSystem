@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.stereotype.Service;
 
@@ -113,13 +114,19 @@ public class MakhzanReportService {
         .annualReportRows(annualReports.stream().map(this::toAnnualRow).collect(Collectors.toList()))
         .submissionReportRows(submissionReports.stream().map(this::toSubmissionRow).collect(Collectors.toList()))
         .waradaSaderaRows(waradaSadera.stream().map(this::toWaradaSaderaRow).collect(Collectors.toList()))
+        .byDate(ReportCounts.byDate(Stream.of(
+            receipts.stream().map(MakzanReceipt::getLetterDate),
+            waradaSadera.stream().map(this::effectiveDate),
+            annualReports.stream().map(r -> createdDay(r.getCreatedDate())),
+            submissionReports.stream().map(r -> createdDay(r.getCreatedDate())))
+            .flatMap(dates -> dates)))
         .build();
   }
 
-  public byte[] generateExcel(String username, LocalDate dateFrom, LocalDate dateTo) {
+  public byte[] generateExcel(String username, LocalDate dateFrom, LocalDate dateTo, String lang) {
     MakhzanReportDataDTO data = buildReportData(username, dateFrom, dateTo);
     NarrativeReportDTO narrative = narrativeReportGenerator.build(data);
-    return excelReportGenerator.generate(data, narrative);
+    return excelReportGenerator.generate(data, narrative, ReportLanguage.fromCode(lang));
   }
 
   // ---------- Row mapping ----------
@@ -174,6 +181,10 @@ public class MakhzanReportService {
   }
 
   // ---------- Helpers ----------
+
+  private LocalDate createdDay(LocalDateTime createdDate) {
+    return createdDate == null ? null : createdDate.toLocalDate();
+  }
 
   private LocalDate effectiveDate(MakhzanWaradaSadera r) {
     return r.getIncommingDate() != null ? r.getIncommingDate() : r.getOutgoingDate();

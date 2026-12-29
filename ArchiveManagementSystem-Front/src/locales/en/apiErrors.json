@@ -24,5 +24,9 @@
   "EMAIL_EXISTS": "This email is already registered",
   "CREATE_USER_FAILED": "The user could not be created",
   "SCANNER_FILE_NOT_FOUND": "Scanner file not found. Refresh the file list: {{name}}",
-  "SCANNER_COPY_FAILED": "The scanner file could not be copied: {{name}}"
+  "SCANNER_COPY_FAILED": "The scanner file could not be copied: {{name}}",
+  "RECORD_IN_USE": "This record is used by other records, so it cannot be deleted. Change or delete those records first.",
+  "DUPLICATE_RECORD": "This record already exists",
+  "TEXT_TOO_LONG": "One of the texts is too long. Please shorten it",
+  "INVALID_DATA": "The data is incomplete or not valid"
 }

@@ -3,6 +3,7 @@ package com.MCIT.ArchiveManagementSystem.services.reports;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.stereotype.Service;
 
@@ -10,10 +11,9 @@ import com.MCIT.ArchiveManagementSystem.dtos.reports.ArchiveReportDataDTO;
 import com.MCIT.ArchiveManagementSystem.dtos.reports.ArchiveReportRowDTO;
 import com.MCIT.ArchiveManagementSystem.dtos.reports.NarrativeReportDTO;
 import com.MCIT.ArchiveManagementSystem.models.Management;
-import com.MCIT.ArchiveManagementSystem.models.User;
 import com.MCIT.ArchiveManagementSystem.models.ArchiveManagement.Archive;
 import com.MCIT.ArchiveManagementSystem.models.ArchiveManagement.Nasharat;
-import com.MCIT.ArchiveManagementSystem.repositories.UserRepository;
+import com.MCIT.ArchiveManagementSystem.repositories.ManagementRepository;
 import com.MCIT.ArchiveManagementSystem.repositories.ArchiveManagement.ArchiveRepository;
 import com.MCIT.ArchiveManagementSystem.repositories.ArchiveManagement.NasharatRepository;
 
@@ -22,23 +22,24 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class ReportService {
+        private static final String ARCHIVE_MANAGEMENT_NAME = "Archive";
+
         private final ArchiveRepository archiveRepository;
         private final NasharatRepository nasharatRepository;
-        private final UserRepository userRepository;
+        private final ManagementRepository managementRepository;
         private final ExcelReportGenerator excelReportGenerator;
         private final NarrativeReportGenerator narrativeReportGenerator;
 
         public ArchiveReportDataDTO buildReportData(String username, LocalDate dateFrom, LocalDate dateTo,
                         String direction) {
-                User user = userRepository.findByUserName(username)
-                                .orElseThrow(() -> new RuntimeException("User not found"));
+                // Always the Archive department: admins have no department of their own,
+                // and SecurityConfig already keeps other departments out.
+                Management management = managementRepository.findByManagementName(ARCHIVE_MANAGEMENT_NAME)
+                                .orElseThrow(() -> new RuntimeException("Archive management not found"));
 
-                Management management = user.getManagement();
-                if (management == null) {
-                        throw new RuntimeException("No management assigned to this user");
-                }
-
-                boolean hasDirectionFilter = direction != null && !direction.isBlank();
+                // "ALL" is what the page sends when no direction is chosen
+                boolean hasDirectionFilter = direction != null && !direction.isBlank()
+                                && !"ALL".equalsIgnoreCase(direction);
 
                 // ---- Archive (has direction: INCOMING / OUTGOING) ----
                 List<Archive> archiveDocs = archiveRepository.findByManagement(management);
@@ -80,6 +81,9 @@ public class ReportService {
                                 .totalNasharat(totalNasharat)
                                 .total(totalIncoming + totalOutgoing + totalNasharat)
                                 .rows(rows)
+                                .byDate(ReportCounts.byDate(Stream.concat(
+                                                filteredArchive.stream().map(this::effectiveArchiveDate),
+                                                nasharatDocs.stream().map(this::effectiveNasharatDate))))
                                 .build();
         }
 

@@ -45,6 +45,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import ArchiveReportPage from "./components/Reports/ArchiveReportPage";
 import HifziyaReportPage from "./components/Reports/HifziyaReportPage";
 import MakhzanReportPage from "./components/Reports/MakhzanReportPage";
+import OverallReportPage from "./components/Reports/OverallReportPage";
 import SidebarLayout from "./components/SidebarLayout";
 import AddMakhzanWaradaSadera from "./components/StorageManagement/MakhzanWaradaSadera/AddMakhzanWaradaSadera";
 import EditMakhzanWaradaSaderaDialog from "./components/StorageManagement/MakhzanWaradaSadera/EditMakhzanWaradaSaderaDialog";
@@ -447,6 +448,14 @@ const App = () => {
             }
           />
           <Route path="*" element={<NotFound />} />
+          <Route
+            path="/reports/overall"
+            element={
+              <ProtectedRoute adminPage={true}>
+                <OverallReportPage />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/reports/archive"
             element={

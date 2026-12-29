@@ -160,7 +160,7 @@ export default function LocationManagement() {
         loadDistricts(selectedProvinceId);
       }
     } catch {
-      toast.error(texts.deleteFailed);
+      // services/api.jsx already shows the reason
     } finally {
       closeDeleteDialog();
     }

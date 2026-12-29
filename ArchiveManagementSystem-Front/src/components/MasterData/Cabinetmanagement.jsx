@@ -222,7 +222,7 @@ function ShelfFiles({ shelfId, shelfName }) {
       setDeleteOpen(false);
       load();
     } catch {
-      toast.error(t("deleteError"));
+      // services/api.jsx already shows the reason
     } finally {
       setSaving(false);
     }
@@ -477,7 +477,7 @@ function FloorShelves({ floorId }) {
       setDeleteOpen(false);
       load();
     } catch {
-      toast.error(t("deleteError"));
+      // services/api.jsx already shows the reason
     } finally {
       setSaving(false);
     }
@@ -724,7 +724,7 @@ function CabinetCard({ cabinet, onEdit, onDelete, onReload }) {
       setDeleteFloorOpen(false);
       loadFloors();
     } catch {
-      toast.error(t("deleteError"));
+      // services/api.jsx already shows the reason
     } finally {
       setSaving(false);
     }
@@ -1040,7 +1040,7 @@ export default function CabinetManagement() {
       setDeleteOpen(false);
       load();
     } catch {
-      toast.error(t("deleteError"));
+      // services/api.jsx already shows the reason
     } finally {
       setSaving(false);
     }

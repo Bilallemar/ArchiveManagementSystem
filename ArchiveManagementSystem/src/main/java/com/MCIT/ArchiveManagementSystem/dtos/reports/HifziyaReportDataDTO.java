@@ -30,4 +30,6 @@ public class HifziyaReportDataDTO {
     private Map<String, Long> waradaSaderaByOrg;
     private Map<String, Long> minotMakatibByOrg;
     private Map<String, Long> shuraByOrg;
+    private Map<String, Long> byDate; // day -> number of documents
+    private Map<String, Long> byOrg; // all categories together, not only the top 5
 }
