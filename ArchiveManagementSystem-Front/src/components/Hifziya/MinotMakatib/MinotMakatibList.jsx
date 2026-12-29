@@ -145,6 +145,8 @@ export default function MinotMakatibList() {
             mb: 4,
           }}
         >
+          <PageBreadcrumbs />
+
           <Button
             variant="contained"
             startIcon={<AddIcon />}
@@ -152,9 +154,6 @@ export default function MinotMakatibList() {
           >
             {text.newRecord || "ریکارډ جدید"}
           </Button>
-          <Box sx={{ textAlign: "right" }}>
-            <PageBreadcrumbs />
-          </Box>
         </Box>
 
         {/* Search */}
@@ -189,7 +188,7 @@ export default function MinotMakatibList() {
                       key={col.id}
                       align="center"
                       style={{
-                        backgroundColor: "#f5f7fa",
+                        backgroundColor: "surface.header",
                         fontWeight: "bold",
                         fontSize: "0.875rem",
                       }}

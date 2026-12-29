@@ -393,3 +393,16 @@
   cursor: pointer;
   margin: 0;
 }
+
+/* ===== DARK MODE ===== */
+[data-theme="dark"][dir="rtl"] .MuiDrawer-paperAnchorDockedLeft {
+  border-left-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #555;
+}

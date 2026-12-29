@@ -197,7 +197,7 @@ export default function EditMakzanAnnualReportDialog({
         );
         setDistricts(res.data || []);
       } catch (error) {
-        toast.error("د ولسوالیو لست لوستل ناکام شو");
+        toast.error(texts.districtsLoadError);
       } finally {
         setIsLoadingDistricts(false);
       }
@@ -304,9 +304,7 @@ export default function EditMakzanAnnualReportDialog({
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
     setRemovedFileIds((prev) => [...prev, fileId]);
-    toast.success(
-      texts.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
-    );
+    toast.success(texts.fileRemovedOnSave);
   };
 
   // ─── Submit ─────────────────────────────────────────────────────────────────
@@ -350,8 +348,7 @@ export default function EditMakzanAnnualReportDialog({
     } catch (error) {
       const errorMsg =
         error.response?.data?.message ||
-        error.message ||
-        "د تازه کولو پر مهال ستونزه رامنځته شوه";
+        texts.updateError;
       toast.error(errorMsg);
       console.error(error);
     } finally {
@@ -523,7 +520,7 @@ export default function EditMakzanAnnualReportDialog({
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {texts.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Stack
                         spacing={0.5}
@@ -680,7 +677,7 @@ export default function EditMakzanAnnualReportDialog({
                         <MenuItem value="">
                           <em>
                             {isLoadingDistricts
-                              ? "په بار کې دی..."
+                              ? texts.loadingText
                               : texts.selectDistrict ||
                                 "ولسوالي وټاکئ (اختیاري)"}
                           </em>

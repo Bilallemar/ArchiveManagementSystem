@@ -78,5 +78,15 @@
   "shelfs": "شیلف‌ها",
   "floors": "طبقه‌ها",
   "rowsPerPage": "تعداد در هر صفحه",
-  "of": "از"
+  "of": "از",
+  "mosawabaType": "نوع مصوبه",
+  "selectOrg": "اداره را انتخاب کنید",
+  "yaddashtType": "نوع یادداشت",
+  "mosawabaShort": "مصوبه",
+  "yaddashtShort": "یادداشت",
+  "shelves": "شیلف‌ها",
+  "cabinets": "الماری‌ها",
+  "search": "جستجو",
+  "filter": "فلتر",
+  "hijriYear": "هجری"
 }

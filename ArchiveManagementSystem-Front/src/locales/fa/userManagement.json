@@ -27,7 +27,7 @@
   "activate": "فعال کردن",
   "deactivate": "غیرفعال کردن",
   "changePassword": "تغییر رمز عبور",
-  "changePasswordFor": "تغییر رمز عبور - {{name}}",
+  "changePasswordFor": "تغییر رمز عبور کاربر: {{name}}",
   "newPassword": "رمز عبور جدید",
   "confirm": "تأیید",
   "cancel": "لغو",
@@ -41,5 +41,11 @@
   "none": "هیچ",
   "reset2FA": "حذف 2FA",
   "confirmReset2FA": "تأیید دو مرحله‌ای این کاربر غیرفعال شود؟",
-  "reset2FADone": "تأیید دو مرحله‌ای غیرفعال شد"
+  "reset2FADone": "تأیید دو مرحله‌ای غیرفعال شد",
+  "confirmRemoveAdmin": "صلاحیت مدیر از این کاربر گرفته شود؟",
+  "confirmMakeAdmin": "این کاربر مدیر شود؟",
+  "roleChanged": "نقش تغییر کرد",
+  "removeAdmin": "حذف مدیر",
+  "makeAdmin": "مدیر ساختن",
+  "ownAccount": "حساب خود شما"
 }

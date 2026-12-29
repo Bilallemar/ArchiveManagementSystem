@@ -2,8 +2,9 @@
   "viewOutgoing": "نمایش ریکارد صادره",
   "viewIncoming": "نمایش ریکار وارده",
   "page": {
-    "title": "  کتاب مینوت مکاتیب",
-    "newRecord": "ثبت جدید"
+    "title": "کتاب مینوت‌ها و مکاتیب",
+    "newRecord": "ثبت جدید",
+    "recordTypeForDirection": "نوع ریکارد"
   },
   "table": {
     "headers": {
@@ -111,7 +112,6 @@
     "noData": "هیچ سندی انتخاب نشده",
     "close": "بستن"
   },
-
   "cabinetAddress": "آدرس الماری اضافه کنید",
   "cabinet": "الماری",
   "floor": "طبقه",
@@ -121,5 +121,26 @@
   "shelfs": "شیلف‌ها",
   "floors": "طبقه‌ها",
   "rowsPerPage": "تعداد سطر در هر صفحه",
-  "of": "از"
+  "of": "از",
+  "fileRemovedOnSave": "فایل هنگام ذخیره کردن حذف می‌شود",
+  "scannerFiles": "فایل‌های اسکنر",
+  "cartonNumberRequired": "شماره کارتن الزامی است",
+  "createError": "هنگام ثبت مشکلی رخ داد",
+  "createSuccess": "با موفقیت ثبت شد",
+  "filesDetected": "فایل پیدا شد",
+  "noScannerFiles": "هیچ فایل اسکنر پیدا نشد",
+  "filesLoaded": "فایل آماده است",
+  "loadFromScanner": "بارگذاری از اسکنر",
+  "noFilesAttached": "هیچ فایلی ضمیمه نشده است",
+  "noFilesDetected": "هیچ فایلی پیدا نشد",
+  "scanSuccess": "فایل پیدا شد",
+  "scannerMode": "پوشه اسکنر",
+  "deleteMessage": "آیا مطمئن هستید که این حذف شود؟ این عمل قابل بازگشت نیست.",
+  "attachedFiles": "فایل‌های ضمیمه شده",
+  "noAttachedFiles": "هیچ سند ضمیمه شده وجود ندارد",
+  "unknown": "نامعلوم",
+  "cabinets": "الماری‌ها",
+  "shelves": "شیلف‌ها",
+  "search": "جستجو",
+  "hijriYear": "هجری"
 }

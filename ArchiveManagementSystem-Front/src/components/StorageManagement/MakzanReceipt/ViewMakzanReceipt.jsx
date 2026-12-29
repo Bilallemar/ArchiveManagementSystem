@@ -57,7 +57,7 @@ export default function ViewMakzanReceipt({ open, onClose, receipt }) {
     }
   };
   const formatDate = (dateString) => {
-    if (!dateString) return "N/A";
+    if (!dateString) return "—";
     try {
       return new Date(dateString).toLocaleDateString();
     } catch {
@@ -109,7 +109,7 @@ export default function ViewMakzanReceipt({ open, onClose, receipt }) {
                 {texts.department || "شمېره"}
               </Typography>
               <Typography variant="body1" sx={{ fontWeight: "medium" }}>
-                {receipt.department || "N/A"}
+                {receipt.department || "—"}
               </Typography>
             </Box>
           </Grid>
@@ -121,7 +121,7 @@ export default function ViewMakzanReceipt({ open, onClose, receipt }) {
                 {texts.docNo || "د سند شمېره"}
               </Typography>
               <Typography variant="body1" sx={{ fontWeight: "medium" }}>
-                {receipt.docNo || "N/A"}
+                {receipt.docNo || "—"}
               </Typography>
             </Box>
           </Grid>
@@ -133,7 +133,7 @@ export default function ViewMakzanReceipt({ open, onClose, receipt }) {
                 {texts.org || "اداره"}
               </Typography>
               <Typography variant="body1" sx={{ fontWeight: "medium" }}>
-                {receipt.org?.name || "N/A"}
+                {receipt.org?.name || "—"}
               </Typography>
             </Box>
           </Grid>
@@ -145,7 +145,7 @@ export default function ViewMakzanReceipt({ open, onClose, receipt }) {
                 {texts.letterNo || "شمېره مکتوب"}
               </Typography>
               <Typography variant="body1" sx={{ fontWeight: "medium" }}>
-                {receipt.letterNo || "N/A"}
+                {receipt.letterNo || "—"}
               </Typography>
             </Box>
           </Grid>
@@ -169,7 +169,7 @@ export default function ViewMakzanReceipt({ open, onClose, receipt }) {
                 {texts.subjectType || "موضوع ډول"}
               </Typography>
               <Typography variant="body1" sx={{ fontWeight: "medium" }}>
-                {receipt.subjectType || "N/A"}
+                {receipt.subjectType || "—"}
               </Typography>
             </Box>
           </Grid>
@@ -181,7 +181,7 @@ export default function ViewMakzanReceipt({ open, onClose, receipt }) {
                 {texts.description || "توضیحات"}
               </Typography>
               <Typography variant="body1" sx={{ fontWeight: "medium" }}>
-                {receipt.description || "N/A"}
+                {receipt.description || "—"}
               </Typography>
             </Box>
           </Grid>
@@ -305,10 +305,10 @@ export default function ViewMakzanReceipt({ open, onClose, receipt }) {
                             {file.fileName || `File ${index + 1}`}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
-                            {file.fileType || "نامعلوم"} •{" "}
+                            {file.fileType || texts.unknown} •{" "}
                             {file.fileSize
                               ? `${(file.fileSize / 1024).toFixed(2)} KB`
-                              : "نامعلوم"}
+                              : texts.unknown}
                           </Typography>
                         </Box>
                       </Box>
@@ -319,7 +319,7 @@ export default function ViewMakzanReceipt({ open, onClose, receipt }) {
                         onClick={() =>
                           handleViewFile(file.filePath, file.fileName)
                         }
-                        title="فایل وګورئ"
+                        title={texts.openFile}
                       >
                         <VisibilityIcon />
                       </IconButton>

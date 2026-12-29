@@ -65,6 +65,7 @@ public class AdminController {
                     roleInfo.put("roleName", cleanRoleName);
                     roleInfo.put("isAdmin", roleName.equals("ROLE_ADMIN"));
                     userInfo.put("role", roleInfo);
+                    userInfo.put("twoFactorEnabled", user.isTwoFactorEnabled());
 
                     // Add management info
                     if (user.getManagement() != null) {
@@ -96,26 +97,26 @@ public class AdminController {
             // Check if username already exists
             if (username == null || username.isBlank() || username.length() > 20) {
                 return ResponseEntity.badRequest()
-                        .body(new MessageResponse("نوم کاربر باید له ۱ تر ۲۰ تورو وي"));
+                        .body(new MessageResponse("USERNAME_LENGTH"));
             }
             if (email == null || email.isBlank() || email.length() > 50) {
                 return ResponseEntity.badRequest()
-                        .body(new MessageResponse("سم ایمیل ولیکئ"));
+                        .body(new MessageResponse("EMAIL_INVALID"));
             }
             if (password == null || password.length() < 8) {
                 return ResponseEntity.badRequest()
-                        .body(new MessageResponse("پاسورډ باید لږ تر لږه ۸ توري ولري"));
+                        .body(new MessageResponse("PASSWORD_TOO_SHORT"));
             }
 
             if (userRepository.existsByUserName(username)) {
                 return ResponseEntity.badRequest()
-                        .body(new MessageResponse("این نام کاربری قبلاً ثبت شده است"));
+                        .body(new MessageResponse("USERNAME_EXISTS"));
             }
 
             // Check if email already exists
             if (userRepository.existsByEmail(email)) {
                 return ResponseEntity.badRequest()
-                        .body(new MessageResponse("این ایمیل قبلاً ثبت شده است"));
+                        .body(new MessageResponse("EMAIL_EXISTS"));
             }
 
             User user = new User(username, email, passwordEncoder.encode(password));
@@ -137,8 +138,9 @@ public class AdminController {
             return ResponseEntity.ok(response);
             // return ResponseEntity.ok(new MessageResponse("کاربر با موفقیت ایجاد شد"));
         } catch (Exception e) {
+            e.printStackTrace();
             return ResponseEntity.internalServerError()
-                    .body(new MessageResponse("خطا در ایجاد کاربر: " + e.getMessage()));
+                    .body(new MessageResponse("CREATE_USER_FAILED"));
         }
     }
 

@@ -99,12 +99,12 @@ export default function AddArchive({ archive }) {
       return;
     }
     if (!formData.senderOrgId) {
-      toast.error("Sender is required");
+      toast.error(texts.senderRequired);
       setIsSubmitting(false);
       return;
     }
     if (!formData.receiverOrgId) {
-      toast.error("Receiver is required");
+      toast.error(texts.receiverRequired);
       setIsSubmitting(false);
       return;
     }

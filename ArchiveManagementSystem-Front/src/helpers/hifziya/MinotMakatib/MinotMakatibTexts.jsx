@@ -1,4 +1,6 @@
 const getMinotMakatibTexts = (t) => ({
+  fileRemovedOnSave: t("fileRemovedOnSave"),
+  scannerFiles: t("scannerFiles"),
   // Page
   title: t("page.title"),
   newRecord: t("page.newRecord"),
@@ -122,6 +124,22 @@ const getMinotMakatibTexts = (t) => ({
   files: t("files"),
   rowsPerPage: t("rowsPerPage"),
   of: t("of"),
+  cartonNumberRequired: t("cartonNumberRequired"),
+  createError: t("createError"),
+  createSuccess: t("createSuccess"),
+  filesDetected: t("filesDetected"),
+  noScannerFiles: t("noScannerFiles"),
+  filesLoaded: t("filesLoaded"),
+  loadFromScanner: t("loadFromScanner"),
+  noFilesAttached: t("noFilesAttached"),
+  noFilesDetected: t("noFilesDetected"),
+  scanSuccess: t("scanSuccess"),
+  scannerMode: t("scannerMode"),
+  deleteMessage: t("deleteMessage"),
+  attachedFiles: t("attachedFiles"),
+  noAttachedFiles: t("noAttachedFiles"),
+  unknown: t("unknown"),
+  hijriYear: t("hijriYear"),
 });
 
 export default getMinotMakatibTexts;

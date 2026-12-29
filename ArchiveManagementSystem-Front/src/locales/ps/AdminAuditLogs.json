@@ -1,7 +1,6 @@
 {
   "title": "د بدلونونو تاریخچه",
   "description": "د سیسټم ټول فعالیتونه تعقیب کړئ په شمول د جوړولو، تازه کولو او حذف کولو کړنې په ټولو جدولونو کې.",
-
   "stats": {
     "create": "جوړول",
     "create.label": "نوي ثبتونه",
@@ -12,7 +11,6 @@
     "total": "ټول لاګونه",
     "total.label": "ټول فعالیتونه"
   },
-
   "table": {
     "action": "کړنې",
     "username": "کارن نوم",
@@ -22,21 +20,55 @@
     "timestamp": "وخت",
     "actions": "کړنې"
   },
-
   "button": {
-    "view": "لیدل"
+    "view": "لیدل",
+    "history": "د دې ریکارډ تاریخچه"
   },
-
   "unknown": "—",
   "noData": "هیڅ د بدلونونو تاریخچه ونه موندل شو",
   "loading": "په بار کې دی...",
-
   "error": {
     "fetchFailed": "د بدلونونو تاریخچه راوړلو کې ستونزه"
   },
-
   "pagination": {
     "rowsPerPage": "په هره پاڼه کې د کرښو شمېر:",
     "displayedRows": "{{from}}–{{to}} له {{count}}"
+  },
+  "filters": {
+    "title": "فلټرونه",
+    "search": "په تفصیل یا ریکارډ نمبر کې لټون",
+    "all": "ټول",
+    "from": "له نېټې",
+    "to": "تر نېټې",
+    "clear": "فلټرونه پاک کړئ",
+    "refresh": "تازه کول",
+    "invalidRange": "د پیل نېټه باید د پای له نېټې مخکې وي"
+  },
+  "actionNames": {
+    "CREATE": "نوی ثبت",
+    "UPDATE": "سمون",
+    "DELETE": "ړنګول"
+  },
+  "columns": {
+    "time": "نېټه او وخت",
+    "user": "کارن",
+    "action": "کړنه",
+    "section": "برخه",
+    "record": "ریکارډ نمبر",
+    "details": "تفصیل"
+  },
+  "historyTitle": "د ریکارډ تاریخچه: {{section}} — {{recordId}}",
+  "back": "شاته",
+  "tableNames": {
+    "archive": "آرشیف",
+    "nasharat": "نشرات",
+    "sawanih": "سوانح",
+    "hifziya_hazari": "حاضري",
+    "minot_makatib": "مینوټونه او مکاتیب",
+    "HifziyaWaradaSadera": "د حفظیې وارده او صادره",
+    "MakhzanWaradaSadera": "د مخزن وارده او صادره",
+    "makzan_receipt": "د مخزن رسیدونه",
+    "makzan_annual_report": "د مخزن کلني راپورونه",
+    "makzan_submission_report": "د مخزن تسلیمي راپورونه"
   }
 }

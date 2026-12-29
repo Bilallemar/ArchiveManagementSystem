@@ -274,9 +274,7 @@ export default function EditHifziyaWaradaSaderaDialog({
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
     setRemovedFileIds((prev) => [...prev, fileId]);
-    toast.success(
-      text.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
-    );
+    toast.success(text.fileRemovedOnSave);
   };
 
   const handleSubmit = async (e) => {
@@ -520,7 +518,7 @@ export default function EditHifziyaWaradaSaderaDialog({
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {text.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Stack
                         spacing={0.5}

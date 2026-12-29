@@ -83,7 +83,7 @@ export default function AddMinotMakatib() {
       const res = await api.get("/scanner-folder/files");
       setDetectedFiles(res.data || []);
       toast[res.data.length ? "success" : "info"](
-        `${res.data.length} فایلونه وموندل شول`,
+        `${res.data.length} ${text.filesDetected}`,
       );
     } catch {
       toast.error(text.scanError || "د سکینر فایلونو لوستل ناکام شو");
@@ -160,7 +160,7 @@ export default function AddMinotMakatib() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.cartonNumber.trim()) {
-      toast.error("د کارتن شمېره اړینه ده");
+      toast.error(text.cartonNumberRequired);
       return;
     }
     setIsSubmitting(true);
@@ -236,7 +236,7 @@ export default function AddMinotMakatib() {
                         sx={{ mb: 3 }}
                       >
                         {detectedFiles.length > 0
-                          ? `${detectedFiles.length} فایلونه وموندل شول`
+                          ? `${detectedFiles.length} ${text.filesDetected}`
                           : text.scanButtonInfo || "Click scan to detect files"}
                       </Typography>
                       <Button
@@ -428,7 +428,7 @@ export default function AddMinotMakatib() {
                       fullWidth
                       size="small"
                       name="year"
-                      label={(text.year || "کال") + " (هجری)"}
+                      label={`${text.year} (${text.hijriYear})`}
                       value={formData.year}
                       onChange={handleInputChange}
                       type="number"

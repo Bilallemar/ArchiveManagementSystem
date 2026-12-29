@@ -182,9 +182,7 @@ export default function EditMinotMakatibDialog({
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
     setRemovedFileIds((prev) => [...prev, fileId]);
-    toast.success(
-      text.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
-    );
+    toast.success(text.fileRemovedOnSave);
   };
 
   const handleCabinetChange = async (e) => {
@@ -411,7 +409,7 @@ export default function EditMinotMakatibDialog({
                         {existingFiles.map((file) => (
                           <Chip
                             key={file.id}
-                            label={file.fileName || "فایل"}
+                            label={file.fileName || text.file}
                             size="small"
                             icon={<AttachFileIcon />}
                             onDelete={() => handleRemoveExistingFile(file.id)}
@@ -500,7 +498,7 @@ export default function EditMinotMakatibDialog({
                       fullWidth
                       size="small"
                       name="year"
-                      label={(text.year || "کال") + " (هجری)"}
+                      label={`${text.year} (${text.hijriYear})`}
                       value={formData.year}
                       onChange={handleInputChange}
                       type="number"

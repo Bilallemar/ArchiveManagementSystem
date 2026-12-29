@@ -1,5 +1,5 @@
 {
-  "dashboard": "داشبورد",
+  "dashboard": "صفحه معلومات",
   "archiveManagement": "مدیریت آرشیف",
   "hifziyaManagement": "مدیریت حفظیه",
   "makhzanManagement": "مدیریت مخزن",
@@ -10,10 +10,8 @@
   "shuraAaliResolutions": "مصوبات و یاداشت ها شورای عالی",
   "archive": "آرشیف",
   "reports": "راپور",
-  "minotMakatib": "منوت ها مکاتیب ",
-
+  "minotMakatib": "کتاب مینوت‌ها و مکاتیب",
   "makhzanwaradaSadera": "  وارده و صادره",
-
   "annualReports": "راپور سال تمام",
   "receipts": "رسیدات",
   "reportInformation": "ارایه معلومات راپور",
@@ -23,5 +21,10 @@
     "archive": "آرشیف",
     "hifziya": "حفظیه",
     "makhzan": "مخزن"
+  },
+  "noManagement": "بخش تعیین نشده است",
+  "roleNames": {
+    "user": "کاربر",
+    "admin": "مدیر سیستم"
   }
 }

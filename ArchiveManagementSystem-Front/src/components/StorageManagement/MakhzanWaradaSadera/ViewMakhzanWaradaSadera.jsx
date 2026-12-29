@@ -39,7 +39,7 @@ export default function ViewMakhzanWaradaSadera({ open, onClose, record }) {
   if (!open || !record) return null;
 
   const formatDate = (dateString) => {
-    if (!dateString) return "N/A";
+    if (!dateString) return "—";
     try {
       return new Date(dateString).toLocaleDateString("fa-AF", {
         year: "numeric",
@@ -52,7 +52,7 @@ export default function ViewMakhzanWaradaSadera({ open, onClose, record }) {
   };
 
   const formatFileSize = (bytes) => {
-    if (!bytes) return "نامعلوم";
+    if (!bytes) return texts.unknown;
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
@@ -96,10 +96,10 @@ export default function ViewMakhzanWaradaSadera({ open, onClose, record }) {
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           <Typography variant="h5" fontWeight="bold">
-            {pageTitle || "د لاسوند تفصیلات"}
+            {pageTitle}
           </Typography>
           <Chip
-            label={direction === "INCOMING" ? "وارده" : "صادره"}
+            label={direction === "INCOMING" ? texts.incoming : texts.outgoing}
             size="medium"
             sx={{
               fontWeight: 600,
@@ -387,10 +387,10 @@ export default function ViewMakhzanWaradaSadera({ open, onClose, record }) {
                         <AttachFileIcon color="primary" />
                         <Box>
                           <Typography variant="body2" fontWeight={500}>
-                            {file.fileName || `فایل ${index + 1}`}
+                            {file.fileName || `${texts.file} ${index + 1}`}
                           </Typography>
                           <Typography variant="caption" color="texts.secondary">
-                            {file.fileType || "نامعلوم"} •{" "}
+                            {file.fileType || texts.unknown} •{" "}
                             {formatFileSize(file.fileSize)}
                           </Typography>
                         </Box>
@@ -402,7 +402,7 @@ export default function ViewMakhzanWaradaSadera({ open, onClose, record }) {
                         onClick={() =>
                           handleViewFile(file.filePath, file.fileName)
                         }
-                        title="فایل خلاص کړئ / ډاونلوډ کړئ"
+                        title={texts.openFile}
                       >
                         <VisibilityIcon fontSize="small" />
                       </IconButton>
@@ -420,7 +420,7 @@ export default function ViewMakhzanWaradaSadera({ open, onClose, record }) {
                   borderColor: "info.main",
                 }}
               >
-                هیڅ ضمیمه شوی سند نشته
+                {texts.noAttachedFiles}
               </Alert>
             )}
           </Grid>

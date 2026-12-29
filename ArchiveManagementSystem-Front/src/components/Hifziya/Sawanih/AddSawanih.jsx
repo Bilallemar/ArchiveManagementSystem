@@ -170,7 +170,7 @@ export default function AddSawanih() {
       return toast.error(texts.noFiles || "هیڅ فایل نشته");
     setScannerFiles(detectedFiles.map((f) => f.name)); // ✅ just store names
     setDetectedFiles([]);
-    toast.success(`${detectedFiles.length} فایلونه چمتو دي`);
+    toast.success(`${detectedFiles.length} ${texts.filesReady}`);
   };
 
   const handleSubmit = async (e) => {
@@ -357,7 +357,7 @@ export default function AddSawanih() {
                           fontWeight="bold"
                           sx={{ mb: 1 }}
                         >
-                          د سکینر فایلونه ({scannerFiles.length})
+                          {texts.scannerFiles} ({scannerFiles.length})
                         </Typography>
                         <Stack
                           spacing={0.5}
@@ -506,7 +506,7 @@ export default function AddSawanih() {
                         label={texts.org || "اداره"}
                       >
                         {orgs.length === 0 ? (
-                          <MenuItem disabled>په بار کې دی...</MenuItem>
+                          <MenuItem disabled>{texts.loadingText}</MenuItem>
                         ) : (
                           orgs.map((org) => (
                             <MenuItem key={org.id} value={org.id}>

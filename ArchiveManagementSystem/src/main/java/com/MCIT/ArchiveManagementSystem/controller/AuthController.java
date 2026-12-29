@@ -107,7 +107,7 @@ public class AuthController {
         } catch (AuthenticationException exception) {
             loginAttempts.loginFailed(attemptKey);
             Map<String, Object> map = new HashMap<>();
-            map.put("message", "Bad credentials");
+            map.put("message", "BAD_CREDENTIALS");
             map.put("status", false);
             return new ResponseEntity<Object>(map, HttpStatus.NOT_FOUND);
         }
@@ -122,7 +122,7 @@ public class AuthController {
                 .orElseThrow(() -> new RuntimeException("User not found"));
         if (!user.isEnabled()) {
             Map<String, Object> map = new HashMap<>();
-            map.put("message", "ستاسو حساب غیر فعال شوی دی. د مدیر سره اړیکه ونیسئ");
+            map.put("message", "ACCOUNT_DISABLED");
             map.put("status", false);
             return new ResponseEntity<Object>(map, HttpStatus.FORBIDDEN);
         }
@@ -148,7 +148,7 @@ public class AuthController {
 
     private ResponseEntity<?> tooManyAttempts() {
         return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
-                .body(new MessageResponse("ډېرې ناسمې هڅې وشوې. ۱۵ دقیقې وروسته بیا هڅه وکړئ"));
+                .body(new MessageResponse("TOO_MANY_ATTEMPTS"));
     }
 
     private Map<String, Object> buildLoginResponse(UserDetailsImpl userDetails, User user) {
@@ -301,7 +301,7 @@ public class AuthController {
             @RequestParam String newPassword) {
         if (newPassword.length() < 8) {
             return ResponseEntity.badRequest()
-                    .body(new MessageResponse("پاسورډ باید لږ تر لږه ۸ توري ولري"));
+                    .body(new MessageResponse("PASSWORD_TOO_SHORT"));
         }
         try {
             userService.resetPassword(token, newPassword);
@@ -318,7 +318,7 @@ public class AuthController {
         User user = authUtil.loggedInUser();
         if (user.isTwoFactorEnabled()) {
             return ResponseEntity.badRequest()
-                    .body(new MessageResponse("دوه مرحلې تصدیق لا دمخه فعال دی"));
+                    .body(new MessageResponse("TWO_FACTOR_ALREADY_ON"));
         }
         GoogleAuthenticatorKey secret = userService.generate2FASecret(user.getUserId());
         return ResponseEntity.ok(Map.of(
@@ -359,7 +359,7 @@ public class AuthController {
         if (user.getTwoFactorSecret() == null
                 || !userService.validate2FACode(user.getUserId(), code)) {
             loginAttempts.loginFailed(attemptKey);
-            return ResponseEntity.badRequest().body(new MessageResponse("کوډ ناسم دی"));
+            return ResponseEntity.badRequest().body(new MessageResponse("INVALID_2FA_CODE"));
         }
         loginAttempts.loginSucceeded(attemptKey);
         return null;
@@ -381,7 +381,7 @@ public class AuthController {
             @RequestParam String jwtToken) {
         if (!jwtUtils.validateJwtToken(jwtToken) || !jwtUtils.isTwoFactorToken(jwtToken)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new MessageResponse("Login expired. Please sign in again."));
+                    .body(new MessageResponse("LOGIN_EXPIRED"));
         }
 
         User user = userService.findByUsername(jwtUtils.getUserNameFromJwtToken(jwtToken));
@@ -394,7 +394,7 @@ public class AuthController {
         if (!user.isEnabled() || !userService.validate2FACode(user.getUserId(), code)) {
             loginAttempts.loginFailed(attemptKey);
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new MessageResponse("Invalid 2FA Code"));
+                    .body(new MessageResponse("INVALID_2FA_CODE"));
         }
 
         loginAttempts.loginSucceeded(attemptKey);

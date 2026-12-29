@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"; // ← add us
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { Blocks } from "react-loader-spinner";
+import getSystemTexts from "../../helpers/getSystemTexts";
 import api from "../../services/api.jsx";
 import Errors from "../Errors.jsx";
 import CreateUserDialog from "./CreateUserDialog.jsx"; // ← add this
@@ -16,6 +17,8 @@ const UserList = () => {
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
   const { t } = useTranslation("users");
+  const { t: tSystem } = useTranslation("system");
+  const { grid } = getSystemTexts(tSystem);
   const columns = useMemo(() => getUserListColumns(t), [t]);
 
   // ← only one fetchUsers, outside useEffect
@@ -57,7 +60,7 @@ const UserList = () => {
           onClick={() => setCreateDialogOpen(true)}
           className="bg-btnColor px-4 py-2 rounded-md text-white font-semibold"
         >
-          + نوی کاربر
+          + {t("newUser")}
         </button>
       </div>
 
@@ -86,6 +89,7 @@ const UserList = () => {
           <DataGrid
             className="w-fit mx-auto"
             rows={rows}
+            localeText={grid}
             columns={columns}
             initialState={{ pagination: { paginationModel: { pageSize: 6 } } }}
             disableRowSelectionOnClick

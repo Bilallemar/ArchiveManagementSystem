@@ -1,5 +1,7 @@
 import axios from "axios";
 import toast from "react-hot-toast";
+import { clearSession } from "../utils/clearSession";
+import { apiText, translateApiMessage } from "../helpers/getApiErrorText";
 
 const API_URL = import.meta.env.VITE_API_URL;
 if (!API_URL) {
@@ -47,16 +49,14 @@ api.interceptors.response.use(
     // Network error
     if (error.code === "ERR_NETWORK" || error.message === "Network Error") {
       console.error("Network error: Backend is not reachable at", API_URL);
-      toast.error(
-        "Cannot connect to server. Please check if backend is running.",
-      );
+      toast.error(apiText("network"));
       return Promise.reject(error);
     }
 
     // Timeout error
     if (error.code === "ECONNABORTED") {
       console.error("Request timeout");
-      toast.error("Request timed out. Please try again.");
+      toast.error(apiText("timeout"));
       return Promise.reject(error);
     }
 
@@ -64,6 +64,9 @@ api.interceptors.response.use(
     const status = error.response?.status;
     const url = originalRequest?.url;
     const errorData = error.response?.data;
+    const errorCode = errorData?.message;
+    // Components read this message too, so it is translated only here
+    if (errorCode) errorData.message = translateApiMessage(errorCode);
 
     // Handle 401 Unauthorized
     if (status === 401) {
@@ -74,12 +77,12 @@ api.interceptors.response.use(
         url?.includes("/login") ||
         url?.includes("/signup")
       ) {
-        toast.error(errorData?.message || "Invalid credentials");
+        toast.error(errorData?.message || apiText("BAD_CREDENTIALS"));
         return Promise.reject(error);
       }
 
       if (url?.includes("/verify-2fa") || url?.includes("/2fa")) {
-        toast.error(errorData?.message || "Invalid verification code");
+        toast.error(errorData?.message || apiText("INVALID_2FA_CODE"));
         return Promise.reject(error);
       }
 
@@ -93,8 +96,8 @@ api.interceptors.response.use(
 
         if (isTokenError) {
           originalRequest._retry = true;
-          toast.error("Your session has expired. Please login again.");
-          localStorage.clear();
+          toast.error(apiText("sessionExpired"));
+          clearSession();
           setTimeout(() => {
             window.location.href = "/login";
           }, 1500);
@@ -102,15 +105,19 @@ api.interceptors.response.use(
         }
       }
 
-      toast.error(errorData?.message || "Authentication required");
+      toast.error(errorData?.message || apiText("unauthorized"));
       return Promise.reject(error);
     }
 
     // Handle 403 Forbidden — disabled account or no permission
     if (status === 403) {
-      const message = errorData?.message || "Access denied";
-      if (message.includes("غیر فعال") || message.includes("disabled")) {
-        localStorage.clear();
+      const message = errorData?.message || apiText("forbidden");
+      if (
+        errorCode === "ACCOUNT_DISABLED" ||
+        message.includes("غیر فعال") ||
+        message.includes("disabled")
+      ) {
+        clearSession();
         toast.error(message);
         setTimeout(() => {
           window.location.href = "/login";
@@ -123,20 +130,20 @@ api.interceptors.response.use(
 
     // Handle other status codes
     const errorMessages = {
-      400: errorData?.message || "Invalid request data",
-      404: errorData?.message || "Resource not found",
-      409: errorData?.message || "Conflict with existing data",
-      413: "فایل ډېر لوی دی",
-      422: errorData?.message || "Validation failed",
-      500: errorData?.message || "Server error. Please try again later",
-      503: errorData?.message || "Service temporarily unavailable",
+      400: errorData?.message || apiText("badRequest"),
+      404: errorData?.message || apiText("notFound"),
+      409: errorData?.message || apiText("conflict"),
+      413: apiText("fileTooLarge"),
+      422: errorData?.message || apiText("validation"),
+      500: errorData?.message || apiText("server"),
+      503: errorData?.message || apiText("unavailable"),
     };
 
     if (errorMessages[status]) {
       console.error(`HTTP ${status}:`, errorMessages[status]);
       toast.error(errorMessages[status]);
     } else if (status) {
-      toast.error(errorData?.message || `Request failed with status ${status}`);
+      toast.error(errorData?.message || apiText("server"));
     }
 
     return Promise.reject(error);

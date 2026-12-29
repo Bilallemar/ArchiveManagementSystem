@@ -33,5 +33,8 @@
   "profile": "Profile",
   "nasharat": "Nasharat",
   "addNasharat": "New Nasharat",
-  "minotMakatib": "Minot Makatib"
+  "minotMakatib": "Minutes and Letters Book",
+  "addMinotMakatib": "New minute or letter",
+  "editNasharat": "Edit publication",
+  "editMinotMakatib": "Edit minute or letter"
 }

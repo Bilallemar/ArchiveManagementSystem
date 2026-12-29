@@ -2,6 +2,8 @@
 
 const getMakzanSubmissionReportTexts = (t) => {
   return {
+    fileRemovedOnSave: t("fileRemovedOnSave"),
+    scannerFiles: t("scannerFiles"),
     // Page Title
     pageTitle: t("pageTitle"),
     newReport: t("newReport"),
@@ -93,6 +95,19 @@ const getMakzanSubmissionReportTexts = (t) => {
     shelves: t("shelves"),
     file: t("file"),
     files: t("files"),
+    districtsLoadError: t("districtsLoadError"),
+    loadSuccess: t("loadSuccess"),
+    provinceRequired: t("provinceRequired"),
+    required: t("required"),
+    yearRequired: t("yearRequired"),
+    existingFiles: t("existingFiles"),
+    loadingText: t("loadingText"),
+    noFilesAttached: t("noFilesAttached"),
+    attachedFiles: t("attachedFiles"),
+    noAttachedFiles: t("noAttachedFiles"),
+    openFile: t("openFile"),
+    unknown: t("unknown"),
+    viewTitle: t("viewTitle"),
   };
 };
 

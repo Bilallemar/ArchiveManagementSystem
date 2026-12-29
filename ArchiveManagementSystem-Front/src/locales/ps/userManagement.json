@@ -27,7 +27,7 @@
   "activate": "فعالول ",
   "deactivate": "غیر فعالول ",
   "changePassword": "پاسورډ بدلول",
-  "changePasswordFor": "پاسورډ بدلول - {{name}}",
+  "changePasswordFor": "د کارن پاسورډ بدلول: {{name}}",
   "newPassword": "نوی پاسورډ",
   "confirm": "تایید",
   "cancel": "لغوه",
@@ -41,5 +41,11 @@
   "none": "هیڅ",
   "reset2FA": "2FA لرې کول",
   "confirmReset2FA": "د دې کارن دوه مرحلې تصدیق غیر فعال شي؟",
-  "reset2FADone": "دوه مرحلې تصدیق غیر فعال شو"
+  "reset2FADone": "دوه مرحلې تصدیق غیر فعال شو",
+  "confirmRemoveAdmin": "د دې کارن د اډمین صلاحیت لرې شي؟",
+  "confirmMakeAdmin": "دا کارن اډمین شي؟",
+  "roleChanged": "رول بدل شو",
+  "removeAdmin": "اډمین لرې کول",
+  "makeAdmin": "اډمین کول",
+  "ownAccount": "ستاسو خپل حساب"
 }

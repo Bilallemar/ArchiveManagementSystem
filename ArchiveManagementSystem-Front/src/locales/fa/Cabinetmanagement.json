@@ -1,6 +1,6 @@
 {
-  "cabinetManagement": "مدیریت الماري",
-  "cabinet": "الماري",
+  "cabinetManagement": "مدیریت الماری",
+  "cabinet": "الماری",
   "floor": "طبقه",
   "shelf": "شیلف",
   "file": "فایل",
@@ -8,9 +8,9 @@
   "shelfs": "شیلف‌ها",
   "floors": "طبقه‌ها",
 
-  "addCabinet": "افزودن الماریجدید",
-  "editCabinet": "اصلاح الماري",
-  "deleteCabinet": "حذف الماري",
+  "addCabinet": "افزودن الماری جدید",
+  "editCabinet": "اصلاح الماری",
+  "deleteCabinet": "حذف الماری",
 
   "addFloor": "افزودن طبقه جدید",
   "editFloor": "اصلاح طبقه",
@@ -33,7 +33,7 @@
   "cancel": "لغو",
   "delete": "حذف",
 
-  "noCabinet": "هیچ الماريی وجود ندارد — ابتدا اضافه کنید",
+  "noCabinet": "هیچ الماری وجود ندارد — ابتدا اضافه کنید",
   "noFloor": "هیچ طبقه‌ای وجود ندارد — ابتدا اضافه کنید",
   "noShelf": "هیچ شیلفی وجود ندارد",
   "noFile": "هیچ فایلی وجود ندارد",
@@ -49,5 +49,13 @@
   "successUpdate": "با موفقیت اصلاح شد",
   "successDelete": "با موفقیت حذف شد",
 
-  "clickToExpand": "برای باز کردن کلیک کنید"
+  "clickToExpand": "برای باز کردن کلیک کنید",
+  "successEdit": "با موفقیت ویرایش شد",
+  "edit": "ویرایش",
+  "newFile": "فایل جدید",
+  "newShelf": "شیلف جدید",
+  "cabinetName": "نام الماری",
+  "editError": "ویرایش ناکام شد",
+  "addError": "افزودن ناکام شد",
+  "path": "الماری ← طبقه ← شیلف ← فایل"
 }

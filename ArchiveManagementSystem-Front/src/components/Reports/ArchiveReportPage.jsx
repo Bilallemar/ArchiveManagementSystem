@@ -363,7 +363,7 @@ export default function ArchiveReportPage() {
           <TableContainer component={Paper} elevation={0}>
             <Table size="small">
               <TableHead>
-                <TableRow sx={{ bgcolor: "grey.100" }}>
+                <TableRow sx={{ bgcolor: "surface.header" }}>
                   <TableCell align={cellAlign}>{texts.colNo}</TableCell>
                   <TableCell align={cellAlign}>{texts.colCategory}</TableCell>
                   <TableCell align={cellAlign}>{texts.colLetterNo}</TableCell>

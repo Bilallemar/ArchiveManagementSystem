@@ -49,7 +49,7 @@ public class AuditLogHelper {
             log.setUsername(getCurrentUsername());
             log.setTableName(tableName);
             log.setRecordId(recordId);
-            log.setRecordContent(recordContent);
+            log.setRecordContent(shorten(recordContent));
             log.setTimestamp(LocalDateTime.now());
             
             auditLogRepository.save(log);
@@ -61,6 +61,12 @@ public class AuditLogHelper {
         }
     }
     
+    // record_content is varchar(255), but some descriptions are longer.
+    // Saving a longer text would fail and roll back the record itself.
+    private static String shorten(String text) {
+        return text == null || text.length() <= 255 ? text : text.substring(0, 252) + "...";
+    }
+
     /**
      * Convenience method for CREATE action
      */

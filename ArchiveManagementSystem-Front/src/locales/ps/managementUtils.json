@@ -1,5 +1,5 @@
 {
-  "dashboard": "ډشبورډ",
+  "dashboard": "د معلوماتو پاڼه",
   "archiveManagement": "د آرشیف مدیریت",
   "hifziyaManagement": "د حفظیې مدیریت",
   "makhzanManagement": "د مخزن مدیریت",
@@ -7,9 +7,8 @@
   "bookAttendance": "د حاضری کتابونه",
   "incomingOutgoing": " وارده او صادره  ",
   "incidents": "سوانح",
-
   "shuraAaliResolutions": "د عالي شورا پریکړې او یادښتونه",
-  "minotMakatib": "د  مینوټونو او مکاتبو کتاب",
+  "minotMakatib": "د مینوټونو او مکاتیبو کتاب",
   "archive": "آرشیف",
   "nasharat": "نشرات",
   "reports": "راپور",
@@ -23,5 +22,10 @@
     "hifziya": "حفظیه",
     "makhzan": "مخزن",
     "nasharat": "تنظیمات"
+  },
+  "noManagement": "څانګه نه ده ټاکل شوې",
+  "roleNames": {
+    "user": "کارن",
+    "admin": "اډمین"
   }
 }

@@ -244,7 +244,7 @@ export default function EditReceiptDialog({
     setScannerFiles(detectedFiles.map((f) => f.name));
     setDetectedFiles([]);
     toast.success(
-      `${detectedFiles.length} ${texst.loadSuccess || "فایلونه چمتو دي"}`,
+      `${detectedFiles.length} ${texts.loadSuccess || "فایلونه چمتو دي"}`,
     );
   };
 
@@ -266,9 +266,7 @@ export default function EditReceiptDialog({
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
     setRemovedFileIds((prev) => [...prev, fileId]);
-    toast.success(
-      texts.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
-    );
+    toast.success(texts.fileRemovedOnSave);
   };
 
   // ─── Submit ─────────────────────────────────────────────────────────────────
@@ -309,8 +307,7 @@ export default function EditReceiptDialog({
     } catch (error) {
       const errorMsg =
         error.response?.data?.message ||
-        error.message ||
-        "د تازه کولو پر مهال ستونزه رامنځته شوه";
+        texts.updateError;
       toast.error(errorMsg);
       console.error(error);
     } finally {
@@ -486,7 +483,7 @@ export default function EditReceiptDialog({
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {texts.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Stack
                         spacing={0.5}

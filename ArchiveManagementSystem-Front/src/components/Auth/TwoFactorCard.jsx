@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import api from "../../services/api";
+import { getUserProfileTexts } from "./userProfileTexts";
 
 const formHeaders = {
   headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -24,6 +25,7 @@ const formHeaders = {
 // Error messages are shown by services/api.jsx
 const TwoFactorCard = () => {
   const { t } = useTranslation("userProfile");
+  const texts = getUserProfileTexts(t);
   const [enabled, setEnabled] = useState(null); // null = still loading
   const [setup, setSetup] = useState(null); // { secret, otpAuthUrl }
   const [code, setCode] = useState("");
@@ -59,7 +61,7 @@ const TwoFactorCard = () => {
     run(async () => {
       const url = enabled ? "/auth/disable-2fa" : "/auth/verify-2fa";
       await api.post(url, new URLSearchParams({ code }), formHeaders);
-      toast.success(enabled ? t("mfaTurnedOff") : t("twoFAVerifySuccess"));
+      toast.success(enabled ? texts.mfaTurnedOff : texts.twoFAVerifySuccess);
       setEnabled(!enabled);
       setSetup(null);
       setCode("");
@@ -69,14 +71,14 @@ const TwoFactorCard = () => {
   return (
     <Card>
       <CardHeader
-        title={t("mfaTitle")}
+        title={texts.mfaTitle}
         titleTypographyProps={{ variant: "h6", fontWeight: 600 }}
         action={
           enabled !== null && (
             <Chip
               size="small"
               color={enabled ? "success" : "default"}
-              label={enabled ? t("mfaEnabled") : t("mfaDisabled")}
+              label={enabled ? texts.mfaEnabled : texts.mfaDisabled}
             />
           )
         }
@@ -85,24 +87,24 @@ const TwoFactorCard = () => {
       <CardContent>
         <Stack spacing={2.5}>
           <Typography variant="body2" color="text.secondary">
-            {t("mfaDescription")}
+            {texts.mfaDescription}
           </Typography>
 
           {enabled === false && !setup && (
             <Button variant="contained" onClick={startSetup} disabled={saving}>
-              {t("enableMFA")}
+              {texts.enableMFA}
             </Button>
           )}
 
           {setup && (
             <>
-              <Typography variant="body2">{t("mfaScan")}</Typography>
+              <Typography variant="body2">{texts.mfaScan}</Typography>
               <Box
                 sx={{ alignSelf: "center", bgcolor: "#fff", p: 2, lineHeight: 0 }}
               >
                 <QRCodeSVG value={setup.otpAuthUrl} size={190} />
               </Box>
-              <Typography variant="body2">{t("mfaManual")}</Typography>
+              <Typography variant="body2">{texts.mfaManual}</Typography>
               <Typography
                 dir="ltr"
                 sx={{ textAlign: "center", wordBreak: "break-all" }}
@@ -110,7 +112,7 @@ const TwoFactorCard = () => {
               >
                 {setup.secret}
               </Typography>
-              <Alert severity="warning">{t("mfaKeepPhone")}</Alert>
+              <Alert severity="warning">{texts.mfaKeepPhone}</Alert>
             </>
           )}
 
@@ -118,11 +120,11 @@ const TwoFactorCard = () => {
             <form onSubmit={submitCode}>
               <Stack spacing={2}>
                 {enabled && (
-                  <Typography variant="body2">{t("mfaDisableHelp")}</Typography>
+                  <Typography variant="body2">{texts.mfaDisableHelp}</Typography>
                 )}
                 <TextField
                   fullWidth
-                  label={t("enter2FACode")}
+                  label={texts.enter2FACode}
                   value={code}
                   onChange={(e) =>
                     setCode(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))
@@ -137,7 +139,7 @@ const TwoFactorCard = () => {
                   color={enabled ? "error" : "primary"}
                   disabled={saving || code.length !== 6}
                 >
-                  {enabled ? t("disableMFA") : t("verify2FA")}
+                  {enabled ? texts.disableMFA : texts.verify2FA}
                 </Button>
               </Stack>
             </form>

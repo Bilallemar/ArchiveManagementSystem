@@ -8,6 +8,8 @@ import {
 } from "../utils/managementUtils";
 import { Box, Typography, Button } from "@mui/material";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import getSystemTexts from "../helpers/getSystemTexts";
 
 const ProtectedRoute = ({
   children,
@@ -15,6 +17,8 @@ const ProtectedRoute = ({
   requiresManagement = false,
   requiredManagementId = null,
 }) => {
+  const { t } = useTranslation("system");
+  const texts = getSystemTexts(t);
   const { token, isAdmin } = useMyContext();
 
   // Check if user is logged in
@@ -49,7 +53,7 @@ const ProtectedRoute = ({
             textAlign: "center",
           }}
         >
-          څانګه تعین شوی نه ده
+          {texts.noDepartment.title}
         </Typography>
         <Typography
           variant="body1"
@@ -60,8 +64,7 @@ const ProtectedRoute = ({
             color: "text.secondary",
           }}
         >
-          تاسو ته لا تر اوسه یوه څانګه تعین شوې نه ده. مهرباني وکړئ د اډمین سره
-          اړیکه ونیسئ.
+          {texts.noDepartment.description}
         </Typography>
         <Button
           component={Link}
@@ -73,7 +76,7 @@ const ProtectedRoute = ({
             "&:hover": { backgroundColor: "#3d5f85" },
           }}
         >
-          زما پروفایل ته لاړ شه
+          {texts.noDepartment.goProfile}
         </Button>
       </Box>
     );
@@ -101,7 +104,7 @@ const ProtectedRoute = ({
             textAlign: "center",
           }}
         >
-          لاسرسی نشته
+          {texts.accessDenied.title}
         </Typography>
         <Typography
           variant="body1"
@@ -112,8 +115,8 @@ const ProtectedRoute = ({
             color: "text.secondary",
           }}
         >
-          تاسو د دې پاڼې ته د لاسرسي اجازه نلرئ. تاسو یوازې د خپلې څانګې پاڼو ته
-          لاسرسی لرئ.
+          {texts.accessDenied.description}{" "}
+          {texts.accessDenied.departmentOnly}
         </Typography>
         <Button
           component={Link}
@@ -125,7 +128,7 @@ const ProtectedRoute = ({
             "&:hover": { backgroundColor: "#3d5f85" },
           }}
         >
-          کور ته بیرته ستنیدل
+          {texts.goHome}
         </Button>
       </Box>
     );

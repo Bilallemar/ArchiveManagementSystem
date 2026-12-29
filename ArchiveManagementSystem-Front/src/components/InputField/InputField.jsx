@@ -1,3 +1,6 @@
+import { useTranslation } from "react-i18next";
+import getSystemTexts from "../../helpers/getSystemTexts";
+
 const InputField = ({
   label,
   id,
@@ -13,6 +16,9 @@ const InputField = ({
   placeholder,
   readOnly,
 }) => {
+  const { t } = useTranslation("system");
+  const texts = getSystemTexts(t);
+
   return (
     <div className={`flex flex-col gap-1 ${className}`}>
       <label htmlFor={id} className={` font-semibold text-md text-slate-800 `}>
@@ -31,7 +37,7 @@ const InputField = ({
         {...register(id, {
           required: { value: required, message },
           minLength: min
-            ? { value: min, message: "Minimum 6 character is required" }
+            ? { value: min, message: texts.passwordTooShort }
             : null,
         })}
         readOnly={readOnly}

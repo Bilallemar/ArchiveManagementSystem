@@ -31,7 +31,7 @@
   "id": "ID",
   "actions": "کړنې",
   "organization": "اداره",
-  "type": "ډول",
+  "type": "کاري موقعیت",
 
   "confirmDelete": "ایا تاسو ډاډه یاست؟",
 
@@ -89,8 +89,8 @@
 
   "orgNameLabel": "د ادارې نوم",
   "departmentNameLabel": "د څانګې نوم",
-  "typeNameLabel": "د ډول نوم",
-  "subTypeNameLabel": "د فرعی ډول نوم",
+  "typeNameLabel": "د کاري موقعیت نوم",
+  "subTypeNameLabel": "د کارمند ډول نوم",
   "docTypeNameLabel": "د سند ډول نوم",
 
   "editOrganizationTitle": "اداره تازه کول",
@@ -100,8 +100,12 @@
   "newDepartmentTitle": "نوې څانګه",
 
   "editTypeTitle": "ډول تازه کول",
-  "newTypeTitle": "نوی ډول",
+  "newTypeTitle": "نوی کاري موقعیت",
 
   "editSubTypeTitle": "فرعی ډول تازه کول",
-  "newSubTypeTitle": "نوی فرعی ډول"
+  "newSubTypeTitle": "نوی کارمند ډول",
+  "deleteTypeError": "ډول ړنګ نه شو",
+  "newDocTypeTitle": "نوی د سند ډول",
+  "deleteMessage": "ایا ډاډه یاست چې دا ړنګ کړئ؟ دا عمل بېرته نه راګرځي.",
+  "editDocTypeTitle": "د سند ډول سمون"
 }

@@ -77,7 +77,7 @@ export const convertHijriToGregorian = (hijriDate) => {
  */
 export const formatHijriDateForDisplay = (date) => {
   const parsedDate = toDateObject(date);
-  if (!parsedDate) return "N/A";
+  if (!parsedDate) return "—";
   const h = toHijri(parsedDate);
   return `${h.year}/${h.month}/${h.day}`;
 };

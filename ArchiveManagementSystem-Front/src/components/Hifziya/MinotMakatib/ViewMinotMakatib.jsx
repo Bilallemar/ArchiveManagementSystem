@@ -43,7 +43,7 @@ export default function ViewMinotMakatib({ open, onClose, report }) {
   };
 
   const formatFileSize = (bytes) => {
-    if (!bytes) return "نامعلوم";
+    if (!bytes) return text.unknown;
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
@@ -263,10 +263,10 @@ export default function ViewMinotMakatib({ open, onClose, report }) {
                         <AttachFileIcon color="primary" />
                         <Box>
                           <Typography variant="body2" fontWeight={500}>
-                            {file.fileName || `فایل ${index + 1}`}
+                            {file.fileName || `${text.file} ${index + 1}`}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
-                            {file.fileType || "نامعلوم"} •{" "}
+                            {file.fileType || text.unknown} •{" "}
                             {formatFileSize(file.fileSize)}
                           </Typography>
                         </Box>

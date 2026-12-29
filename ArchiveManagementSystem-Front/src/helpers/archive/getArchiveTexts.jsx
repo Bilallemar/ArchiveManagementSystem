@@ -77,6 +77,14 @@ of: t("of"),
 
   // ===== Validation =====
   required: t("required"),
+  docNoRequired: t("docNoRequired"),
+  docTypeRequired: t("docTypeRequired"),
+  receiverRequired: t("receiverRequired"),
+  saving: t("saving"),
+  senderRequired: t("senderRequired"),
+  saveChanges: t("saveChanges"),
+  updateFailed: t("updateFailed"),
+  updateSuccess: t("updateSuccess"),
 });
 
 export default getArchiveTexts;

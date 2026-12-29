@@ -124,7 +124,7 @@ export default function HazariList() {
       setSelectedHazari(response.data); // ← replace summary with full entity
       setOpenViewDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(text.loadError);
     }
     handleClose();
   };
@@ -135,7 +135,7 @@ export default function HazariList() {
       setSelectedHazari(response.data); // ← replace DTO with full entity
       setOpenEditDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(text.loadError);
     }
     handleClose();
   };
@@ -194,6 +194,8 @@ export default function HazariList() {
           gap: 2,
         }}
       >
+        <PageBreadcrumbs />
+
         <Box sx={{ display: "flex", gap: 2 }}>
           <Button
             variant="contained"
@@ -211,13 +213,6 @@ export default function HazariList() {
           >
             {text.newHazari || "نوې حاضري"}
           </Button>
-        </Box>
-
-        <Box sx={{ textAlign: "right" }}>
-          {/* <Typography variant="h5" fontWeight="bold">
-            کتاب حاضری
-          </Typography> */}
-          <PageBreadcrumbs />
         </Box>
       </Box>
 
@@ -264,7 +259,7 @@ export default function HazariList() {
                     align="center"
                     sx={{
                       minWidth: col.minWidth,
-                      bgcolor: "#f5f7fa",
+                      bgcolor: "surface.header",
                       fontWeight: "bold",
                     }}
                   >
@@ -276,18 +271,18 @@ export default function HazariList() {
             <TableBody>
               {hazari.map((row) => (
                 <TableRow hover key={row.id}>
-                  <TableCell align="center">{row.volume || "N/A"}</TableCell>
+                  <TableCell align="center">{row.volume || "—"}</TableCell>
                   <TableCell align="center">
-                    {row.subTypeName || "N/A"}
+                    {row.subTypeName || "—"}
                   </TableCell>{" "}
                   {/* ← was row.subType?.name */}
                   <TableCell align="center">
-                    {row.typeName || "N/A"}
+                    {row.typeName || "—"}
                   </TableCell>{" "}
                   {/* ← was row.type?.name */}
-                  <TableCell align="center">{row.year || "N/A"}</TableCell>
+                  <TableCell align="center">{row.year || "—"}</TableCell>
                   <TableCell align="center">
-                    {row.orgName || "N/A"}
+                    {row.orgName || "—"}
                   </TableCell>{" "}
                   {/* ← was row.org?.name */}
                   <TableCell align="center">
@@ -303,7 +298,7 @@ export default function HazariList() {
                         color: "white",
                       }}
                     >
-                      {row.isIndraj ? "اندراج" : "حاضري"}
+                      {row.isIndraj ? text.indraj : text.hazari}
                     </Box>
                   </TableCell>
                   <TableCell align="center">
@@ -370,7 +365,7 @@ export default function HazariList() {
         <DialogTitle>{text.title || "د حاضري حذف؟"}</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            {text.text ||
+            {text.deleteDialogText ||
               "آیا تاسو مطمئن یاست چې غواړئ دا حاضري حذف کړئ؟ دا عمل نه شي بیرته راګرځول کېدای."}
           </DialogContentText>
         </DialogContent>

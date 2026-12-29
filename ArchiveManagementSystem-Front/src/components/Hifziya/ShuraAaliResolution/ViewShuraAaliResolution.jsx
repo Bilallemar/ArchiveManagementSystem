@@ -48,7 +48,7 @@ export default function ViewShuraAaliResolution({ open, onClose, resolution }) {
             {pageTitle}
           </Typography>
           {/* <Chip
-            label={isSawanih ? "سوانح" : "استخدام"}
+            label={isSawanih ? texts.sawanih : texts.istekhdam}
             size="medium"
             sx={{
               fontWeight: 600,

@@ -12,5 +12,6 @@
   "error": "Something went wrong",
   "usernamePlaceholder": "Enter username",
   "emailPlaceholder": "Enter email",
-  "passwordPlaceholder": "Enter password"
+  "passwordPlaceholder": "Enter password",
+  "passwordMinLength": "Password must be at least 8 characters"
 }

@@ -29,7 +29,7 @@ export default function ViewMakzanSubmissionReport({ open, onClose, report }) {
   if (!open || !report) return null;
 
   const formatFileSize = (bytes) => {
-    if (!bytes) return "نامعلوم";
+    if (!bytes) return texts.unknown;
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
@@ -281,10 +281,10 @@ const url = `${import.meta.env.VITE_API_URL}/api/makhzan-warada-sadera/download/
                         <AttachFileIcon color="primary" />
                         <Box>
                           <Typography variant="body2" fontWeight={500}>
-                            {file.fileName || `فایل ${index + 1}`}
+                            {file.fileName || `${texts.file} ${index + 1}`}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
-                            {file.fileType || "نامعلوم"} •{" "}
+                            {file.fileType || texts.unknown} •{" "}
                             {formatFileSize(file.fileSize)}
                           </Typography>
                         </Box>
@@ -296,7 +296,7 @@ const url = `${import.meta.env.VITE_API_URL}/api/makhzan-warada-sadera/download/
                         onClick={() =>
                           handleViewFile(file.filePath, file.fileName)
                         }
-                        title="فایل خلاص کړئ / ډاونلوډ کړئ"
+                        title={texts.openFile}
                       >
                         <VisibilityIcon fontSize="small" />
                       </IconButton>
@@ -314,7 +314,7 @@ const url = `${import.meta.env.VITE_API_URL}/api/makhzan-warada-sadera/download/
                   borderColor: "info.main",
                 }}
               >
-                هیڅ ضمیمه شوی سند نشته
+                {texts.noAttachedFiles}
               </Alert>
             )}
           </Grid>

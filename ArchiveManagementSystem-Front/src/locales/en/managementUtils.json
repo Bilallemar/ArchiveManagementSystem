@@ -8,12 +8,11 @@
   "incomingOutgoing": "Incoming/Outgoing",
   "incidents": "Incidents",
   "shuraAaliResolutions": "Shura Aali Resolutions",
-  "minotMakatib": "Minot-E- Makatib",
+  "minotMakatib": "Minutes and Letters Book",
   "archive": "Archive",
   "nasharat": "Nasharat",
   "reports": "Reports",
   "makhzanwaradaSadera": "Incoming/Outgoing",
-
   "annualReports": "Annual Reports",
   "receipts": "Receipts",
   "reportInformation": "Report Information",
@@ -22,5 +21,10 @@
     "archive": "Archive",
     "hifziya": "Hifziya",
     "makhzan": "Makhzan"
+  },
+  "noManagement": "No department assigned",
+  "roleNames": {
+    "user": "User",
+    "admin": "Admin"
   }
 }

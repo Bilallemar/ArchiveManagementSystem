@@ -227,7 +227,7 @@ export default function AddShuraAaliResolution() {
               <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
-                  label={validType === "MOSAWABA" ? "نوع مصوبه" : "نوع یاداشت"}
+                  label={validType === "MOSAWABA" ? texts.mosawabaType : texts.yaddashtType}
                   name="resolutionType"
                   value={form.resolutionType}
                   onChange={handleChange}
@@ -260,7 +260,7 @@ export default function AddShuraAaliResolution() {
               <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
-                  label={(texts.approvalYear || "د تصویب کال") + " (هجری)"}
+                  label={`${texts.approvalYear} (${texts.hijriYear})`}
                   name="approvalYear"
                   type="number"
                   value={form.approvalYear}

@@ -231,7 +231,7 @@ export default function EditSawanihDialog({
       return toast.error(texts.noFiles || "هیڅ فایل نشته");
     setScannerFiles(detectedFiles.map((f) => f.name)); // ✅
     setDetectedFiles([]);
-    toast.success(`${detectedFiles.length} فایلونه چمتو دي`);
+    toast.success(`${detectedFiles.length} ${texts.filesReady}`);
   };
 
   const handleFileChange = (e) => {
@@ -252,9 +252,7 @@ export default function EditSawanihDialog({
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
     setRemovedFileIds((prev) => [...prev, fileId]);
-    toast.success(
-      texts.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
-    );
+    toast.success(texts.fileRemovedOnSave);
   };
 
   const handleSubmit = async (e) => {
@@ -446,7 +444,7 @@ export default function EditSawanihDialog({
                           fontWeight="bold"
                           sx={{ mb: 1 }}
                         >
-                          د سکینر فایلونه ({scannerFiles.length})
+                          {texts.scannerFiles} ({scannerFiles.length})
                         </Typography>
                         <Stack
                           spacing={0.5}
@@ -490,7 +488,7 @@ export default function EditSawanihDialog({
                           {existingFiles.map((file) => (
                             <Chip
                               key={file.id}
-                              label={file.fileName || file.name || "فایل"}
+                              label={file.fileName || file.name || texts.file}
                               size="small"
                               icon={<AttachFileIcon />}
                               onDelete={() => handleRemoveExistingFile(file.id)}

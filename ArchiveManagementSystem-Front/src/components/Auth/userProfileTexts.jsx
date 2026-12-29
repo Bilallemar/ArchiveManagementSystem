@@ -31,4 +31,20 @@ export const getUserProfileTexts = (t) => ({
   passwordChanged: t("passwordChanged"),
   currentPasswordWrong: t("currentPasswordWrong"),
   department: t("department"),
+
+  // two-step verification
+  mfaTitle: t("mfaTitle"),
+  mfaDescription: t("mfaDescription"),
+  mfaEnabled: t("mfaEnabled"),
+  mfaDisabled: t("mfaDisabled"),
+  enableMFA: t("enableMFA"),
+  disableMFA: t("disableMFA"),
+  enter2FACode: t("enter2FACode"),
+  verify2FA: t("verify2FA"),
+  twoFAVerifySuccess: t("twoFAVerifySuccess"),
+  mfaTurnedOff: t("mfaTurnedOff"),
+  mfaScan: t("mfaScan"),
+  mfaManual: t("mfaManual"),
+  mfaKeepPhone: t("mfaKeepPhone"),
+  mfaDisableHelp: t("mfaDisableHelp"),
 });

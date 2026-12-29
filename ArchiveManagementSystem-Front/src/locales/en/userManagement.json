@@ -27,7 +27,7 @@
   "activate": "Activate",
   "deactivate": "Deactivate",
   "changePassword": "Change password",
-  "changePasswordFor": "Change password - {{name}}",
+  "changePasswordFor": "Change password of user: {{name}}",
   "newPassword": "New password",
   "confirm": "Confirm",
   "cancel": "Cancel",
@@ -41,5 +41,11 @@
   "none": "None",
   "reset2FA": "Remove 2FA",
   "confirmReset2FA": "Turn off two-step verification for this user?",
-  "reset2FADone": "Two-step verification is off"
+  "reset2FADone": "Two-step verification is off",
+  "confirmRemoveAdmin": "Remove admin access from this user?",
+  "confirmMakeAdmin": "Make this user an admin?",
+  "roleChanged": "Role changed",
+  "removeAdmin": "Remove admin",
+  "makeAdmin": "Make admin",
+  "ownAccount": "Your own account"
 }

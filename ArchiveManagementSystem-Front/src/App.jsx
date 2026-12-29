@@ -99,6 +99,11 @@ const App = () => {
     });
   }, [i18n.language]);
 
+  // rtl.css and index.css use this for their own colors
+  useEffect(() => {
+    document.documentElement.dataset.theme = mode;
+  }, [mode]);
+
   // Create theme with current direction
   const theme = createAppTheme(mode, direction);
 
@@ -115,7 +120,7 @@ const App = () => {
   if (isAuthPage || !token) {
     return (
       <ThemeProvider theme={theme} key={themeKey}>
-        <CssBaseline />
+        <CssBaseline enableColorScheme />
         <Toaster position="bottom-center" reverseOrder={false} />
         <Routes>
           <Route path="/login" element={<Login />} />
@@ -131,7 +136,7 @@ const App = () => {
 
   return (
     <ThemeProvider theme={theme} key={themeKey}>
-      <CssBaseline />
+      <CssBaseline enableColorScheme />
       <Toaster position="bottom-center" reverseOrder={false} />
       <SidebarLayout>
         <Routes>

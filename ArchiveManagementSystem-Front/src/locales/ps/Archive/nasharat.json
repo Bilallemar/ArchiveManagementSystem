@@ -64,5 +64,15 @@
   "selectOrg": "اداره وټاکئ",
   "selectDocType": "د سند ډول وټاکئ",
 
-  "required": "دا برخه لازمي ده"
+  "required": "دا برخه لازمي ده",
+  "saving": "خوندي کیږي...",
+  "docTypeRequired": "د پارسل ډول اړین دی",
+  "senderRequired": "مرسل اړین دی",
+  "receiverRequired": "مرسل الیه اړین دی",
+  "docNoRequired": "د مکتوب شمېره اړینه ده",
+  "saveChanges": "بدلونونه خوندي کړئ",
+  "updateSuccess": "معلومات په بریالیتوب تازه شول",
+  "editNasharat": "نشرات سمول",
+  "updateFailed": "تازه کول ناکام شول",
+  "viewNasharat": "د نشراتو تفصیلات"
 }

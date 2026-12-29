@@ -1,5 +1,6 @@
 const getMakzanReceiptTexts = (t) => {
   return {
+    fileRemovedOnSave: t("fileRemovedOnSave"),
     // Page Title
     pageTitle: t("pageTitle"),
     newReceipt: t("newReceipt"),
@@ -104,6 +105,21 @@ of: t("of"),
   shelves: t("shelves"),
   file: t("file"),
   files: t("files"),
+    receiptCreated: t("receiptCreated"),
+    selectedFiles: t("selectedFiles"),
+    clickToScan: t("clickToScan"),
+    detectedFiles: t("detectedFiles"),
+    loadSuccess: t("loadSuccess"),
+    noFilesAttached: t("noFilesAttached"),
+    noFilesFound: t("noFilesFound"),
+    readyToUpload: t("readyToUpload"),
+    required: t("required"),
+    scanButton: t("scanButton"),
+    scannerFolderTitle: t("scannerFolderTitle"),
+    selectOrg: t("selectOrg"),
+    noFiles: t("noFiles"),
+    openFile: t("openFile"),
+    unknown: t("unknown"),
   };
 };
 

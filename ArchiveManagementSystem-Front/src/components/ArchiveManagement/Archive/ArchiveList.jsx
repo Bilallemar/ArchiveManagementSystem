@@ -137,7 +137,7 @@ export default function ArchiveList() {
       setSelectedArchive(response.data); // ← replace summary with full entity
       setOpenViewDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(texts.loadError);
     }
     handleClose();
   };
@@ -148,7 +148,7 @@ export default function ArchiveList() {
       setSelectedArchive(response.data); // ← replace DTO with full entity
       setOpenEditDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(texts.loadError);
     }
     handleClose();
   };
@@ -196,6 +196,8 @@ export default function ArchiveList() {
           gap: 2,
         }}
       >
+        <PageBreadcrumbs />
+
         <Box sx={{ display: "flex", gap: 2 }}>
           <Button
             variant="contained"
@@ -214,13 +216,6 @@ export default function ArchiveList() {
           >
             {texts.newOutgoing || "New Outgoing"}
           </Button>
-        </Box>
-
-        <Box>
-          <Typography variant="h5" fontWeight="bold">
-            {/* {texts.title || "Archive Register"} */}
-          </Typography>
-          <PageBreadcrumbs />
         </Box>
       </Box>
 
@@ -267,7 +262,7 @@ export default function ArchiveList() {
                     align="center"
                     sx={{
                       minWidth: col.minWidth,
-                      backgroundColor: "#f5f7fa",
+                      backgroundColor: "surface.header",
                       fontWeight: "bold",
                     }}
                   >
@@ -306,7 +301,7 @@ export default function ArchiveList() {
                         color: "white",
                       }}
                     >
-                      {row.direction === "INCOMING" ? "وارده" : "صادره"}
+                      {row.direction === "INCOMING" ? texts.incoming : texts.outgoing}
                     </Box>
                   </TableCell>
                   <TableCell align="center">

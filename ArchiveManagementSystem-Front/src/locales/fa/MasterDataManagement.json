@@ -1,18 +1,18 @@
 {
-  "title": "مدیریت ا اطلاعات   ",
+  "title": "مدیریت معلومات",
 
-  "organizations": "ادارت",
+  "organizations": "اداره",
   "departments": "بخش‌ها",
   "types": "محل وظیفوی",
   "subTypes": "انواع کارمندان",
   "docTypes": "انواع اسناد",
   "locations": "موقعیت‌ها",
 
-  "cabinetManagement": "مدیریت الماري",
+  "cabinetManagement": "مدیریت الماری",
 
-  "newOrganization": "ادارت جدید",
+  "newOrganization": "اداره جدید",
   "newDepartment": "بخش جدید",
-  "newType": "ریکارد جدید",
+  "newType": "محل وظیفوی جدید",
   "newSubType": "ریکارد جدید",
   "newDocType": "نوع سند جدید",
 
@@ -31,7 +31,7 @@
   "id": "کد",
   "actions": "عملیات",
   "organization": "اداره",
-  "type": "نوع",
+  "type": "محل وظیفوی",
 
   "confirmDelete": "آیا مطمئن هستید که می‌خواهید حذف کنید؟",
 
@@ -41,8 +41,8 @@
 
   "orgNameLabel": "نام اداره",
   "departmentNameLabel": "نام بخش",
-  "typeNameLabel": "نام نوع",
-  "subTypeNameLabel": "نام زیرنوع",
+  "typeNameLabel": "نام محل وظیفوی",
+  "subTypeNameLabel": "عنوان نوع کارمند",
   "docTypeNameLabel": "نام نوع سند",
 
   "editOrganizationTitle": "اصلاح اداره",
@@ -51,11 +51,11 @@
   "editDepartmentTitle": "اصلاح بخش",
   "newDepartmentTitle": "بخش جدید",
 
-  "editTypeTitle": "اصلاح نوع",
-  "newTypeTitle": "نوع جدید",
+  "editTypeTitle": "اصلاح محل وظیفوی",
+  "newTypeTitle": "محل وظیفوی جدید",
 
   "editSubTypeTitle": "اصلاح زیرنوع",
-  "newSubTypeTitle": "زیرنوع جدید",
+  "newSubTypeTitle": "ریکارد جدید",
 
   "editDocTypeTitle": "اصلاح نوع سند",
   "newDocTypeTitle": "نوع سند جدید",
@@ -89,5 +89,7 @@
   "deleteFailed": "حذف ناموفق بود",
   "loadOrgsError": "بارگذاری ادارات ناموفق بود",
   "loadDepartmentsError": "بارگذاری بخش‌ها ناموفق بود",
-  "loadTypesError": "بارگذاری انواع ناموفق بود"
+  "loadTypesError": "بارگذاری انواع ناموفق بود",
+  "deleteTypeError": "نوع حذف نشد",
+  "deleteMessage": "آیا مطمئن هستید که این حذف شود؟ این عمل قابل بازگشت نیست."
 }

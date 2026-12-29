@@ -10,18 +10,18 @@
 
   "sessionExpired": "ستاسو سیشن پای ته رسیدلی، لطفاً بیا login وکړئ.",
   "accessDenied": "د لاسرسي اجازه نشته. مهرباني وکړئ له اډمین سره اړیکه ونیسئ.",
-  "dashboardLoadError": "د ډشبورډ معلومات ترلاسه کول ناکام شول. بیا هڅه وکړئ.",
+  "dashboardLoadError": "د معلوماتو پاڼه پرانیستل نه شوه. بیا هڅه وکړئ.",
 
   "noManagementAssigned": "تاسو هیڅ مدیریت ته نه یاست ټاکل شوي. مهرباني وکړئ له خپل اډمین سره اړیکه ونیسئ.",
 
-  "documentDistribution": "د اسنادو توزیع",
+  "documentDistribution": "د اسنادو د وېش شمېر",
   "total": "مجموع",
 
   "sender": "مرسل",
   "recipient": "مرسل الیه",
   "file": "فایل",
 
-  "documentsByMonth": "د میاشتو له مخې اسناد",
+  "documentsByMonth": "د څانګو د ثبت شویو اسنادو شمېر",
 
   "months": [
     "حمل",
@@ -38,7 +38,7 @@
     "حوت"
   ],
 
-  "chartDateFilter": "د چارت لپاره د نیټې فلټر",
+  "chartDateFilter": "د ګراف لپاره د نېټې فلټر",
   "startDate": "د پیل نیټه",
   "endDate": "د پای نیټه",
   "filter": "فلټر",
@@ -48,11 +48,11 @@
   "noData": "معلومات شتون نلري",
 
   "dashboardKeys": {
-    "totalArchive": "ټول آرشیف",
-    "totalHifziya": "ټول حفظیه",
-    "totalMakhzan": "ټول مخزن",
-    "totalIncoming": "ټول واردات",
-    "totalOutgoing": "ټول صادرات",
+    "totalArchive": "د آرشیف ټول اسناد",
+    "totalHifziya": "د حفظیې ټول اسناد",
+    "totalMakhzan": "د مخزن ټول اسناد",
+    "totalIncoming": "ټول وارده اسناد",
+    "totalOutgoing": "ټول صادره اسناد",
     "totalNasharat": "ټول نشرات",
     "archive": "آرشیف",
     "hifziya": "حفظیه",
@@ -63,7 +63,7 @@
     "sawanih": "سوانح",
     "hazari": "حاضري",
     "waradaSadera": "واردات/صادرات",
-    "minotMakatib": "منت مکاتیب",
+    "minotMakatib": "مینوټونه او مکاتیب",
     "shuraAali": "د شورای عالي قرارونه",
     "receipts": "رسیدونه",
     "annualReports": "کلني راپورونه",

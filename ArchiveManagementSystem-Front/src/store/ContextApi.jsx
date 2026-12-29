@@ -75,6 +75,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import api from "../services/api";
 import toast from "react-hot-toast";
+import { clearSession } from "../utils/clearSession";
 
 const ContextApi = createContext();
 
@@ -126,7 +127,7 @@ export const ContextProvider = ({ children }) => {
       console.error("Error fetching current user", error);
       toast.error("Session expired, please login again");
 
-      localStorage.clear();
+      clearSession();
       setCurrentUser(null);
       setToken(null);
       setIsAdmin(false);

@@ -49,5 +49,13 @@
   "successUpdate": "Updated successfully",
   "successDelete": "Deleted successfully",
 
-  "clickToExpand": "Click to expand"
+  "clickToExpand": "Click to expand",
+  "successEdit": "Updated successfully",
+  "edit": "Edit",
+  "newFile": "New file",
+  "newShelf": "New shelf",
+  "cabinetName": "Cabinet name",
+  "editError": "Could not be updated",
+  "addError": "Could not be added",
+  "path": "Cabinet → Floor → Shelf → File"
 }

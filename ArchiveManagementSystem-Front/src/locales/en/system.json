@@ -1,0 +1,130 @@
+{
+  "accessDenied": {
+    "title": "Access denied",
+    "description": "You do not have permission to view this page.",
+    "departmentOnly": "You can only open the pages of your own department."
+  },
+  "noDepartment": {
+    "title": "No department assigned",
+    "description": "You have not been assigned to a department yet. Please contact the administrator.",
+    "goProfile": "Go to my profile"
+  },
+  "goHome": "Back to home page",
+  "goBack": "Go back",
+  "loading": "Loading...",
+  "redirecting": "Redirecting...",
+  "error": {
+    "title": "Something went wrong"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page does not exist or has been moved."
+  },
+  "passwordTooShort": "At least 6 characters are required",
+  "resetPassword": {
+    "title": "Update your password",
+    "description": "Enter your new password",
+    "label": "New password",
+    "required": "Password is required",
+    "submit": "Update",
+    "backToLogin": "Back to login",
+    "success": "Password updated. You can now log in",
+    "error": "The password could not be updated. Please try again"
+  },
+  "signup": {
+    "title": "Create an account",
+    "description": "Enter your details to create a new account",
+    "google": "Login with Google",
+    "github": "Login with GitHub",
+    "or": "OR",
+    "username": "Username",
+    "usernameRequired": "Username is required",
+    "email": "Email",
+    "emailRequired": "Email is required",
+    "password": "Password",
+    "passwordRequired": "Password is required",
+    "submit": "Register",
+    "success": "Account created",
+    "haveAccount": "Already have an account?",
+    "login": "Login",
+    "usernameTaken": "This username is already taken",
+    "emailTaken": "This email is already in use"
+  },
+  "contact": {
+    "title": "Contact us",
+    "description": "If you have any questions or feedback, write to us.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message"
+  },
+  "network": {
+    "noResponse": "No response from the server"
+  },
+  "pagination": {
+    "first": "First page",
+    "last": "Last page",
+    "next": "Next page",
+    "previous": "Previous page"
+  },
+  "grid": {
+    "noRowsLabel": "No rows",
+    "noResultsOverlayLabel": "No results found",
+    "columnMenuLabel": "Menu",
+    "columnMenuSortAsc": "Sort ascending",
+    "columnMenuSortDesc": "Sort descending",
+    "columnMenuUnsort": "Remove sorting",
+    "columnMenuFilter": "Filter",
+    "columnMenuHideColumn": "Hide column",
+    "columnMenuManageColumns": "Manage columns",
+    "columnHeaderSortIconLabel": "Sort",
+    "filterPanelColumns": "Column",
+    "filterPanelOperator": "Operator",
+    "filterPanelInputLabel": "Value",
+    "filterPanelInputPlaceholder": "Filter value",
+    "filterPanelDeleteIconLabel": "Delete",
+    "filterOperatorContains": "contains",
+    "filterOperatorDoesNotContain": "does not contain",
+    "filterOperatorEquals": "equals",
+    "filterOperatorDoesNotEqual": "does not equal",
+    "filterOperatorStartsWith": "starts with",
+    "filterOperatorEndsWith": "ends with",
+    "filterOperatorIsEmpty": "is empty",
+    "filterOperatorIsNotEmpty": "is not empty",
+    "filterOperatorIsAnyOf": "is any of",
+    "columnsManagementSearchTitle": "Search",
+    "columnsManagementShowHideAllText": "Show/Hide all",
+    "columnsManagementReset": "Reset",
+    "columnsManagementNoColumns": "No columns"
+  },
+  "calendar": {
+    "today": "Today",
+    "weekDays": [
+      "Sa",
+      "Su",
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr"
+    ],
+    "months": [
+      "Muharram",
+      "Safar",
+      "Rabi al-Awwal",
+      "Rabi al-Thani",
+      "Jumada al-Ula",
+      "Jumada al-Akhirah",
+      "Rajab",
+      "Shaban",
+      "Ramadan",
+      "Shawwal",
+      "Dhu al-Qadah",
+      "Dhu al-Hijjah"
+    ]
+  },
+  "theme": {
+    "dark": "Dark mode",
+    "light": "Light mode"
+  }
+}

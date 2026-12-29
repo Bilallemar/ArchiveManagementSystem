@@ -12,5 +12,6 @@
   "error": "مشکلی رخ داد",
   "usernamePlaceholder": "نام کاربر را وارد کنید",
   "emailPlaceholder": "ایمیل را وارد کنید",
-  "passwordPlaceholder": "رمز عبور را وارد کنید"
+  "passwordPlaceholder": "رمز عبور را وارد کنید",
+  "passwordMinLength": "رمز عبور باید حداقل ۸ حرف باشد"
 }

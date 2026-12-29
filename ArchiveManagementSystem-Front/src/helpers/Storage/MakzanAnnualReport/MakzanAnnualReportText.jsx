@@ -2,6 +2,8 @@
 
 const getMakzanAnnualReportTexts = (t) => {
   return {
+    fileRemovedOnSave: t("fileRemovedOnSave"),
+    scannerFiles: t("scannerFiles"),
     // Page Title
     pageTitle: t("pageTitle"),
     newReport: t("newReport"),
@@ -98,6 +100,19 @@ of: t("of"),
   shelves: t("shelves"),
   file: t("file"),
   files: t("files"),
+    districtsLoadError: t("districtsLoadError"),
+    loadSuccess: t("loadSuccess"),
+    provinceRequired: t("provinceRequired"),
+    existingFiles: t("existingFiles"),
+    loadingText: t("loadingText"),
+    noFilesAttached: t("noFilesAttached"),
+    deleteDialogContent: t("deleteDialogContent"),
+    deleteDialogTitle: t("deleteDialogTitle"),
+    attachedFiles: t("attachedFiles"),
+    noAttachedFiles: t("noAttachedFiles"),
+    openFile: t("openFile"),
+    unknown: t("unknown"),
+    viewTitle: t("viewTitle"),
   };
 };
 

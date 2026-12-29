@@ -61,13 +61,13 @@
     "updateSuccess": "مصوبه په بریالیتوب سره تازه شوه",
     "updateFailed": "د مصوبې د تازه کولو پر مهال تېروتنه رامنځته شوه",
     "created": "مصوبه په بریالیتوب سره ثبت شوه",
-    "createFailed": "د مصوبې د ثبت پر مهال تېروتنه رامنځته شوه"
+    "createFailed": "د مصوبې د ثبت پر مهال تېروتنه رامنځته شوه",
+    "subjectRequired": "موضوع اړینه ده"
   },
   "deleteDialog": {
     "confirmDelete": "د ړنګولو تایید",
     "deleteWarning": "ایا تاسو ډاډه یاست چې غواړئ دا مصوبه ړنګ کړئ؟ دا عمل بېرته نه راګرځي."
   },
-
   "cabinetAddress": "د الماری پته اضافه کړئ",
   "cabinet": "الماري",
   "floor": "پوړ",
@@ -78,5 +78,15 @@
   "floors": "پوړونه",
   "subjectRequired": "د موضوع درج کول الزامي دي",
   "rowsPerPage": "په هر مخ کې قطارونه",
-  "of": "له"
+  "of": "له",
+  "mosawabaType": "د مصوبې ډول",
+  "selectOrg": "اداره وټاکئ",
+  "yaddashtType": "د یاداشت ډول",
+  "mosawabaShort": "مصوبه",
+  "yaddashtShort": "یاداشت",
+  "shelves": "شیلفونه",
+  "cabinets": "المارۍ",
+  "search": "لټون",
+  "filter": "فلټر",
+  "hijriYear": "هجري"
 }

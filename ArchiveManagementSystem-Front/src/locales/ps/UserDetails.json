@@ -19,7 +19,8 @@
         "saveButton": "خوندي کړئ",
         "editButton": "د پټ نوم د سمون لپاره کلیک وکړئ",
         "cancelButton": "لغوه",
-        "updateSuccess": "د پټ نوم تازه کول بریالي شول"
+        "updateSuccess": "د پټ نوم تازه کول بریالي شول",
+        "updateError": "پټ نوم تازه نه شو"
       }
     },
     "adminActions": {
@@ -46,7 +47,8 @@
         "credentialsExpire": {
           "label": "د تصدیق وخت پای ته رسېدلی",
           "successMessage": "د حساب تصدیق حالت تازه شو"
-        }
+        },
+        "updateError": "حالت تازه نه شو"
       }
     },
     "loading": "مهرباني وکړئ انتظار وکړئ...",

@@ -39,6 +39,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { getSidebarTexts } from "../helpers/SidebarLayoutTexts";
 import api from "../services/api";
 import { useMyContext } from "../store/ContextApi";
+import { clearSession } from "../utils/clearSession";
+import ThemeToggle from "./ThemeToggle";
 import {
   clearUserManagement,
   getNavigationItems,
@@ -48,13 +50,14 @@ const drawerWidth = 270;
 const HEADER_HEIGHT = 64;
 
 // ── Design tokens ───────────────────────────────────────────────
-const SB_BG = "#ffffff";
-const SB_TEXT = "#1a2236";
-const SB_MUTED = "#8a96a3";
-const SB_DIVIDER = "rgba(0,0,0,0.08)";
-const SB_HOVER = "rgba(0,0,0,0.04)";
-const SB_ACTIVE_BG = "rgba(74,144,217,0.12)";
-const SB_ACTIVE_DOT = "#4A90D9";
+// Colors of the active mode, defined in theme.jsx
+const SB_BG = "background.paper";
+const SB_TEXT = "sidebar.text";
+const SB_MUTED = "sidebar.muted";
+const SB_DIVIDER = "sidebar.divider";
+const SB_HOVER = "sidebar.hover";
+const SB_ACTIVE_BG = "sidebar.activeBg";
+const SB_ACTIVE_DOT = "sidebar.activeDot";
 
 export default function SidebarLayout({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -205,7 +208,7 @@ export default function SidebarLayout({ children }) {
   const userInitial = userName.charAt(0).toUpperCase();
 
   const handleLogout = () => {
-    localStorage.clear();
+    clearSession();
     clearUserManagement();
     setToken(null);
     setCurrentUser(null);
@@ -254,7 +257,7 @@ export default function SidebarLayout({ children }) {
           display: "flex",
           alignItems: "center",
           gap: 1.5,
-          borderBottom: `1px solid ${SB_DIVIDER}`,
+          borderBottom: 1, borderColor: SB_DIVIDER,
           cursor: "pointer",
         }}
       >
@@ -346,7 +349,7 @@ export default function SidebarLayout({ children }) {
                       mb: 0.3,
                       borderRadius: "8px",
                       bgcolor: openMenus[group.group]
-                        ? "rgba(255,255,255,0.06)"
+                        ? SB_HOVER
                         : "transparent",
                       "&:hover": { bgcolor: SB_HOVER },
                       display: "flex",
@@ -449,7 +452,7 @@ export default function SidebarLayout({ children }) {
       </Box>
 
       {/* User profile */}
-      <Box sx={{ p: 1.5, borderTop: `1px solid ${SB_DIVIDER}` }}>
+      <Box sx={{ p: 1.5, borderTop: 1, borderColor: SB_DIVIDER }}>
         <Box
           onClick={(e) => setAnchorEl(e.currentTarget)}
           sx={{
@@ -507,7 +510,7 @@ export default function SidebarLayout({ children }) {
           bgcolor: SB_BG,
           color: "text.primary",
           boxShadow: "none",
-          borderBottom: `1px solid ${SB_DIVIDER}`,
+          borderBottom: 1, borderColor: SB_DIVIDER,
         }}
       >
         <Toolbar
@@ -572,6 +575,7 @@ export default function SidebarLayout({ children }) {
                 </Typography>
               </Box>
             </Box>
+            <ThemeToggle />
             <FormControl size="small" variant="outlined" sx={{ minWidth: 90 }}>
               <Select
                 value={i18n.language}

@@ -103,6 +103,12 @@ import enLandingPage from "./locales/en/landingPage.json";
 import enLogin from "./locales/en/login.json";
 import enManagementUtils from "./locales/en/managementUtils.json";
 import enNavbar from "./locales/en/navbar.json";
+import psApiErrors from "./locales/ps/apiErrors.json";
+import psSystem from "./locales/ps/system.json";
+import faApiErrors from "./locales/fa/apiErrors.json";
+import faSystem from "./locales/fa/system.json";
+import enApiErrors from "./locales/en/apiErrors.json";
+import enSystem from "./locales/en/system.json";
 import enUserManagement from "./locales/en/userManagement.json";
 import enUsers from "./locales/en/users.json";
 
@@ -116,6 +122,8 @@ const initialLanguage = getStoredLanguage();
 i18n.use(initReactI18next).init({
   resources: {
     ps: {
+      apiErrors: psApiErrors,
+      system: psSystem,
       login: psLogin,
       forgotPassword: psForgotPassword,
       userManagement: psUserManagement,
@@ -149,6 +157,8 @@ i18n.use(initReactI18next).init({
     },
 
     fa: {
+      apiErrors: faApiErrors,
+      system: faSystem,
       login: faLogin,
       forgotPassword: faForgotPassword,
       userManagement: faUserManagement,
@@ -182,6 +192,8 @@ i18n.use(initReactI18next).init({
     },
 
     en: {
+      apiErrors: enApiErrors,
+      system: enSystem,
       login: enLogin,
       forgotPassword: enForgotPassword,
       userManagement: enUserManagement,
@@ -224,6 +236,8 @@ i18n.use(initReactI18next).init({
   },
 
   ns: [
+    "apiErrors",
+    "system",
     "login",
     "forgotPassword",
     "userManagement",

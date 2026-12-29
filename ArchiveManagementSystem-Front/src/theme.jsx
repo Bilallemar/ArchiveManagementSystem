@@ -1,4 +1,5 @@
 import { createTheme } from "@mui/material/styles";
+import i18n from "./i18n";
 
 export const createAppTheme = (mode = "light", direction = "rtl") => {
   console.log("Creating theme with direction:", direction);
@@ -21,6 +22,22 @@ export const createAppTheme = (mode = "light", direction = "rtl") => {
         primary: mode === "dark" ? "#ffffff" : "#000000",
         secondary: mode === "dark" ? "#b0b0b0" : "#666666",
       },
+      // Use these names in sx instead of fixed colors, e.g.
+      // bgcolor: "surface.header", so that both modes stay readable
+      surface: {
+        header: mode === "dark" ? "#2a2d31" : "#f5f7fa",
+        soft: mode === "dark" ? "#262626" : "#fafafa",
+        buttonHover: mode === "dark" ? "#64b5f6" : "#1d252e",
+        badge: mode === "dark" ? "rgba(59,130,246,0.18)" : "#EFF6FF",
+      },
+      sidebar: {
+        text: mode === "dark" ? "#e6e9ee" : "#1a2236",
+        muted: mode === "dark" ? "#9aa5b1" : "#8a96a3",
+        divider: mode === "dark" ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.08)",
+        hover: mode === "dark" ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)",
+        activeBg: mode === "dark" ? "rgba(74,144,217,0.24)" : "rgba(74,144,217,0.12)",
+        activeDot: "#4A90D9",
+      },
     },
     typography: {
       fontFamily:
@@ -37,6 +54,24 @@ export const createAppTheme = (mode = "light", direction = "rtl") => {
       body2: { fontSize: "0.875rem", fontWeight: 400 },
     },
     components: {
+      // Logical margins keep the space between icon and text in RTL too
+      MuiTab: {
+        styleOverrides: {
+          root: {
+            "& > .MuiTab-iconWrapper": { margin: 0, marginInlineEnd: 8 },
+          },
+        },
+      },
+      MuiAlert: {
+        styleOverrides: {
+          icon: { marginRight: 0, marginInlineEnd: 12 },
+        },
+      },
+      MuiTablePagination: {
+        defaultProps: {
+          getItemAriaLabel: (type) => i18n.t(`system:pagination.${type}`),
+        },
+      },
       MuiCssBaseline: {
         styleOverrides: {
           body: {

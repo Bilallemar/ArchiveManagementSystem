@@ -8,10 +8,11 @@ import Buttons from "../../utils/Buttons";
 import toast from "react-hot-toast";
 import Errors from "../Errors";
 import { useTranslation } from "react-i18next";
+import { translateRoleName } from "../../utils/managementUtils";
 import { getUserDetailsTexts } from "./getUserDetailsTexts";
 
 const UserDetails = () => {
-  const { t } = useTranslation("userDetails");
+  const { t } = useTranslation("userDetails", { keyPrefix: "userDetails" });
   const texts = getUserDetailsTexts(t);
   const {
     register,
@@ -46,12 +47,12 @@ const UserDetails = () => {
 
       setSelectedRole(response.data.role?.roleName || "");
     } catch (err) {
-      setError(err?.response?.data?.message);
+      setError(err?.response?.data?.message || t("errorFetching"));
       console.error("Error fetching user details", err);
     } finally {
       setLoading(false);
     }
-  }, [userId]);
+  }, [userId, t]);
 
   useEffect(() => {
     //if user exist set the value by using the setValue function provided my react-hook-form
@@ -66,10 +67,10 @@ const UserDetails = () => {
       const response = await api.get("/admin/roles");
       setRoles(response.data);
     } catch (err) {
-      setError(err?.response?.data?.message);
+      setError(err?.response?.data?.message || t("errorFetching"));
       console.error("Error fetching roles", err);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     fetchUserDetails();
@@ -95,10 +96,10 @@ const UserDetails = () => {
         },
       });
       fetchUserDetails();
-      toast.success("Update role successful");
+      toast.success(texts.roleUpdateSuccess);
     } catch (err) {
       console.log(err);
-      toast.error("Update Role Failed");
+      toast.error(err?.response?.data?.message || texts.roleUpdateError);
     } finally {
       setUpdateRoleLoader(false);
     }
@@ -122,9 +123,9 @@ const UserDetails = () => {
       setIsEditingPassword(false);
       setValue("password", "");
       //fetchUserDetails();
-      toast.success("password update success");
+      toast.success(texts.passwordUpdateSuccess);
     } catch (err) {
-      toast.error("Error updating password " + err.response.data);
+      toast.error(err?.response?.data?.message || texts.passwordUpdateError);
     } finally {
       setPasswordLoader(false);
     }
@@ -135,13 +136,13 @@ const UserDetails = () => {
 
     let message = null;
     if (name === "lock") {
-      message = "Update Account Lock status Successful";
+      message = texts.lockSuccess;
     } else if (name === "expire") {
-      message = "Update Account Expiry status Successful";
+      message = texts.expireSuccess;
     } else if (name === "enabled") {
-      message = "Update Account Enabled status Successful";
+      message = texts.enabledSuccess;
     } else if (name === "credentialsExpire") {
-      message = "Update Account Credentials Expired status Successful";
+      message = texts.credentialsExpireSuccess;
     }
 
     try {
@@ -158,7 +159,7 @@ const UserDetails = () => {
       fetchUserDetails();
       toast.success(message);
     } catch (err) {
-      toast.error(err?.response?.data?.message);
+      toast.error(err?.response?.data?.message || texts.statusUpdateError);
       console.log(`Error updating ${name}:`);
     } finally {
       message = null;
@@ -186,7 +187,7 @@ const UserDetails = () => {
                 visible={true}
               />
             </span>
-            <span>Please wait...</span>
+            <span>{texts.loading}</span>
           </div>
         </>
       ) : (
@@ -194,7 +195,7 @@ const UserDetails = () => {
           <div className="lg:w-[70%] sm:w-[90%] w-full  mx-auto shadow-lg shadow-gray-300 p-8 rounded-md">
             <div>
               <h1 className="text-slate-800 text-2xl font-bold  pb-4">
-                Profile Information
+                {texts.profileTitle}
                 <hr />
               </h1>
               <form
@@ -202,38 +203,38 @@ const UserDetails = () => {
                 onSubmit={handleSubmit(handleSavePassword)}
               >
                 <InputField
-                  label="UserName"
+                  label={texts.usernameLabel}
                   required
                   id="username"
                   className="w-full"
                   type="text"
-                  message="*UserName is required"
-                  placeholder="Enter your UserName"
+                  message={texts.usernameRequired}
+                  placeholder={texts.usernamePlaceholder}
                   register={register}
                   errors={errors}
                   readOnly
                 />
                 <InputField
-                  label="Email"
+                  label={texts.emailLabel}
                   required
                   id="email"
                   className="flex-1"
                   type="text"
-                  message="*Email is required"
-                  placeholder="Enter your Email"
+                  message={texts.emailRequired}
+                  placeholder={texts.emailPlaceholder}
                   register={register}
                   errors={errors}
                   readOnly
                 />
                 <InputField
-                  label="Password"
+                  label={texts.passwordLabel}
                   required
                   autoFocus={isEditingPassword}
                   id="password"
                   className="w-full"
                   type="password"
-                  message="*Password is required"
-                  placeholder="Enter your Password"
+                  message={texts.passwordRequired}
+                  placeholder={texts.passwordPlaceholder}
                   register={register}
                   errors={errors}
                   readOnly={!isEditingPassword}
@@ -247,7 +248,7 @@ const UserDetails = () => {
                     }
                     className="bg-customRed mb-0 w-fit px-4 py-2 rounded-md text-white"
                   >
-                    Click To Edit Password
+                    {texts.passwordEdit}
                   </Buttons>
                 ) : (
                   <div className="flex items-center gap-2 ">
@@ -255,7 +256,7 @@ const UserDetails = () => {
                       type="submit"
                       className="bg-btnColor mb-0 w-fit px-4 py-2 rounded-md text-white"
                     >
-                      {passwordLoader ? "Loading.." : "Save"}
+                      {passwordLoader ? texts.loading : texts.passwordSave}
                     </Buttons>
                     <Buttons
                       type="button"
@@ -264,7 +265,7 @@ const UserDetails = () => {
                       }
                       className="bg-customRed mb-0 w-fit px-4 py-2 rounded-md text-white"
                     >
-                      Cancel
+                      {texts.passwordCancel}
                     </Buttons>
                   </div>
                 )}
@@ -273,14 +274,14 @@ const UserDetails = () => {
           </div>
           <div className="lg:w-[70%] sm:w-[90%] w-full  mx-auto shadow-lg shadow-gray-300 p-8 rounded-md">
             <h1 className="text-slate-800 text-2xl font-bold  pb-4">
-              Admin Actions
+              {texts.adminTitle}
               <hr />
             </h1>
 
             <div className="py-4 flex sm:flex-row flex-col sm:items-center items-start gap-4">
               <div className="flex items-center gap-2">
                 <label className="text-slate-600 text-lg font-semibold ">
-                  Role:{" "}
+                  {texts.roleLabel}:{" "}
                 </label>
                 <select
                   className=" px-8 py-1 rounded-md  border-2 uppercase border-slate-600  "
@@ -293,7 +294,7 @@ const UserDetails = () => {
                       key={role.roleId}
                       value={role.roleName}
                     >
-                      {role.roleName}
+                      {translateRoleName(role.roleName)}
                     </option>
                   ))}
                 </select>
@@ -302,7 +303,7 @@ const UserDetails = () => {
                 className="bg-btnColor hover:text-slate-300 px-4 py-2 rounded-md text-white "
                 onClick={handleUpdateRole}
               >
-                {updateRoleLoader ? "Loading..." : "Update Role"}
+                {updateRoleLoader ? texts.loading : texts.roleUpdateButton}
               </button>
             </div>
 
@@ -311,7 +312,7 @@ const UserDetails = () => {
               <div className="flex items-center gap-2">
                 <label className="text-slate-600 text-sm font-semibold uppercase">
                   {" "}
-                  Lock Account
+                  {texts.lockLabel}
                 </label>
                 <input
                   className="text-14 w-5 h-5"
@@ -326,7 +327,7 @@ const UserDetails = () => {
               <div className="flex items-center gap-2">
                 <label className="text-slate-600 text-sm font-semibold uppercase">
                   {" "}
-                  Account Expiry
+                  {texts.expireLabel}
                 </label>
                 <input
                   className="text-14 w-5 h-5"
@@ -341,7 +342,7 @@ const UserDetails = () => {
               <div className="flex items-center gap-2">
                 <label className="text-slate-600 text-sm font-semibold uppercase">
                   {" "}
-                  Account Enabled
+                  {texts.enabledLabel}
                 </label>
                 <input
                   className="text-14 w-5 h-5"
@@ -356,7 +357,7 @@ const UserDetails = () => {
               <div className="flex items-center gap-2">
                 <label className="text-slate-600 text-sm font-semibold uppercase">
                   {" "}
-                  Credentials Expired
+                  {texts.credentialsExpireLabel}
                 </label>
                 <input
                   className="text-14 w-5 h-5"

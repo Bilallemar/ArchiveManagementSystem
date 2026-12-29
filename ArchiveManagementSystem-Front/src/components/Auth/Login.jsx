@@ -17,7 +17,11 @@ import {
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { useMyContext } from "../../store/ContextApi";
-import { setUserManagement } from "../../utils/managementUtils";
+import {
+  setUserManagement,
+  translateManagementName,
+} from "../../utils/managementUtils";
+import ThemeToggle from "../ThemeToggle";
 import { getLoginTexts } from "./loginTexts";
 
 const Login = () => {
@@ -60,7 +64,7 @@ const Login = () => {
 
       toast.success(
         management
-          ? `${texts.welcomeBack} ${management.managementName}`
+          ? `${texts.welcomeBack} ${translateManagementName(management.managementName)}`
           : texts.welcomeBack,
       );
       navigate("/");
@@ -129,9 +133,12 @@ const Login = () => {
       sx={{
         minHeight: "100vh",
         display: "flex",
-        bgcolor: mode === "dark" ? "#1a1a1a" : "#fff",
+        bgcolor: "background.paper",
+        position: "relative",
       }}
     >
+      <ThemeToggle sx={{ position: "absolute", top: 16, insetInlineEnd: 16 }} />
+
       {/* Left Side - Welcome Section */}
       <Box
         sx={{
@@ -153,7 +160,15 @@ const Login = () => {
           <img
             src="login1.jpg"
             alt="Login Illustration"
-            style={{ maxWidth: "100%", height: "auto" }}
+            style={{
+              maxWidth: "100%",
+              height: "auto",
+              // black drawing on white paper: show it as white on dark
+              ...(mode === "dark" && {
+                filter: "invert(1)",
+                mixBlendMode: "screen",
+              }),
+            }}
           />
         </Box>
       </Box>

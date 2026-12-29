@@ -137,7 +137,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
           }
         }
       } catch (err) {
-        toast.error("د معلوماتو لوستلو کې ستونزه");
+        toast.error(text.loadError);
       } finally {
         setIsLoading(false);
       }
@@ -247,9 +247,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
     setRemovedFileIds((prev) => [...prev, fileId]);
-    toast.success(
-      text.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
-    );
+    toast.success(text.fileRemovedOnSave);
   };
 
   const handleSubmit = async (e) => {
@@ -258,7 +256,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
 
     const required = ["type", "subType", "year", "org"];
     if (required.some((f) => !formData[f])) {
-      toast.error(text.error?.requiredFields || "ټول اړین فیلډونه ډک کړئ");
+      toast.error(text.requiredFields || "ټول اړین فیلډونه ډک کړئ");
       setIsSubmitting(false);
       return;
     }
@@ -283,11 +281,11 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
       removedFileIds.forEach((id) => fd.append("removedFiles", id));
 
       await updateHifziyaHazari(hazari.id, fd);
-      toast.success(text.edit?.updateSuccess || "معلومات تازه شول");
+      toast.success(text.updateSuccess || "معلومات تازه شول");
       onSuccess();
       onClose();
     } catch (error) {
-      toast.error(text.edit?.updateError || "د تازه کولو کې ستونزه");
+      toast.error(text.updateError || "د تازه کولو کې ستونزه");
     } finally {
       setIsSubmitting(false);
     }
@@ -480,7 +478,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {text.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Stack
                         spacing={0.5}
@@ -653,7 +651,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
                       size="small"
                       name="year"
                       type="number"
-                      label={(text.year || "کال") + " (هجری)"}
+                      label={`${text.year} (${text.hijriYear})`}
                       InputLabelProps={{ shrink: true }}
                       value={formData.year}
                       onChange={handleInputChange}

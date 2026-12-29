@@ -21,12 +21,14 @@ import {
 } from "@mui/material";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import getSystemTexts from "../helpers/getSystemTexts";
 import LandingPageTexts from "../helpers/LandingPageTexts";
 import api from "../services/api";
 import {
   convertHijriToGregorian,
   getCurrentHijriDate,
   getHijriMonthName,
+  HIJRI_MONTHS,
 } from "../utils/hijriDateUtils";
 import { hasManagement, isAdmin } from "../utils/managementUtils";
 import HijriDatePicker from "./HijriDatePicker";
@@ -63,6 +65,7 @@ const getCardIcon = (key) => CARD_ICONS[key] || DescriptionIcon;
 
 export default function LandingPage() {
   const { t } = useTranslation("landingPage");
+  const { t: tSystem } = useTranslation("system");
   const text = useMemo(() => LandingPageTexts(t), [t]);
 
   // Translates a key sent by the backend (card title, series label, pie label).
@@ -153,13 +156,15 @@ export default function LandingPage() {
   // Admin: bar chart months come from the dedicated Hijri endpoint.
   // Managers: months are YYYY-MM strings from chartData, converted to Hijri month names.
   const chartMonths = useMemo(() => {
+    const { months } = getSystemTexts(tSystem).calendar;
+    const translateMonth = (name) => months[HIJRI_MONTHS.indexOf(name)] || name;
     if (userIsAdmin) {
-      return hijriMonthly?.months || [];
+      return (hijriMonthly?.months || []).map(translateMonth);
     }
-    return (chartData.months || []).map(
-      (ym) => getHijriMonthName(ym + "-01") || ym,
+    return (chartData.months || []).map((ym) =>
+      translateMonth(getHijriMonthName(ym + "-01") || ym),
     );
-  }, [chartData.months, userIsAdmin, hijriMonthly]);
+  }, [chartData.months, userIsAdmin, hijriMonthly, tSystem]);
 
   // Admin's bars come from hijriMonthly; managers' bars come directly from chartData.chartSeries.
   const chartBars = useMemo(() => {
@@ -665,7 +670,7 @@ export default function LandingPage() {
                   {text.documentsByMonth}
                 </Typography>
                 <Box
-                  sx={{ px: 1.5, py: 0.5, bgcolor: "#EFF6FF", borderRadius: 2 }}
+                  sx={{ px: 1.5, py: 0.5, bgcolor: "surface.badge", borderRadius: 2 }}
                 >
                   <Typography
                     sx={{

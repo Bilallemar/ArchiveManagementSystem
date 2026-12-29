@@ -125,7 +125,7 @@ public class FileService {
         } catch (IOException e) {
             logger.error("Failed to copy scanner file: {}", originalName, e);
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
-                    "د سکنر فایل کاپي نشو: " + originalName);
+                    "SCANNER_COPY_FAILED:" + originalName);
         }
     }
 
@@ -143,7 +143,7 @@ public class FileService {
         if (source == null || !folder.equals(source.getParent())
                 || !Files.isRegularFile(source, LinkOption.NOFOLLOW_LINKS)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "د سکنر فایل ونه موندل شو. د فایلونو لیست تازه کړئ: " + name);
+                    "SCANNER_FILE_NOT_FOUND:" + name);
         }
         return source;
     }
