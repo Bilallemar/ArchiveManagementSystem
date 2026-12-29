@@ -2,8 +2,10 @@ package com.MCIT.ArchiveManagementSystem.services.impl;
 import com.MCIT.ArchiveManagementSystem.services.TotpService;
 import com.warrenstrange.googleauth.GoogleAuthenticator;
 import com.warrenstrange.googleauth.GoogleAuthenticatorKey;
-import com.warrenstrange.googleauth.GoogleAuthenticatorQRGenerator;
 import org.springframework.stereotype.Service;
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 @Service
 public class TotpServiceImpl implements TotpService {
@@ -25,7 +27,10 @@ public class TotpServiceImpl implements TotpService {
 
     @Override
     public String getQrCodeUrl(GoogleAuthenticatorKey secret, String username){
-        return GoogleAuthenticatorQRGenerator.getOtpAuthURL("Secure Notes Application", username, secret);
+        // The browser draws the QR code from this address, so the secret is never sent to another website
+        String issuer = "Archive";
+        String account = URLEncoder.encode(username, StandardCharsets.UTF_8).replace("+", "%20");
+        return "otpauth://totp/" + issuer + ":" + account + "?secret=" + secret.getKey() + "&issuer=" + issuer;
     }
 
     @Override

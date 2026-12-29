@@ -139,7 +139,7 @@ export default function AddMakzanSubmissionReport() {
       setDetectedFiles(response.data || []);
 
       if (response.data.length === 0) {
-        toast.info(texts.noFilesFound);
+        toast(texts.noFilesFound);
       } else {
         toast.success(`${response.data.length} ${texts.filesDetected}`);
       }

@@ -40,5 +40,10 @@
   "passwordMismatch": "New password and confirmation do not match",
   "passwordChanged": "Password changed successfully",
   "currentPasswordWrong": "Current password is incorrect",
-  "department": "Department"
+  "department": "Department",
+  "mfaTurnedOff": "Two-step verification is off",
+  "mfaScan": "Open Google Authenticator on your phone and scan this QR code. Then type the 6-digit code below.",
+  "mfaManual": "If scanning does not work, type this key in the app:",
+  "mfaKeepPhone": "After this, every sign-in needs a code from this phone. Do not share this key.",
+  "mfaDisableHelp": "To turn it off, type the current code from your phone."
 }

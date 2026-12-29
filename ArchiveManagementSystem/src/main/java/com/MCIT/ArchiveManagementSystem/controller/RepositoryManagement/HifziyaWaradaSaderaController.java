@@ -111,7 +111,8 @@ public class HifziyaWaradaSaderaController {
             @PathVariable Integer id,
             @RequestPart("hifziyaWaradaSadera") String registrationJson,
             @RequestPart(value = "fileURL", required = false) MultipartFile[] fileURL,
-            @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson // ✅ add
+            @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson,
+            @RequestParam(value = "removedFiles", required = false) List<Long> removedFileIds // ✅ add
     ) {
         managementSecurity.validateManagementAccess(HIFZIYA_MANAGEMENT_ID);
 
@@ -128,7 +129,7 @@ public class HifziyaWaradaSaderaController {
             }
 
             HifziyaWaradaSadera updated = hifziyaWaradaSaderaService
-                    .updateHifziyaWaradaSadera(id, received, fileURL, scannerFiles);
+                    .updateHifziyaWaradaSadera(id, received, fileURL, scannerFiles, removedFileIds);
 
             return ResponseEntity.ok(updated);
         } catch (org.springframework.web.server.ResponseStatusException e) {

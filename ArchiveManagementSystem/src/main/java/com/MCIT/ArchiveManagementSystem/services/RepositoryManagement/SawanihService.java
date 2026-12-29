@@ -127,7 +127,7 @@ public class SawanihService {
 
     @Transactional
     public Sawanih updateSawanih(Integer id, Sawanih sawanihDetails, MultipartFile[] fileURL,
-            List<String> scannerFiles) {
+            List<String> scannerFiles, List<Long> removedFileIds) {
         Sawanih existingDoc = sawanihRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Not found: " + id));
 
@@ -145,17 +145,8 @@ public class SawanihService {
         boolean hasNewFiles = (fileURL != null && fileURL.length > 0);
         boolean hasScannerFiles = (scannerFiles != null && !scannerFiles.isEmpty());
 
-        if (hasNewFiles || hasScannerFiles) {
-            // ✅ Delete old files from disk and DB
-            if (existingDoc.getFiles() != null && !existingDoc.getFiles().isEmpty()) {
-                for (FileEntity oldFile : existingDoc.getFiles()) {
-                    fileService.deleteFile(oldFile.getFilePath());
-                    logger.info("Deleted old file: {}", oldFile.getFileName());
-                }
-                existingDoc.getFiles().clear();
-                fileRepository.flush(); // ✅ make sure deletes happen before inserts
-            }
-        }
+        // Old files stay; only the ones the user removed are deleted
+        fileService.removeFiles(existingDoc.getFiles(), removedFileIds);
 
         // ── Handle manual uploaded files ──────────────────────
         if (hasNewFiles) {

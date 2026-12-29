@@ -185,6 +185,13 @@ public class AdminController {
         return ResponseEntity.ok("Account enabled status updated");
     }
 
+    // For a user who lost the phone
+    @PutMapping("/disable-2fa")
+    public ResponseEntity<String> disable2FA(@RequestParam Long userId) {
+        userService.disable2FA(userId);
+        return ResponseEntity.ok("2FA disabled");
+    }
+
     @PutMapping("/update-credentials-expiry-status")
     public ResponseEntity<String> updateCredentialsExpiryStatus(@RequestParam Long userId,
             @RequestParam boolean expire) {

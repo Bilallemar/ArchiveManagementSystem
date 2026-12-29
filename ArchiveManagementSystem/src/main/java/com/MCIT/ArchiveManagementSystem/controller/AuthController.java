@@ -312,33 +312,57 @@ public class AuthController {
         }
     }
 
+    // Step 1: create a new secret. 2FA is not active until verify-2fa succeeds.
     @PostMapping("/enable-2fa")
-    public ResponseEntity<String> enable2FA() {
-        Long userId = authUtil.loggedInUserId();
-        GoogleAuthenticatorKey secret = userService.generate2FASecret(userId);
-        String qrCodeUrl = totpService.getQrCodeUrl(secret,
-                userService.getUserById(userId).getUserName());
-        return ResponseEntity.ok(qrCodeUrl);
-    }
-
-    @PostMapping("/disable-2fa")
-    public ResponseEntity<String> disable2FA() {
-        Long userId = authUtil.loggedInUserId();
-        userService.disable2FA(userId);
-        return ResponseEntity.ok("2FA disabled");
-    }
-
-    @PostMapping("/verify-2fa")
-    public ResponseEntity<String> verify2FA(@RequestParam int code) {
-        Long userId = authUtil.loggedInUserId();
-        boolean isValid = userService.validate2FACode(userId, code);
-        if (isValid) {
-            userService.enable2FA(userId);
-            return ResponseEntity.ok("2FA Verified");
-        } else {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body("Invalid 2FA Code");
+    public ResponseEntity<?> enable2FA() {
+        User user = authUtil.loggedInUser();
+        if (user.isTwoFactorEnabled()) {
+            return ResponseEntity.badRequest()
+                    .body(new MessageResponse("دوه مرحلې تصدیق لا دمخه فعال دی"));
         }
+        GoogleAuthenticatorKey secret = userService.generate2FASecret(user.getUserId());
+        return ResponseEntity.ok(Map.of(
+                "secret", secret.getKey(),
+                "otpAuthUrl", totpService.getQrCodeUrl(secret, user.getUserName())));
+    }
+
+    // Step 2: the user proves that the phone shows the right code
+    @PostMapping("/verify-2fa")
+    public ResponseEntity<?> verify2FA(@RequestParam int code) {
+        User user = authUtil.loggedInUser();
+        ResponseEntity<?> error = check2FACode(user, code);
+        if (error != null) {
+            return error;
+        }
+        userService.enable2FA(user.getUserId());
+        return ResponseEntity.ok(new MessageResponse("2FA Verified"));
+    }
+
+    // A valid code is needed, so an open computer is not enough to turn 2FA off
+    @PostMapping("/disable-2fa")
+    public ResponseEntity<?> disable2FA(@RequestParam int code) {
+        User user = authUtil.loggedInUser();
+        ResponseEntity<?> error = check2FACode(user, code);
+        if (error != null) {
+            return error;
+        }
+        userService.disable2FA(user.getUserId());
+        return ResponseEntity.ok(new MessageResponse("2FA disabled"));
+    }
+
+    // Returns null when the code is right
+    private ResponseEntity<?> check2FACode(User user, int code) {
+        String attemptKey = "2fa|" + user.getUserId();
+        if (loginAttempts.isBlocked(attemptKey)) {
+            return tooManyAttempts();
+        }
+        if (user.getTwoFactorSecret() == null
+                || !userService.validate2FACode(user.getUserId(), code)) {
+            loginAttempts.loginFailed(attemptKey);
+            return ResponseEntity.badRequest().body(new MessageResponse("کوډ ناسم دی"));
+        }
+        loginAttempts.loginSucceeded(attemptKey);
+        return null;
     }
 
     @GetMapping("/user/2fa-status")

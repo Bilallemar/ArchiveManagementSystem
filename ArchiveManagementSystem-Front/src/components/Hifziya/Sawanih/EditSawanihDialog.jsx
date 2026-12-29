@@ -67,6 +67,7 @@ export default function EditSawanihDialog({
 
   const [orgs, setOrgs] = useState([]);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
   const [scannerFolderPath, setScannerFolderPath] = useState("");
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
@@ -113,6 +114,17 @@ export default function EditSawanihDialog({
           });
 
           setExistingFiles(sawanih.files || []);
+          setRemovedFileIds([]);
+          setScannerFiles([]);
+          // Clear the cabinet of the record that was open before
+          setSelectedCabinet("");
+          setSelectedFloor("");
+          setSelectedShelf("");
+          setSelectedFile("");
+          setFloors([]);
+          setShelves([]);
+          setCabinetFiles([]);
+
           if (sawanih.cabinetFile) {
             const cf = sawanih.cabinetFile;
             const shelfId = cf.shelf?.id;
@@ -239,9 +251,9 @@ export default function EditSawanihDialog({
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
-    toast.info(
-      texts.fileRemovedLocally ||
-        "فایل له لست څخه لیرې شو (تر اوسه له سرور نه دی لیرې شوی)",
+    setRemovedFileIds((prev) => [...prev, fileId]);
+    toast.success(
+      texts.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
     );
   };
 
@@ -281,6 +293,7 @@ export default function EditSawanihDialog({
         formData.newFiles.forEach((file) => fd.append("fileURL", file));
       }
       fd.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => fd.append("removedFiles", id));
       await updateSawanih(sawanih.id, fd);
 
       toast.success(texts.updateSuccess || "ریکارډ په بریالیتوب تازه شو");

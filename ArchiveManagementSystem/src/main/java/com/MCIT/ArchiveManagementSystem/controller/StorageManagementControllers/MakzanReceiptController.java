@@ -128,7 +128,8 @@ public class MakzanReceiptController {
             @RequestPart("receipts") String receiptsJson,
 
             @RequestPart(value = "fileURL", required = false) MultipartFile[] fileURL,
-            @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson
+            @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson,
+            @RequestParam(value = "removedFiles", required = false) List<Long> removedFileIds
 
 
     ) {
@@ -151,7 +152,7 @@ public class MakzanReceiptController {
         }
 
 
-            receiptsService.updateReceipt(id, report, fileURL, scannerFiles);
+            receiptsService.updateReceipt(id, report, fileURL, scannerFiles, removedFileIds);
 
             // ✅ Return success message only — no entity serialization
             return ResponseEntity.ok("Updated successfully");

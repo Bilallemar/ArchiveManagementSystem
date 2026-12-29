@@ -157,7 +157,7 @@ export default function AddMakzanReceipt() {
       setDetectedFiles(response.data);
 
       if (response.data.length === 0) {
-        toast.info(texts.noFilesInScanner);
+        toast(texts.noFilesInScanner);
       } else {
         toast.success(`${response.data.length} ${texts.filesDetected}`);
       }

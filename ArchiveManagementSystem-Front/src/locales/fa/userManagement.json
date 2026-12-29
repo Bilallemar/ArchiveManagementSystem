@@ -38,5 +38,8 @@
   "passwordMinLength": "رمز عبور باید حداقل ۸ حرف باشد",
   "passwordChanged": "رمز عبور با موفقیت تغییر کرد",
   "errorGeneric": "مشکلی پیش آمد",
-  "none": "هیچ"
+  "none": "هیچ",
+  "reset2FA": "حذف 2FA",
+  "confirmReset2FA": "تأیید دو مرحله‌ای این کاربر غیرفعال شود؟",
+  "reset2FADone": "تأیید دو مرحله‌ای غیرفعال شد"
 }

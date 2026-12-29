@@ -177,6 +177,25 @@ const UserManagementPanel = () => {
     }
   };
 
+  // For a user who lost the phone
+  const handleReset2FA = async (user) => {
+    if (!window.confirm(`${user.userName}: ${t("confirmReset2FA")}`)) return;
+
+    try {
+      const formData = new URLSearchParams();
+      formData.append("userId", user.userId);
+
+      await api.put("/admin/disable-2fa", formData, {
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      });
+
+      toast.success(t("reset2FADone"));
+      loadData();
+    } catch (error) {
+      toast.error(texts.errorGeneric);
+    }
+  };
+
   // ---- Admin password reset handlers ----
   const openPasswordDialog = (user) => {
     setPasswordUser(user);
@@ -485,6 +504,16 @@ const UserManagementPanel = () => {
                           >
                             {texts.changePassword}
                           </Button>
+                          {user.twoFactorEnabled && (
+                            <Button
+                              variant="outlined"
+                              size="small"
+                              color="warning"
+                              onClick={() => handleReset2FA(user)}
+                            >
+                              {t("reset2FA")}
+                            </Button>
+                          )}
                         </Box>
                       )}
                     </TableCell>

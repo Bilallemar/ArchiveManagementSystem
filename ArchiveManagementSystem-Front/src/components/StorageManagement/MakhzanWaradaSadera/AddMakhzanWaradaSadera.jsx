@@ -123,7 +123,7 @@ export default function AddMakhzanWaradaSadera() {
       const response = await api.get("/scanner-folder/files");
       setDetectedFiles(response.data || []);
       if (response.data.length === 0) {
-        toast.info(text.noFilesInScanner || "No files found in scanner folder");
+        toast(text.noFilesInScanner || "No files found in scanner folder");
       } else {
         toast.success(
           `${response.data.length} ${text.filesDetected || "files detected"}`,

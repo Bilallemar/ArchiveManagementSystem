@@ -60,6 +60,7 @@ export default function EditMakzanAnnualReportDialog({
   const [districts, setDistricts] = useState([]);
   const [docTypes, setDocTypes] = useState([]);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
 
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
@@ -121,6 +122,17 @@ export default function EditMakzanAnnualReportDialog({
         });
 
         setExistingFiles(report.files || []);
+        setRemovedFileIds([]);
+        setScannerFiles([]);
+        // Clear the cabinet of the record that was open before
+        setSelectedCabinet("");
+        setSelectedFloor("");
+        setSelectedShelf("");
+        setSelectedFile("");
+        setFloors([]);
+        setShelves([]);
+        setCabinetFiles([]);
+
         if (report.cabinetFile) {
           const cf = report.cabinetFile;
           const shelfId = cf.shelf?.id;
@@ -252,7 +264,7 @@ export default function EditMakzanAnnualReportDialog({
       const response = await api.get("/scanner-folder/files");
       setDetectedFiles(response.data || []);
       if (response.data.length === 0) {
-        toast.info(texts.noFilesFound || "هیڅ فایل ونه موندل شو");
+        toast(texts.noFilesFound || "هیڅ فایل ونه موندل شو");
       } else {
         toast.success(
           `${response.data.length} ${texts.filesDetected || "فایلونه وموندل شول"}`,
@@ -291,9 +303,9 @@ export default function EditMakzanAnnualReportDialog({
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
+    setRemovedFileIds((prev) => [...prev, fileId]);
     toast.success(
-      texts.fileRemovedLocally ||
-        "فایل له لیست لرې شو (له سرور نه نه دی حذف شوی)",
+      texts.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
     );
   };
 
@@ -330,6 +342,7 @@ export default function EditMakzanAnnualReportDialog({
         formDataToSend.append("fileURL", file);
       });
       formDataToSend.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => formDataToSend.append("removedFiles", id));
       await updateAnnualReport(report.id, formDataToSend);
       toast.success(texts.updateSuccess || "معلومات په بریالیتوب سره تازه شول");
       onSuccess?.();

@@ -61,6 +61,7 @@ export default function EditMakhzanWaradaSaderaDialog({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoadingOrgs, setIsLoadingOrgs] = useState(true);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
@@ -120,6 +121,17 @@ export default function EditMakhzanWaradaSaderaDialog({
           });
 
           setExistingFiles(record.files || []);
+          setRemovedFileIds([]);
+          setScannerFiles([]);
+          // Clear the cabinet of the record that was open before
+          setSelectedCabinet("");
+          setSelectedFloor("");
+          setSelectedShelf("");
+          setSelectedFile("");
+          setFloors([]);
+          setShelves([]);
+          setCabinetFiles([]);
+
           if (record.cabinetFile) {
             const cf = record.cabinetFile;
             const shelfId = cf.shelf?.id;
@@ -181,7 +193,7 @@ export default function EditMakhzanWaradaSaderaDialog({
       const response = await api.get("/scanner-folder/files");
       setDetectedFiles(response.data || []);
       if (response.data.length === 0) {
-        toast.info(text.noFilesInScanner || "No files found in scanner folder");
+        toast(text.noFilesInScanner || "No files found in scanner folder");
       } else {
         toast.success(
           `${response.data.length} ${text.filesDetected || "files detected"}`,
@@ -219,14 +231,9 @@ export default function EditMakhzanWaradaSaderaDialog({
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
-
+    setRemovedFileIds((prev) => [...prev, fileId]);
     toast.success(
-      text.fileRemovedLocally ||
-        "File removed from list (not deleted from server yet)",
-      {
-        duration: 4000,
-        position: "top-right", // optional - adjust if needed
-      },
+      text.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
     );
   };
   // ✅ Cabinet cascade handlers
@@ -327,6 +334,7 @@ export default function EditMakhzanWaradaSaderaDialog({
         formDataToSend.append("fileURL", file);
       });
       formDataToSend.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => formDataToSend.append("removedFiles", id));
       await updateMakhzanWaradaSadera(record.id, formDataToSend);
 
       toast.success(text.updateSuccess || "Record updated successfully");

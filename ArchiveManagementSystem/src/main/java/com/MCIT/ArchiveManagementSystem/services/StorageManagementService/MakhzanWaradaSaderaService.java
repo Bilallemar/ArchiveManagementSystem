@@ -134,7 +134,7 @@ public class MakhzanWaradaSaderaService {
     public MakhzanWaradaSadera updateMakhzanWaradaSadera(Integer id,
             MakhzanWaradaSadera makhzanWaradaSaderaDetails,
             MultipartFile[] fileURL,
-            List<String> scannerFileNames) {
+            List<String> scannerFileNames, List<Long> removedFileIds) {
 
         MakhzanWaradaSadera existingDoc = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("MakhzanWaradaSadera not found with id: " + id));
@@ -159,17 +159,8 @@ public class MakhzanWaradaSaderaService {
         boolean hasNewFiles = (fileURL != null && fileURL.length > 0);
         boolean hasScannerFiles = (scannerFileNames != null && !scannerFileNames.isEmpty());
 
-        if (hasNewFiles || hasScannerFiles) {
-            // ✅ Delete old files from disk and DB
-            if (existingDoc.getFiles() != null && !existingDoc.getFiles().isEmpty()) {
-                for (FileEntity oldFile : existingDoc.getFiles()) {
-                    fileService.deleteFile(oldFile.getFilePath());
-                    fileRepository.delete(oldFile);
-                }
-                existingDoc.getFiles().clear();
-                fileRepository.flush();
-            }
-        }
+        // Old files stay; only the ones the user removed are deleted
+        fileService.removeFiles(existingDoc.getFiles(), removedFileIds);
 
         // ── Handle manual uploaded files ──────────────────────
         if (hasNewFiles) {

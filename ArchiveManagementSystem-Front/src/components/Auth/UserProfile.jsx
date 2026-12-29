@@ -23,15 +23,12 @@ import { useTranslation } from "react-i18next";
 import api from "../../services/api";
 import { useMyContext } from "../../store/ContextApi";
 import { getUserManagement } from "../../utils/managementUtils";
+import TwoFactorCard from "./TwoFactorCard";
 import { getUserProfileTexts } from "./userProfileTexts";
 
 const UserProfile = () => {
   const { t } = useTranslation("userProfile");
   const texts = getUserProfileTexts(t);
-  console.log(
-    t("changePassword"),
-    t("changePassword", { defaultValue: "MISSING" }),
-  );
 
   const { currentUser, token, isAdmin } = useMyContext();
   const theme = useTheme();
@@ -356,6 +353,8 @@ const UserProfile = () => {
           {/* ================= Right column ================= */}
           <Grid item xs={12} md={6}>
             <Stack spacing={3}>
+              <TwoFactorCard />
+
               {/* Last login */}
               <Card>
                 <CardHeader

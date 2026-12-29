@@ -64,6 +64,7 @@ export default function EditHifziyaWaradaSaderaDialog({
   const [orgs, setOrgs] = useState([]);
   const [docTypes, setDocTypes] = useState([]);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
   const [scannerFolderPath, setScannerFolderPath] = useState("");
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
@@ -124,6 +125,17 @@ export default function EditHifziyaWaradaSaderaDialog({
           });
 
           setExistingFiles(waradaSadara.files || []);
+          setRemovedFileIds([]);
+          setScannerFiles([]);
+          // Clear the cabinet of the record that was open before
+          setSelectedCabinet("");
+          setSelectedFloor("");
+          setSelectedShelf("");
+          setSelectedFile("");
+          setFloors([]);
+          setShelves([]);
+          setCabinetFiles([]);
+
           if (waradaSadara.cabinetFile) {
             const cf = waradaSadara.cabinetFile;
             const shelfId = cf.shelf?.id;
@@ -222,7 +234,7 @@ export default function EditHifziyaWaradaSaderaDialog({
       const response = await api.get("/scanner-folder/files");
       setDetectedFiles(response.data || []);
       if (response.data.length === 0) {
-        toast.info(text.noFilesInScanner || "No files found in scanner folder");
+        toast(text.noFilesInScanner || "No files found in scanner folder");
       } else {
         toast.success(
           `${response.data.length} ${text.filesDetected || "files detected"}`,
@@ -261,14 +273,9 @@ export default function EditHifziyaWaradaSaderaDialog({
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
-
+    setRemovedFileIds((prev) => [...prev, fileId]);
     toast.success(
-      text.fileRemovedLocally ||
-        "File removed from list (not deleted from server yet)",
-      {
-        duration: 4000,
-        position: "top-right", // optional - adjust if needed
-      },
+      text.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
     );
   };
 
@@ -327,6 +334,7 @@ export default function EditHifziyaWaradaSaderaDialog({
         formDataToSend.append("fileURL", file);
       });
       formDataToSend.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => formDataToSend.append("removedFiles", id));
       await updateHifziyaWaradaSadera(waradaSadara.id, formDataToSend);
 
       toast.success(text.updateSuccess || "Record updated successfully");

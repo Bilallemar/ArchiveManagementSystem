@@ -54,6 +54,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
   const [scannerFolderPath, setScannerFolderPath] = useState("");
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
@@ -103,6 +104,17 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
           });
 
           setExistingFiles(hazari.files || []);
+          setRemovedFileIds([]);
+          setScannerFiles([]);
+          // Clear the cabinet of the record that was open before
+          setSelectedCabinet("");
+          setSelectedFloor("");
+          setSelectedShelf("");
+          setSelectedFile("");
+          setFloors([]);
+          setShelves([]);
+          setCabinetFiles([]);
+
           if (hazari.cabinetFile) {
             const cf = hazari.cabinetFile;
             const shelfId = cf.shelf?.id;
@@ -234,7 +246,10 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
-    toast.success(text.fileRemovedLocally || "File removed from list");
+    setRemovedFileIds((prev) => [...prev, fileId]);
+    toast.success(
+      text.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
+    );
   };
 
   const handleSubmit = async (e) => {
@@ -265,6 +280,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
       fd.append("hifziyaHazari", JSON.stringify(payload));
       formData.newFiles.forEach((file) => fd.append("fileURL", file));
       fd.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => fd.append("removedFiles", id));
 
       await updateHifziyaHazari(hazari.id, fd);
       toast.success(text.edit?.updateSuccess || "معلومات تازه شول");

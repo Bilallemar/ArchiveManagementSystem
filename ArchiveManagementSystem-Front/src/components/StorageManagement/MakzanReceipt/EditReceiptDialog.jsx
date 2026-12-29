@@ -62,6 +62,7 @@ export default function EditReceiptDialog({
 
   const [orgs, setOrgs] = useState([]);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
 
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
@@ -110,6 +111,18 @@ export default function EditReceiptDialog({
           description: receipt.description || "",
           newFiles: [],
         });
+        setExistingFiles(receipt.files || []);
+        setRemovedFileIds([]);
+        setScannerFiles([]);
+
+        // Clear the cabinet of the record that was open before
+        setSelectedCabinet("");
+        setSelectedFloor("");
+        setSelectedShelf("");
+        setSelectedFile("");
+        setFloors([]);
+        setShelves([]);
+        setCabinetFiles([]);
 
         if (receipt.cabinetFile) {
           const cf = receipt.cabinetFile;
@@ -208,7 +221,7 @@ export default function EditReceiptDialog({
       const response = await api.get("/scanner-folder/files");
       setDetectedFiles(response.data || []);
       if (response.data.length === 0) {
-        toast.info(texts.noFilesFound || "هیڅ فایل ونه موندل شو");
+        toast(texts.noFilesFound || "هیڅ فایل ونه موندل شو");
       } else {
         toast.success(
           `${response.data.length} ${texts.filesDetected || "فایلونه وموندل شول"}`,
@@ -252,9 +265,9 @@ export default function EditReceiptDialog({
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
+    setRemovedFileIds((prev) => [...prev, fileId]);
     toast.success(
-      texts.fileRemovedLocally ||
-        "فایل له لیست لرې شو (له سرور نه نه دی حذف شوی)",
+      texts.fileRemovedOnSave || "فایل به د خوندي کولو پر مهال ړنګ شي",
     );
   };
 
@@ -288,6 +301,7 @@ export default function EditReceiptDialog({
         formDataToSend.append("fileURL", file);
       });
       formDataToSend.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => formDataToSend.append("removedFiles", id));
       await updateReceipt(receipt.id, formDataToSend);
       toast.success(texts.updateSuccess || "معلومات په بریالیتوب سره تازه شول");
       onSuccess?.();
@@ -451,7 +465,6 @@ export default function EditReceiptDialog({
                           <Chip
                             key={file.id}
                             label={
-                              file.filePath?.split("/").pop() ||
                               file.fileName ||
                               file.name ||
                               "file"

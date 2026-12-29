@@ -125,7 +125,7 @@ public class HifziyaHazariService {
 
     @Transactional
     public HifziyaHazari updateHifziyaHazari(Integer id, HifziyaHazari hifziyaHazariDetails, MultipartFile[] fileURL,
-            List<String> scannerFiles) {
+            List<String> scannerFiles, List<Long> removedFileIds) {
         HifziyaHazari existingDoc = hifziyaHazariRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("HifziyaHazari not found with id: " + id));
         existingDoc.setVolume(hifziyaHazariDetails.getVolume());
@@ -142,17 +142,8 @@ public class HifziyaHazariService {
         boolean hasNewFiles = (fileURL != null && fileURL.length > 0);
         boolean hasScannerFiles = (scannerFiles != null && !scannerFiles.isEmpty());
 
-        if (hasNewFiles || hasScannerFiles) {
-            // ✅ Delete old files from disk and DB
-            if (existingDoc.getFiles() != null && !existingDoc.getFiles().isEmpty()) {
-                for (FileEntity oldFile : existingDoc.getFiles()) {
-                        fileService.deleteFile(oldFile.getFilePath());
-                    logger.info("Deleted old file: {}", oldFile.getFileName());
-                    }
-                existingDoc.getFiles().clear();
-                fileRepository.flush(); // ✅ make sure deletes happen before inserts
-            }
-            }
+        // Old files stay; only the ones the user removed are deleted
+        fileService.removeFiles(existingDoc.getFiles(), removedFileIds);
 
         // ── Handle manual uploaded files ──────────────────────
         if (hasNewFiles) {

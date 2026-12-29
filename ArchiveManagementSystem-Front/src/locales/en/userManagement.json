@@ -38,5 +38,8 @@
   "passwordMinLength": "Password must be at least 8 characters",
   "passwordChanged": "Password changed successfully",
   "errorGeneric": "Something went wrong",
-  "none": "None"
+  "none": "None",
+  "reset2FA": "Remove 2FA",
+  "confirmReset2FA": "Turn off two-step verification for this user?",
+  "reset2FADone": "Two-step verification is off"
 }

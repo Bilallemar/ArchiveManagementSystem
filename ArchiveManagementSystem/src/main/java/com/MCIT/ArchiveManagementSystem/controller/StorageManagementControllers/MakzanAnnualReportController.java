@@ -120,7 +120,8 @@ public class MakzanAnnualReportController {
                         @RequestPart("annualReport") String annualReportJson,
 
                         @RequestPart(value = "fileURL", required = false) MultipartFile[] fileURL,
-                        @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson
+                        @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson,
+                        @RequestParam(value = "removedFiles", required = false) List<Long> removedFileIds
 
         ) {
                 managementSecurity.validateManagementAccess(MAKHZAN_MANAGEMENT_ID);
@@ -139,7 +140,7 @@ public class MakzanAnnualReportController {
                     mapper.getTypeFactory().constructCollectionType(List.class, String.class));
         }
 
-                        makzanAnnualReportService.updateAnnualReport(id, report, fileURL, scannerFiles);
+                        makzanAnnualReportService.updateAnnualReport(id, report, fileURL, scannerFiles, removedFileIds);
 
                         // ✅ Return success message only — no entity serialization
                         return ResponseEntity.ok("Updated successfully");

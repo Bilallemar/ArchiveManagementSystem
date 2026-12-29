@@ -109,7 +109,8 @@ public class HifziyaHazariController {
             @PathVariable Integer id,
             @RequestPart("hifziyaHazari") String registrationJson,
             @RequestPart(value = "fileURL", required = false) MultipartFile[] fileURL,
-            @RequestParam(value = "scannerFiles", required = false) String scannerFilesJson) {
+            @RequestParam(value = "scannerFiles", required = false) String scannerFilesJson,
+            @RequestParam(value = "removedFiles", required = false) List<Long> removedFileIds) {
         managementSecurity.validateManagementAccess(HIFZIYA_MANAGEMENT_ID);
 
         try {
@@ -122,7 +123,7 @@ public class HifziyaHazariController {
                 mapper.getTypeFactory().constructCollectionType(List.class, String.class));
         }
             HifziyaHazari updatedHifziyaHazari = hifziyaHazariService.updateHifziyaHazari(id, receivedHifziyaHazari,
-                    fileURL, scannerFiles);
+                    fileURL, scannerFiles, removedFileIds);
 
             return ResponseEntity.ok(updatedHifziyaHazari);
 
