@@ -26,5 +26,6 @@
   "roleNames": {
     "user": "کاربر",
     "admin": "مدیر سیستم"
-  }
+  },
+  "overallReport": "راپور عمومی"
 }

@@ -30,6 +30,13 @@ export const createAppTheme = (mode = "light", direction = "rtl") => {
         buttonHover: mode === "dark" ? "#64b5f6" : "#1d252e",
         badge: mode === "dark" ? "rgba(59,130,246,0.18)" : "#EFF6FF",
       },
+      // Chart series, in this order: checked for color blindness in both modes
+      chart: {
+        first: mode === "dark" ? "#338ced" : "#257de0",
+        second: mode === "dark" ? "#e76624" : "#f47230",
+        third: mode === "dark" ? "#00a888" : "#00b894",
+        track: mode === "dark" ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.05)",
+      },
       sidebar: {
         text: mode === "dark" ? "#e6e9ee" : "#1a2236",
         muted: mode === "dark" ? "#9aa5b1" : "#8a96a3",

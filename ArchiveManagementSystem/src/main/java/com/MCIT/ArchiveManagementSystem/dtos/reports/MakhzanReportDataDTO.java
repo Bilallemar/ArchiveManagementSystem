@@ -2,6 +2,7 @@ package com.MCIT.ArchiveManagementSystem.dtos.reports;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -25,4 +26,5 @@ public class MakhzanReportDataDTO {
     private List<MakzanAnnualReportRowDTO> annualReportRows;
     private List<MakzanSubmissionReportRowDTO> submissionReportRows;
     private List<MakhzanWaradaSaderaRowDTO> waradaSaderaRows;
+    private Map<String, Long> byDate; // day -> number of documents
 }

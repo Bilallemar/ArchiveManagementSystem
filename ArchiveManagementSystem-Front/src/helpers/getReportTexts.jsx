@@ -77,6 +77,39 @@ const getReportTexts = (t) => ({
   colDocKind: t("colDocKind"),
   colSummaryWaseqa: t("colSummaryWaseqa"),
 
+  // Report layout and charts
+  filterYear: t("filterYear"),
+  show: t("show"),
+  print: t("print"),
+  downloadExcel: t("downloadExcel"),
+  period: t("period"),
+  generatedOn: t("generatedOn"),
+  allTime: t("allTime"),
+  fromDate: (date) => t("fromDate", { date }),
+  toDate: (date) => t("toDate", { date }),
+  yearPeriod: (year) => t("yearPeriod", { year }),
+  invalidRange: t("invalidRange"),
+  byCategory: t("byCategory"),
+  byMonth: t("byMonth"),
+  byYear: t("byYear"),
+  topOrgs: t("topOrgs"),
+  byProvince: t("byProvince"),
+  other: t("other"),
+  unknown: t("unknown"),
+  details: t("details"),
+  openReport: t("openReport"),
+  rowsPerPage: t("rowsPerPage"),
+  displayedRows: (range) => t("displayedRows", range),
+
+  // Overall report (admin)
+  overviewTitle: t("overviewTitle"),
+  byMonthDepartments: t("byMonthDepartments"),
+  departments: {
+    archive: t("departments.archive"),
+    hifziya: t("departments.hifziya"),
+    makhzan: t("departments.makhzan"),
+  },
+
   // Narrative dialog
   narrativeDefaultTitle: t("narrativeDefaultTitle"),
   introduction: t("introduction"),

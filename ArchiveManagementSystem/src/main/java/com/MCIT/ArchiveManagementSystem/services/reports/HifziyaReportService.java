@@ -5,12 +5,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.stereotype.Service;
 
 import com.MCIT.ArchiveManagementSystem.dtos.reports.HifziyaReportDataDTO;
 import com.MCIT.ArchiveManagementSystem.dtos.reports.NarrativeReportDTO;
 import com.MCIT.ArchiveManagementSystem.models.Management;
+import com.MCIT.ArchiveManagementSystem.models.Org;
 import com.MCIT.ArchiveManagementSystem.models.RepositoryManagement.HifziyaHazari;
 import com.MCIT.ArchiveManagementSystem.models.RepositoryManagement.HifziyaWaradaSadera;
 import com.MCIT.ArchiveManagementSystem.models.RepositoryManagement.MinotMakatib;
@@ -152,6 +154,20 @@ public class HifziyaReportService {
                 .waradaSaderaByOrg(waradaSaderaByOrg)
                 .minotMakatibByOrg(minotMakatibByOrg)
                 .shuraByOrg(shuraByOrg)
+                .byDate(ReportCounts.byDate(Stream.of(
+                        sawanihList.stream().map(this::sawanihDate),
+                        waradaSaderaList.stream().map(this::effectiveDate),
+                        shuraList.stream().map(ShuraAaliResolution::getSendDate),
+                        allHazari.stream().map(h -> createdDay(h.getCreatedDate())),
+                        minotList.stream().map(m -> createdDay(m.getCreatedDate())))
+                        .flatMap(dates -> dates)))
+                .byOrg(ReportCounts.byName(Stream.of(
+                        sawanihList.stream().map(s -> orgName(s.getOrg())),
+                        waradaSaderaList.stream().map(w -> orgName(otherOrg(w))),
+                        shuraList.stream().map(s -> orgName(s.getOrg())),
+                        allHazari.stream().map(h -> orgName(h.getOrg())),
+                        minotList.stream().map(m -> orgName(m.getOrg())))
+                        .flatMap(names -> names)))
                 .build();
     }
 
@@ -163,6 +179,20 @@ public class HifziyaReportService {
     }
 
     // ---------- Helpers ----------
+
+    private LocalDate createdDay(java.time.LocalDateTime createdDate) {
+        return createdDate == null ? null : createdDate.toLocalDate();
+    }
+
+    private String orgName(Org org) {
+        return org == null ? null : org.getName();
+    }
+
+    // The organization on the other side: who sent it to us, or whom we sent it to
+    private Org otherOrg(HifziyaWaradaSadera w) {
+        boolean outgoing = w.getDirection() != null && "OUTGOING".equals(w.getDirection().toString());
+        return outgoing ? w.getReceiverOrg() : w.getSenderOrg();
+    }
 
     private LocalDate sawanihDate(Sawanih s) {
         return s.getIncommingDate() != null ? s.getIncommingDate() : s.getOutgoingDate();

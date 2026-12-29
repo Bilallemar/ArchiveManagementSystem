@@ -26,5 +26,6 @@
   "roleNames": {
     "user": "User",
     "admin": "Admin"
-  }
+  },
+  "overallReport": "Overall Report"
 }

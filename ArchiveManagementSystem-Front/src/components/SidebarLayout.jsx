@@ -23,6 +23,7 @@ import {
 
 import {
   AdminPanelSettings,
+  Assessment,
   Archive,
   ExpandLess,
   ExpandMore,
@@ -89,6 +90,7 @@ export default function SidebarLayout({ children }) {
   const groupedNav = useMemo(() => {
     const g = {
       dashboard: [],
+      overall: [],
       archive: [],
       hifziya: [],
       makzan: [],
@@ -97,6 +99,7 @@ export default function SidebarLayout({ children }) {
 
     navigationItems.forEach((item) => {
       if (item.path === "/") g.dashboard.push(item);
+      else if (item.path === "/reports/overall") g.overall.push(item);
       else if (
         item.path.includes("archive") ||
         item.path.includes("nasharat") ||
@@ -128,8 +131,18 @@ export default function SidebarLayout({ children }) {
         items: g.dashboard,
         icon: <Home sx={{ fontSize: 18 }} />,
         color: "#4A90D9",
+        path: "/", // a group with a path is a plain link
       },
     ];
+    if (g.overall.length)
+      result.push({
+        group: "overall",
+        label: g.overall[0].label,
+        items: g.overall,
+        icon: <Assessment sx={{ fontSize: 18 }} />,
+        color: "#0891B2",
+        path: "/reports/overall",
+      });
     if (g.archive.length)
       result.push({
         group: "archive",
@@ -299,11 +312,11 @@ export default function SidebarLayout({ children }) {
         <List sx={{ px: 1.5 }} disablePadding>
           {groupedNav.map((group) => (
             <React.Fragment key={group.group}>
-              {/* ── Dashboard (no collapse) ── */}
-              {group.group === "dashboard" ? (
+              {/* ── Plain link (no collapse) ── */}
+              {group.path ? (
                 <ListItemButton
                   onClick={() => {
-                    navigate("/");
+                    navigate(group.path);
                     if (isMobile) setMobileOpen(false);
                   }}
                   sx={{
@@ -311,7 +324,7 @@ export default function SidebarLayout({ children }) {
                     py: 1,
                     mb: 0.3,
                     borderRadius: "8px",
-                    bgcolor: pathname === "/" ? SB_ACTIVE_BG : "transparent",
+                    bgcolor: pathname === group.path ? SB_ACTIVE_BG : "transparent",
                     "&:hover": { bgcolor: SB_HOVER },
                     display: "flex",
                     alignItems: "center",
@@ -325,8 +338,8 @@ export default function SidebarLayout({ children }) {
                       flex: 1,
                       fontSize: "0.88rem",
                       textAlign: isRTL ? "right" : "left",
-                      fontWeight: pathname === "/" ? 700 : 500,
-                      color: pathname === "/" ? SB_TEXT : SB_TEXT,
+                      fontWeight: pathname === group.path ? 700 : 500,
+                      color: SB_TEXT,
                     }}
                   >
                     {group.label}

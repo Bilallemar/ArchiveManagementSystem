@@ -38,9 +38,10 @@ public class MakhzanReportController {
     public ResponseEntity<byte[]> download(
             @RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE) LocalDate dateFrom,
             @RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE) LocalDate dateTo,
+            @RequestParam(required = false, defaultValue = "ps") String lang,
             Authentication authentication) {
 
-        byte[] excel = reportService.generateExcel(authentication.getName(), dateFrom, dateTo);
+        byte[] excel = reportService.generateExcel(authentication.getName(), dateFrom, dateTo, lang);
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=makhzan-report.xlsx")

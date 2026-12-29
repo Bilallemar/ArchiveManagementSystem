@@ -16,26 +16,22 @@
   "reset": "Clear",
   "download": "Download Report",
   "close": "Close",
-
   "downloadSuccess": "Report downloaded",
   "previewError": "Failed to load data",
   "downloadError": "Failed to generate the report",
   "noDocsFound": "No documents found for this filter",
   "noDataInSection": "There are no documents in this section",
-
   "totalDocs": "Total Documents",
   "incoming": "Incoming",
   "outgoing": "Outgoing",
   "nasharat": "Nasharat",
   "archive": "Archive",
-
   "colNo": "#",
   "colRemarks": "Remarks",
   "colDirection": "Direction",
   "colDocType": "Type",
   "colLetterNo": "Letter No.",
   "colOrg": "Organization",
-
   "archiveTitle": "Archive Report",
   "archiveHint": "Choose a date or direction filter and press \"Search\"",
   "allDirections": "All (Archive + Nasharat)",
@@ -44,7 +40,6 @@
   "colSender": "Sender",
   "colReceiver": "Receiver",
   "colSendDate": "Send Date",
-
   "hifziyaTitle": "Hifziya Report",
   "hifziyaReady": "The report is ready. Press the download button to get the summary file",
   "totalLabel": "Total",
@@ -54,7 +49,6 @@
   "minotMakatib": "Minutes and Letters",
   "mosawaba": "Resolutions",
   "yadasht": "Notes",
-
   "makhzanTitle": "Makhzan Report",
   "makhzanHint": "Choose a date range and press \"Search\"",
   "receipts": "Receipts",
@@ -73,10 +67,38 @@
   "colYearHijri": "Year (Hijri)",
   "colDocKind": "Document Type",
   "colSummaryWaseqa": "Document Summary",
-
   "narrativeDefaultTitle": "Archive Management Department Report",
   "introduction": "Introduction",
   "conclusion": "Conclusion",
   "generating": "Generating report...",
-  "noReportData": "No report data available."
+  "noReportData": "No report data available.",
+  "filterYear": "Full year",
+  "show": "Show report",
+  "print": "Print / PDF",
+  "downloadExcel": "Download Excel",
+  "period": "Period",
+  "generatedOn": "Prepared on",
+  "allTime": "All time",
+  "fromDate": "From {{date}}",
+  "toDate": "Until {{date}}",
+  "yearPeriod": "Year {{year}}",
+  "invalidRange": "The start date must be before the end date",
+  "byCategory": "Documents by category",
+  "byMonth": "Documents by month",
+  "byYear": "Documents by year",
+  "topOrgs": "Organizations with the most documents",
+  "byProvince": "Reports by province",
+  "other": "Other",
+  "unknown": "Unknown",
+  "details": "Detailed list",
+  "openReport": "Full report",
+  "rowsPerPage": "Rows per page",
+  "displayedRows": "{{from}}–{{to}} of {{count}}",
+  "overviewTitle": "Overall report of all departments",
+  "departments": {
+    "archive": "Archive",
+    "hifziya": "Hifziya",
+    "makhzan": "Makhzan"
+  },
+  "byMonthDepartments": "Documents of each department over time"
 }
