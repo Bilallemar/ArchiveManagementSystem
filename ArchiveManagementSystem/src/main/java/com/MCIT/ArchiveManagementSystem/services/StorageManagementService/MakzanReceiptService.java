@@ -156,7 +156,7 @@ public class MakzanReceiptService {
             Integer id,
             MakzanReceipt makzanReceiptDetails,
             MultipartFile[] fileURL,
-            List<String> scannerFileNames) {
+            List<String> scannerFileNames, List<Long> removedFileIds) {
 
         MakzanReceipt makzanReceipts = makzanReceiptRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("MakzanReceipt not found with id: " + id));
@@ -177,17 +177,8 @@ public class MakzanReceiptService {
         boolean hasNewFiles = (fileURL != null && fileURL.length > 0);
         boolean hasScannerFiles = (scannerFileNames != null && !scannerFileNames.isEmpty());
 
-        if (hasNewFiles || hasScannerFiles) {
-            // ✅ Delete old files from disk and DB
-            if (makzanReceipts.getFiles() != null && !makzanReceipts.getFiles().isEmpty()) {
-                for (FileEntity oldFile : makzanReceipts.getFiles()) {
-                        fileService.deleteFile(oldFile.getFilePath());
-                    logger.info("Deleted old file: {}", oldFile.getFileName());
-                }
-                makzanReceipts.getFiles().clear();
-                fileRepository.flush(); // ✅ make sure deletes happen before inserts
-            }
-        }
+        // Old files stay; only the ones the user removed are deleted
+        fileService.removeFiles(makzanReceipts.getFiles(), removedFileIds);
 
         // ── Handle manual uploaded files ──────────────────────
         if (hasNewFiles) {

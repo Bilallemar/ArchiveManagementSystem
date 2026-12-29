@@ -229,7 +229,7 @@ function DocTypeManagement({ t }) {
           variant="contained"
           startIcon={<AddIcon />}
           onClick={() => setDialogOpen(true)}
-          sx={{ bgcolor: "primary.main", "&:hover": { bgcolor: "#1d252e" } }}
+          sx={{ bgcolor: "primary.main", "&:hover": { bgcolor: "surface.buttonHover" } }}
         >
           {t("newDocType")}
         </Button>
@@ -332,7 +332,7 @@ function DocTypeManagement({ t }) {
             onClick={handleSubmit}
             variant="contained"
             disabled={loading}
-            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
           >
             {loading ? <CircularProgress size={20} /> : t("save")}
           </Button>
@@ -458,7 +458,7 @@ function OrgManagement({ t }) {
           variant="contained"
           startIcon={<AddIcon />}
           onClick={() => setDialogOpen(true)}
-          sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+          sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
         >
           {t("newOrganization")}
         </Button>
@@ -520,7 +520,7 @@ function OrgManagement({ t }) {
             onClick={handleSubmit}
             variant="contained"
             disabled={loading}
-            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
           >
             {loading ? <CircularProgress size={20} /> : t("save")}
           </Button>
@@ -658,7 +658,7 @@ function DepartmentManagement({ t }) {
           variant="contained"
           startIcon={<AddIcon />}
           onClick={() => setDialogOpen(true)}
-          sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+          sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
         >
           {t("newDepartment")}
         </Button>
@@ -738,7 +738,7 @@ function DepartmentManagement({ t }) {
             onClick={handleSubmit}
             variant="contained"
             disabled={loading}
-            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
           >
             {loading ? <CircularProgress size={20} /> : t("save")}
           </Button>
@@ -854,7 +854,7 @@ function TypeManagement({ t }) {
           variant="contained"
           startIcon={<AddIcon />}
           onClick={() => setDialogOpen(true)}
-          sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+          sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
         >
           {t("newType")}
         </Button>
@@ -916,7 +916,7 @@ function TypeManagement({ t }) {
             onClick={handleSubmit}
             variant="contained"
             disabled={loading}
-            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
           >
             {loading ? <CircularProgress size={20} /> : t("save")}
           </Button>
@@ -1045,7 +1045,7 @@ function SubTypeManagement({ t }) {
           variant="contained"
           startIcon={<AddIcon />}
           onClick={() => setDialogOpen(true)}
-          sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+          sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
         >
           {t("newSubType")}
         </Button>
@@ -1128,7 +1128,7 @@ function SubTypeManagement({ t }) {
             onClick={handleSubmit}
             variant="contained"
             disabled={loading}
-            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
           >
             {loading ? <CircularProgress size={20} /> : t("save")}
           </Button>

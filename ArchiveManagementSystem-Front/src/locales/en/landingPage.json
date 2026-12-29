@@ -14,14 +14,14 @@
 
   "noManagementAssigned": "You are not assigned to any management. Please contact your administrator.",
 
-  "documentDistribution": "Document Distribution",
+  "documentDistribution": "Number of Documents by Section",
   "total": "Total",
 
   "sender": "Sender",
   "recipient": "Recipient",
   "file": "File",
 
-  "documentsByMonth": "Documents by Month",
+  "documentsByMonth": "Registered Documents by Section",
 
   "months": [
     "Jan",
@@ -37,7 +37,7 @@
     "Nov",
     "Dec"
   ],
-  "chartDateFilter": "Date Filter for Chart",
+  "chartDateFilter": "Graph Date Filter",
   "startDate": "Start Date",
   "endDate": "End Date",
   "filter": "Filter",
@@ -47,11 +47,11 @@
   "noData": "No data available",
 
   "dashboardKeys": {
-    "totalArchive": "Total Archive",
-    "totalHifziya": "Total Hifziya",
-    "totalMakhzan": "Total Makhzan",
-    "totalIncoming": "Total Incoming",
-    "totalOutgoing": "Total Outgoing",
+    "totalArchive": "Total Archive Documents",
+    "totalHifziya": "Total Hifziya Documents",
+    "totalMakhzan": "Total Makhzan Documents",
+    "totalIncoming": "Total Incoming Documents",
+    "totalOutgoing": "Total Outgoing Documents",
     "totalNasharat": "Total Nasharat",
     "archive": "Archive",
     "hifziya": "Hifziya",
@@ -62,7 +62,7 @@
     "sawanih": "Sawanih",
     "hazari": "Attendance",
     "waradaSadera": "Incoming/Outgoing",
-    "minotMakatib": "Letter Minutes",
+    "minotMakatib": "Minutes and Letters",
     "shuraAali": "Supreme Council Resolutions",
     "receipts": "Receipts",
     "annualReports": "Annual Reports",

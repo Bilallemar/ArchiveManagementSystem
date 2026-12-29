@@ -114,7 +114,7 @@ export default function AddMakzanSubmissionReport() {
         setDistricts(res.data || []);
       } catch (error) {
         console.error("Error loading districts:", error);
-        toast.error("Failed to load districts");
+        toast.error(texts.districtsLoadError);
       } finally {
         setIsLoadingDistricts(false);
       }
@@ -139,7 +139,7 @@ export default function AddMakzanSubmissionReport() {
       setDetectedFiles(response.data || []);
 
       if (response.data.length === 0) {
-        toast.info(texts.noFilesFound);
+        toast(texts.noFilesFound);
       } else {
         toast.success(`${response.data.length} ${texts.filesDetected}`);
       }
@@ -230,7 +230,7 @@ export default function AddMakzanSubmissionReport() {
     setIsSubmitting(true);
 
     if (!formData.provinceId) {
-      toast.error("Province is required");
+      toast.error(texts.provinceRequired);
       setIsSubmitting(false);
       return;
     }
@@ -427,7 +427,7 @@ export default function AddMakzanSubmissionReport() {
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {texts.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Stack
                         spacing={0.5}
@@ -787,7 +787,7 @@ export default function AddMakzanSubmissionReport() {
                         }
                         sx={{
                           bgcolor: "#2196F3",
-                          "&:hover": { bgcolor: "#1d252e" },
+                          "&:hover": { bgcolor: "surface.buttonHover" },
                         }}
                       >
                         {isSubmitting ? texts.saving : texts.save}

@@ -30,7 +30,34 @@ const getAuditLogsTexts = (t) => ({
   // Buttons & Actions
   button: {
     view: t("button.view"),
+    history: t("button.history"),
   },
+
+  columns: {
+    time: t("columns.time"),
+    user: t("columns.user"),
+    action: t("columns.action"),
+    section: t("columns.section"),
+    record: t("columns.record"),
+    details: t("columns.details"),
+  },
+
+  filters: {
+    title: t("filters.title"),
+    search: t("filters.search"),
+    all: t("filters.all"),
+    from: t("filters.from"),
+    to: t("filters.to"),
+    clear: t("filters.clear"),
+    refresh: t("filters.refresh"),
+    invalidRange: t("filters.invalidRange"),
+  },
+
+  // A value without a translation is shown as it is stored
+  actionName: (action) => t(`actionNames.${action}`, action || "—"),
+  tableName: (table) => t(`tableNames.${table}`, table || "—"),
+  historyTitle: (opts) => t("historyTitle", opts),
+  back: t("back"),
 
   // States & Messages
   unknown: t("unknown"),

@@ -51,4 +51,17 @@ export const getUserManagementTexts = (t) => ({
   passwordChanged: t("passwordChanged"),
   errorGeneric: t("errorGeneric"),
   none: t("none"),
+
+  // admin role
+  confirmRemoveAdmin: t("confirmRemoveAdmin"),
+  confirmMakeAdmin: t("confirmMakeAdmin"),
+  roleChanged: t("roleChanged"),
+  removeAdmin: t("removeAdmin"),
+  makeAdmin: t("makeAdmin"),
+  ownAccount: t("ownAccount"),
+
+  // two-step verification
+  reset2FA: t("reset2FA"),
+  confirmReset2FA: t("confirmReset2FA"),
+  reset2FADone: t("reset2FADone"),
 });

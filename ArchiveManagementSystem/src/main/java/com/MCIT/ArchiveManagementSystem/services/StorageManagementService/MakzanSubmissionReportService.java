@@ -135,7 +135,7 @@ public class MakzanSubmissionReportService {
                         Integer id,
                         MakzanSubmissionReport reportDetails,
                         MultipartFile[] fileURL,
-                        List<String> scannerFileNames) { // ✅ add parameter
+                        List<String> scannerFileNames, List<Long> removedFileIds) { // ✅ add parameter
 
                 MakzanSubmissionReport existing = makzanSubmissionReportRepository.findById(id)
                                 .orElseThrow(() -> new RuntimeException("Not found: " + id));
@@ -153,15 +153,8 @@ public class MakzanSubmissionReportService {
                 boolean hasScannerFiles = (scannerFileNames != null && !scannerFileNames.isEmpty());
 
                 // ── Delete old files only if new ones are coming ──────
-                if (hasNewFiles || hasScannerFiles) {
-                        if (existing.getFiles() != null && !existing.getFiles().isEmpty()) {
-                                for (FileEntity old : existing.getFiles()) {
-                                        fileService.deleteFile(old.getFilePath());
-                                }
-                                existing.getFiles().clear();
-                                makzanSubmissionReportRepository.saveAndFlush(existing);
-                        }
-                }
+                // Old files stay; only the ones the user removed are deleted
+                fileService.removeFiles(existing.getFiles(), removedFileIds);
 
                 // ── Manual files ──────────────────────────────────────
                 if (hasNewFiles) {

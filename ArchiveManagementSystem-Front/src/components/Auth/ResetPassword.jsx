@@ -6,8 +6,12 @@ import { Divider } from "@mui/material";
 import InputField from "../InputField/InputField";
 import toast from "react-hot-toast";
 import Buttons from "../../utils/Buttons";
+import { useTranslation } from "react-i18next";
+import getSystemTexts from "../../helpers/getSystemTexts";
 
 const ResetPassword = () => {
+  const { t } = useTranslation("system");
+  const texts = getSystemTexts(t);
   const {
     register,
     handleSubmit,
@@ -39,10 +43,12 @@ const ResetPassword = () => {
           "Content-Type": "application/x-www-form-urlencoded",
         },
       });
-      toast.success("Password reset successful! You can now log in.");
+      toast.success(texts.resetPassword.success);
       reset();
     } catch (error) {
-      toast.error("Error resetting password. Please try again.");
+      toast.error(
+        error?.response?.data?.message || texts.resetPassword.error,
+      );
     } finally {
       setLoading(false);
     }
@@ -56,22 +62,22 @@ const ResetPassword = () => {
       >
         <div>
           <h1 className="font-montserrat text-center font-bold text-2xl">
-            Update Your Password
+            {texts.resetPassword.title}
           </h1>
           <p className="text-slate-600 text-center">
-            Enter your new Password to Update it
+            {texts.resetPassword.description}
           </p>
         </div>
         <Divider className="font-semibold pb-4"></Divider>
 
         <div className="flex flex-col gap-2 mt-4">
           <InputField
-            label="Password"
+            label={texts.resetPassword.label}
             required
             id="password"
             type="password"
-            message="*Password is required"
-            placeholder="enter your Password"
+            message={texts.resetPassword.required}
+            placeholder={texts.resetPassword.description}
             register={register}
             errors={errors}
             min={6}
@@ -83,11 +89,11 @@ const ResetPassword = () => {
           className="bg-customRed font-semibold text-white w-full py-2 hover:text-slate-400 transition-colors duration-100 rounded-sm my-3"
           type="text"
         >
-          {loading ? <span>Loading...</span> : "Submit"}
+          {loading ? <span>{texts.loading}</span> : texts.resetPassword.submit}
         </Buttons>
         <p className=" text-sm text-slate-700 ">
           <Link className=" underline hover:text-black" to="/login">
-            Back To Login
+            {texts.resetPassword.backToLogin}
           </Link>
         </p>
       </form>

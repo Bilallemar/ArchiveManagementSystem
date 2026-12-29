@@ -62,6 +62,7 @@ export default function EditReceiptDialog({
 
   const [orgs, setOrgs] = useState([]);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
 
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
@@ -110,6 +111,18 @@ export default function EditReceiptDialog({
           description: receipt.description || "",
           newFiles: [],
         });
+        setExistingFiles(receipt.files || []);
+        setRemovedFileIds([]);
+        setScannerFiles([]);
+
+        // Clear the cabinet of the record that was open before
+        setSelectedCabinet("");
+        setSelectedFloor("");
+        setSelectedShelf("");
+        setSelectedFile("");
+        setFloors([]);
+        setShelves([]);
+        setCabinetFiles([]);
 
         if (receipt.cabinetFile) {
           const cf = receipt.cabinetFile;
@@ -208,7 +221,7 @@ export default function EditReceiptDialog({
       const response = await api.get("/scanner-folder/files");
       setDetectedFiles(response.data || []);
       if (response.data.length === 0) {
-        toast.info(texts.noFilesFound || "هیڅ فایل ونه موندل شو");
+        toast(texts.noFilesFound || "هیڅ فایل ونه موندل شو");
       } else {
         toast.success(
           `${response.data.length} ${texts.filesDetected || "فایلونه وموندل شول"}`,
@@ -231,7 +244,7 @@ export default function EditReceiptDialog({
     setScannerFiles(detectedFiles.map((f) => f.name));
     setDetectedFiles([]);
     toast.success(
-      `${detectedFiles.length} ${texst.loadSuccess || "فایلونه چمتو دي"}`,
+      `${detectedFiles.length} ${texts.loadSuccess || "فایلونه چمتو دي"}`,
     );
   };
 
@@ -252,10 +265,8 @@ export default function EditReceiptDialog({
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
-    toast.success(
-      texts.fileRemovedLocally ||
-        "فایل له لیست لرې شو (له سرور نه نه دی حذف شوی)",
-    );
+    setRemovedFileIds((prev) => [...prev, fileId]);
+    toast.success(texts.fileRemovedOnSave);
   };
 
   // ─── Submit ─────────────────────────────────────────────────────────────────
@@ -288,6 +299,7 @@ export default function EditReceiptDialog({
         formDataToSend.append("fileURL", file);
       });
       formDataToSend.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => formDataToSend.append("removedFiles", id));
       await updateReceipt(receipt.id, formDataToSend);
       toast.success(texts.updateSuccess || "معلومات په بریالیتوب سره تازه شول");
       onSuccess?.();
@@ -295,8 +307,7 @@ export default function EditReceiptDialog({
     } catch (error) {
       const errorMsg =
         error.response?.data?.message ||
-        error.message ||
-        "د تازه کولو پر مهال ستونزه رامنځته شوه";
+        texts.updateError;
       toast.error(errorMsg);
       console.error(error);
     } finally {
@@ -451,7 +462,6 @@ export default function EditReceiptDialog({
                           <Chip
                             key={file.id}
                             label={
-                              file.filePath?.split("/").pop() ||
                               file.fileName ||
                               file.name ||
                               "file"
@@ -473,7 +483,7 @@ export default function EditReceiptDialog({
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {texts.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Stack
                         spacing={0.5}

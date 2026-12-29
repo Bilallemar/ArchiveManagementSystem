@@ -82,5 +82,22 @@
   "shelfs": "Shelfs",
   "floors": "Floors",
    "rowsPerPage": "Rows per page",
-  "of": "Of"
+  "of": "Of",
+  "fileRemovedOnSave": "The file will be deleted when you save",
+  "scannerFiles": "Scanner files",
+  "districtsLoadError": "Could not load the districts",
+  "loadSuccess": "Files are ready",
+  "provinceRequired": "Province is required",
+  "existingFiles": "Existing files",
+  "loadingText": "Loading...",
+  "noFilesAttached": "No files attached",
+  "deleteDialogContent": "Are you sure you want to delete this report?",
+  "deleteDialogTitle": "Delete report",
+  "attachedFiles": "Attached files",
+  "noAttachedFiles": "There are no attached files",
+  "openFile": "Open or download the file",
+  "unknown": "Unknown",
+  "viewTitle": "Report details",
+  "cabinets": "Cabinets",
+  "shelves": "Shelves"
 }

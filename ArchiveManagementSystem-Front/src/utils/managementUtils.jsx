@@ -22,8 +22,21 @@ export const getManagementNameById = (id) => {
     2: i18n.t("managementUtils:managementNames.hifziya"),
     3: i18n.t("managementUtils:managementNames.makhzan"),
   };
-  return names[id] || "No Management";
+  return names[id] || i18n.t("managementUtils:noManagement");
 };
+
+// Names come from the database in English ("Archive", "ROLE_USER").
+// A name without a translation is shown as it is.
+const translateName = (group, name) => {
+  const key = `managementUtils:${group}.${name?.toLowerCase()}`;
+  return name && i18n.exists(key) ? i18n.t(key) : name || "";
+};
+
+export const translateManagementName = (name) =>
+  translateName("managementNames", name);
+
+export const translateRoleName = (role) =>
+  translateName("roleNames", (role?.name || role)?.replace("ROLE_", ""));
 
 // =========================
 // LOCAL STORAGE HELPERS
@@ -67,9 +80,8 @@ export const getManagementId = () => {
 export const getManagementName = () => {
   const management = getUserManagement();
   return (
-    management?.managementName ||
-    getManagementNameById(management?.managementId) ||
-    "No Management"
+    translateManagementName(management?.managementName) ||
+    getManagementNameById(management?.managementId)
   );
 };
 

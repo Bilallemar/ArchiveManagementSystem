@@ -19,7 +19,8 @@
         "saveButton": "Save",
         "editButton": "Click To Edit Password",
         "cancelButton": "Cancel",
-        "updateSuccess": "password update success"
+        "updateSuccess": "password update success",
+        "updateError": "The password could not be updated"
       }
     },
     "adminActions": {
@@ -46,7 +47,8 @@
         "credentialsExpire": {
           "label": "Credentials Expired",
           "successMessage": "Update Account Credentials Expired status Successful"
-        }
+        },
+        "updateError": "The status could not be updated"
       }
     },
     "loading": "Please wait...",

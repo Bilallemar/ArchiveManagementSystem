@@ -189,9 +189,9 @@ export default function LocationManagement() {
           sx={{
             bgcolor: tab === "provinces" ? "primary" : "transparent",
             borderColor: "primary",
-            color: tab === "provinces" ? "white" : "primary",
+            color: tab === "provinces" ? "primary.contrastText" : "primary",
             "&:hover": {
-              bgcolor: tab === "provinces" ? "#1d252e" : "rgba(0,0,0,0.05)",
+              bgcolor: tab === "provinces" ? "surface.buttonHover" : "action.hover",
               borderColor: "primary",
             },
           }}
@@ -207,9 +207,9 @@ export default function LocationManagement() {
           sx={{
             bgcolor: tab === "districts" ? "primary" : "transparent",
             borderColor: "primary",
-            color: tab === "districts" ? "white" : "primary",
+            color: tab === "districts" ? "primary.contrastText" : "primary",
             "&:hover": {
-              bgcolor: tab === "districts" ? "#1d252e" : "rgba(0,0,0,0.05)",
+              bgcolor: tab === "districts" ? "surface.buttonHover" : "action.hover",
               borderColor: "primary",
             },
           }}
@@ -240,7 +240,7 @@ export default function LocationManagement() {
               variant="contained"
               startIcon={<Add />}
               onClick={() => openModal("province", "add")}
-              sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+              sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
             >
               {texts.newProvince}
             </Button>
@@ -322,7 +322,7 @@ export default function LocationManagement() {
                   variant="contained"
                   startIcon={<Add />}
                   onClick={() => openModal("district", "add")}
-                  sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+                  sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
                 >
                   {texts.newDistrict}
                 </Button>
@@ -412,7 +412,7 @@ export default function LocationManagement() {
             variant="contained"
             onClick={handleSave}
             disabled={saving}
-            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "#1d252e" } }}
+            sx={{ bgcolor: "primary", "&:hover": { bgcolor: "surface.buttonHover" } }}
           >
             {saving ? <CircularProgress size={18} /> : texts.save}
           </Button>

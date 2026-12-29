@@ -42,7 +42,7 @@ const PageBreadcrumbs = () => {
   };
 
   return (
-    <Box sx={{ marginBottom: "16px" }}>
+    <Box>
       <Breadcrumbs
         aria-label="breadcrumb"
         separator="•"

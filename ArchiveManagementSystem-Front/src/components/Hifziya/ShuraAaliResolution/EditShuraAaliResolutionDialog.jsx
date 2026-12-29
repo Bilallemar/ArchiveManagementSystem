@@ -312,8 +312,8 @@ export default function EditShuraAaliResolutionDialog({
                   name="resolutionType"
                   label={
                     formData.direction === "MOSAWABA"
-                      ? "نوع مصوبه"
-                      : "نوع یاداشت"
+                      ? texts.mosawabaType
+                      : texts.yaddashtType
                   }
                   value={formData.resolutionType}
                   onChange={handleInputChange}
@@ -354,7 +354,7 @@ export default function EditShuraAaliResolutionDialog({
               <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
-                  label={(texts.approvalYear || "د تصویب کال") + " (هجری)"}
+                  label={`${texts.approvalYear} (${texts.hijriYear})`}
                   name="approvalYear"
                   type="number"
                   value={formData.approvalYear}

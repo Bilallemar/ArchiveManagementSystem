@@ -48,12 +48,12 @@ public class HifziyaNarrativeReportGenerator {
     sections.add(buildSection(
         tr(lang, "ج: انداج", "ج: اندراج"),
         data.getTotalIndraj(), data.getIndrajByOrg(),
-        tr(lang, "هېڅ د انداج سند ثبت شوی نه دی.", "هیچ سند اندراج ثبت نشده است."), lang));
+        tr(lang, "هېڅ د اندراج سند ثبت شوی نه دی.", "هیچ سند اندراج ثبت نشده است."), lang));
     sections.add(buildWaradaSaderaSection(data, lang));
     sections.add(buildSection(
-        tr(lang, "ه: منت مکاتیب", "ه: منت مکاتیب"),
+        tr(lang, "ه: مینوټونه او مکاتیب", "ه: مینوت‌ها و مکاتیب"),
         data.getTotalMinotMakatib(), data.getMinotMakatibByOrg(),
-        tr(lang, "هېڅ د منت مکاتیبو سند ثبت شوی نه دی.", "هیچ سند منت مکاتیب ثبت نشده است."), lang));
+        tr(lang, "هېڅ مینوټ یا مکتوب ثبت شوی نه دی.", "هیچ مینوت یا مکتوب ثبت نشده است."), lang));
     sections.add(buildShuraSection(data, lang));
 
     String conclusion = String.format(

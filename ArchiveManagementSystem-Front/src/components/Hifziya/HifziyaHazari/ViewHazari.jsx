@@ -39,7 +39,7 @@ export default function ViewHazari({ open, onClose, report }) {
 
   const formatYear = (year) => {
     if (!year) return "—";
-    return `${year} هـ.ق`; // Hijri Qamari year — no conversion needed, already Hijri
+    return `${year} ${texts.hijriShort}`; // Hijri Qamari year — no conversion needed, already Hijri
   };
 
   return (
@@ -62,11 +62,11 @@ export default function ViewHazari({ open, onClose, report }) {
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           <Typography variant="h5" fontWeight="bold">
-            {isIndraj ? "د اندراج تفصیلات" : "د حاضري تفصیلات"}
+            {isIndraj ? texts.indrajDetails : texts.hazariDetails}
           </Typography>
 
           <Chip
-            label={isIndraj ? "اندراج" : "حاضري"}
+            label={isIndraj ? texts.indraj : texts.hazari}
             size="small"
             color={isIndraj ? "info" : "success"}
             variant="outlined"
@@ -155,10 +155,10 @@ export default function ViewHazari({ open, onClose, report }) {
             >
               {texts.description || "ملاحظات / توضیحات"}
             </Typography>
-            <Card variant="outlined" sx={{ bgcolor: "grey.50" }}>
+            <Card variant="outlined" sx={{ bgcolor: "surface.soft" }}>
               <CardContent sx={{ whiteSpace: "pre-wrap", py: 2 }}>
                 <Typography variant="body1">
-                  {report.description || "هیڅ ملاحظات ثبت شوي نه دي"}
+                  {report.description || texts.noRemarks}
                 </Typography>
               </CardContent>
             </Card>
@@ -284,13 +284,13 @@ export default function ViewHazari({ open, onClose, report }) {
                         <AttachFileIcon color="primary" />
                         <Box>
                           <Typography variant="body2" fontWeight={500}>
-                            {file.fileName || `فایل ${index + 1}`}
+                            {file.fileName || `${texts.file} ${index + 1}`}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
-                            {file.fileType || "نامعلوم"} •{" "}
+                            {file.fileType || texts.unknown} •{" "}
                             {file.fileSize
                               ? `${(file.fileSize / 1024).toFixed(1)} KB`
-                              : "نامعلوم"}
+                              : texts.unknown}
                           </Typography>
                         </Box>
                       </Box>
@@ -299,7 +299,7 @@ export default function ViewHazari({ open, onClose, report }) {
                         color="primary"
                         size="small"
                         onClick={() => handleViewFile(file.filePath)}
-                        title="فایل خلاص کړئ / ډاونلوډ کړئ"
+                        title={texts.openFile}
                       >
                         <VisibilityIcon fontSize="small" />
                       </IconButton>
@@ -313,7 +313,7 @@ export default function ViewHazari({ open, onClose, report }) {
                 icon={<FolderOffIcon />}
                 sx={{ bgcolor: "info.lighter" }}
               >
-                هیڅ ضمیمه شوی سند نشته
+                {texts.noAttachedFiles}
               </Alert>
             )}
           </Grid>

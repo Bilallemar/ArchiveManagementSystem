@@ -122,12 +122,12 @@ export default function EditArchiveDialog({
       return;
     }
     if (!formData.senderOrgId) {
-      toast.error("Sender is required");
+      toast.error(text.senderRequired);
       setIsSubmitting(false);
       return;
     }
     if (!formData.receiverOrgId) {
-      toast.error("Receiver is required");
+      toast.error(text.receiverRequired);
       setIsSubmitting(false);
       return;
     }

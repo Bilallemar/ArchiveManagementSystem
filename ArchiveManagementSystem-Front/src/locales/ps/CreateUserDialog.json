@@ -1,9 +1,9 @@
 {
   "createUser": "نوی کارن جوړول",
-  "username": "نوم کارن",
+  "username": "کارن نوم",
   "email": "برېښنالیک",
   "password": "پټنوم",
-  "role": "رول",
+  "role": "نقش",
   "cancel": "لغوه",
   "create": "جوړول",
   "profileImage": "د پروفایل انځور (اختیاري)",
@@ -12,5 +12,6 @@
   "error": "ستونزه رامنځته شوه",
   "usernamePlaceholder": "د کارن نوم ولیکئ",
   "emailPlaceholder": "خپل ایمیل داخل کړئ",
-  "passwordPlaceholder": "پټنوم داخل کړئ"
+  "passwordPlaceholder": "پټنوم داخل کړئ",
+  "passwordMinLength": "پټنوم باید لږ تر لږه ۸ توري ولري"
 }

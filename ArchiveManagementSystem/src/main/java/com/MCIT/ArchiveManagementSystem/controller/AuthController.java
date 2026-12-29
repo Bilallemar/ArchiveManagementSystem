@@ -107,7 +107,7 @@ public class AuthController {
         } catch (AuthenticationException exception) {
             loginAttempts.loginFailed(attemptKey);
             Map<String, Object> map = new HashMap<>();
-            map.put("message", "Bad credentials");
+            map.put("message", "BAD_CREDENTIALS");
             map.put("status", false);
             return new ResponseEntity<Object>(map, HttpStatus.NOT_FOUND);
         }
@@ -122,7 +122,7 @@ public class AuthController {
                 .orElseThrow(() -> new RuntimeException("User not found"));
         if (!user.isEnabled()) {
             Map<String, Object> map = new HashMap<>();
-            map.put("message", "ستاسو حساب غیر فعال شوی دی. د مدیر سره اړیکه ونیسئ");
+            map.put("message", "ACCOUNT_DISABLED");
             map.put("status", false);
             return new ResponseEntity<Object>(map, HttpStatus.FORBIDDEN);
         }
@@ -148,7 +148,7 @@ public class AuthController {
 
     private ResponseEntity<?> tooManyAttempts() {
         return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
-                .body(new MessageResponse("ډېرې ناسمې هڅې وشوې. ۱۵ دقیقې وروسته بیا هڅه وکړئ"));
+                .body(new MessageResponse("TOO_MANY_ATTEMPTS"));
     }
 
     private Map<String, Object> buildLoginResponse(UserDetailsImpl userDetails, User user) {
@@ -301,7 +301,7 @@ public class AuthController {
             @RequestParam String newPassword) {
         if (newPassword.length() < 8) {
             return ResponseEntity.badRequest()
-                    .body(new MessageResponse("پاسورډ باید لږ تر لږه ۸ توري ولري"));
+                    .body(new MessageResponse("PASSWORD_TOO_SHORT"));
         }
         try {
             userService.resetPassword(token, newPassword);
@@ -312,33 +312,57 @@ public class AuthController {
         }
     }
 
+    // Step 1: create a new secret. 2FA is not active until verify-2fa succeeds.
     @PostMapping("/enable-2fa")
-    public ResponseEntity<String> enable2FA() {
-        Long userId = authUtil.loggedInUserId();
-        GoogleAuthenticatorKey secret = userService.generate2FASecret(userId);
-        String qrCodeUrl = totpService.getQrCodeUrl(secret,
-                userService.getUserById(userId).getUserName());
-        return ResponseEntity.ok(qrCodeUrl);
-    }
-
-    @PostMapping("/disable-2fa")
-    public ResponseEntity<String> disable2FA() {
-        Long userId = authUtil.loggedInUserId();
-        userService.disable2FA(userId);
-        return ResponseEntity.ok("2FA disabled");
-    }
-
-    @PostMapping("/verify-2fa")
-    public ResponseEntity<String> verify2FA(@RequestParam int code) {
-        Long userId = authUtil.loggedInUserId();
-        boolean isValid = userService.validate2FACode(userId, code);
-        if (isValid) {
-            userService.enable2FA(userId);
-            return ResponseEntity.ok("2FA Verified");
-        } else {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body("Invalid 2FA Code");
+    public ResponseEntity<?> enable2FA() {
+        User user = authUtil.loggedInUser();
+        if (user.isTwoFactorEnabled()) {
+            return ResponseEntity.badRequest()
+                    .body(new MessageResponse("TWO_FACTOR_ALREADY_ON"));
         }
+        GoogleAuthenticatorKey secret = userService.generate2FASecret(user.getUserId());
+        return ResponseEntity.ok(Map.of(
+                "secret", secret.getKey(),
+                "otpAuthUrl", totpService.getQrCodeUrl(secret, user.getUserName())));
+    }
+
+    // Step 2: the user proves that the phone shows the right code
+    @PostMapping("/verify-2fa")
+    public ResponseEntity<?> verify2FA(@RequestParam int code) {
+        User user = authUtil.loggedInUser();
+        ResponseEntity<?> error = check2FACode(user, code);
+        if (error != null) {
+            return error;
+        }
+        userService.enable2FA(user.getUserId());
+        return ResponseEntity.ok(new MessageResponse("2FA Verified"));
+    }
+
+    // A valid code is needed, so an open computer is not enough to turn 2FA off
+    @PostMapping("/disable-2fa")
+    public ResponseEntity<?> disable2FA(@RequestParam int code) {
+        User user = authUtil.loggedInUser();
+        ResponseEntity<?> error = check2FACode(user, code);
+        if (error != null) {
+            return error;
+        }
+        userService.disable2FA(user.getUserId());
+        return ResponseEntity.ok(new MessageResponse("2FA disabled"));
+    }
+
+    // Returns null when the code is right
+    private ResponseEntity<?> check2FACode(User user, int code) {
+        String attemptKey = "2fa|" + user.getUserId();
+        if (loginAttempts.isBlocked(attemptKey)) {
+            return tooManyAttempts();
+        }
+        if (user.getTwoFactorSecret() == null
+                || !userService.validate2FACode(user.getUserId(), code)) {
+            loginAttempts.loginFailed(attemptKey);
+            return ResponseEntity.badRequest().body(new MessageResponse("INVALID_2FA_CODE"));
+        }
+        loginAttempts.loginSucceeded(attemptKey);
+        return null;
     }
 
     @GetMapping("/user/2fa-status")
@@ -357,7 +381,7 @@ public class AuthController {
             @RequestParam String jwtToken) {
         if (!jwtUtils.validateJwtToken(jwtToken) || !jwtUtils.isTwoFactorToken(jwtToken)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new MessageResponse("Login expired. Please sign in again."));
+                    .body(new MessageResponse("LOGIN_EXPIRED"));
         }
 
         User user = userService.findByUsername(jwtUtils.getUserNameFromJwtToken(jwtToken));
@@ -370,7 +394,7 @@ public class AuthController {
         if (!user.isEnabled() || !userService.validate2FACode(user.getUserId(), code)) {
             loginAttempts.loginFailed(attemptKey);
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new MessageResponse("Invalid 2FA Code"));
+                    .body(new MessageResponse("INVALID_2FA_CODE"));
         }
 
         loginAttempts.loginSucceeded(attemptKey);

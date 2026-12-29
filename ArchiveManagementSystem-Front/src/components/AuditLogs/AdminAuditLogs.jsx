@@ -1,293 +1,299 @@
-import { Visibility } from "@mui/icons-material";
+import ClearIcon from "@mui/icons-material/Clear";
+import RefreshIcon from "@mui/icons-material/Refresh";
+import SearchIcon from "@mui/icons-material/Search";
 import {
-  Alert,
   Box,
   Button,
   Card,
-  Chip,
-  CircularProgress,
-  Paper,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TablePagination,
-  TableRow,
+  CardActionArea,
+  InputAdornment,
+  MenuItem,
+  TextField,
   Typography,
 } from "@mui/material";
-import moment from "moment";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import api from "../../services/api";
-import getAuditLogsTexts from "../../helpers/getAuditLogsTexts"; // ← adjust path
+import { useNavigate, useSearchParams } from "react-router-dom";
+import getAuditLogsTexts from "../../helpers/getAuditLogsTexts";
+import { requestErrorText } from "../../helpers/getApiErrorText";
+import {
+  getAuditFilterOptions,
+  getAuditSummary,
+  searchAuditLogs,
+} from "../../services/AuditLogApi";
+import { convertHijriToGregorian } from "../../utils/hijriDateUtils";
+import HijriDatePicker from "../HijriDatePicker";
+import AuditLogTable from "./AuditLogTable";
 
 const AdminAuditLogs = () => {
   const { t } = useTranslation("adminAuditLogs");
   const texts = getAuditLogsTexts(t);
-
-  const [auditLogs, setAuditLogs] = useState([]);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(10);
-
   const navigate = useNavigate();
 
-  const fetchAuditLogs = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await api.get("/audit");
-      setAuditLogs(response.data || []);
-    } catch (err) {
-      const errorMessage =
-        err?.response?.data?.message || texts.error.fetchFailed;
-      setError(errorMessage);
-      toast.error(texts.error.fetchFailed);
-    } finally {
-      setLoading(false);
-    }
-  };
+  // The filters live in the URL, so they are still there after
+  // opening the history of a record and coming back.
+  const [params, setParams] = useSearchParams();
+  const value = (name) => params.get(name) || "";
+  const page = Number(value("page")) || 0;
+  const rowsPerPage = Number(value("size")) || 10;
+
+  const [searchText, setSearchText] = useState(value("search"));
+  const [logs, setLogs] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [summary, setSummary] = useState({});
+  const [options, setOptions] = useState({ usernames: [], tableNames: [] });
+  const [loading, setLoading] = useState(true);
+  const lastRequest = useRef(0);
+
+  // Changing a filter goes back to the first page
+  const setFilters = useCallback(
+    (changes) =>
+      setParams(
+        (previous) => {
+          const next = new URLSearchParams(previous);
+          next.delete("page");
+          Object.entries(changes).forEach(([name, v]) =>
+            v ? next.set(name, v) : next.delete(name),
+          );
+          return next;
+        },
+        { replace: true },
+      ),
+    [setParams],
+  );
 
   useEffect(() => {
-    fetchAuditLogs();
+    const timer = setTimeout(() => {
+      if (searchText.trim() !== value("search")) {
+        setFilters({ search: searchText.trim() });
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchText]);
+
+  const from = convertHijriToGregorian(value("from"));
+  const to = convertHijriToGregorian(value("to"));
+  const invalidRange = Boolean(from && to && from > to);
+  const query = params.toString();
+
+  const loadLogs = useCallback(async () => {
+    if (invalidRange) return;
+    const request = ++lastRequest.current;
+    const filter = {
+      username: value("username") || undefined,
+      tableName: value("tableName") || undefined,
+      search: value("search") || undefined,
+      from: from || undefined,
+      to: to || undefined,
+    };
+    setLoading(true);
+    try {
+      const [result, counts] = await Promise.all([
+        searchAuditLogs({
+          ...filter,
+          action: value("action") || undefined,
+          page,
+          size: rowsPerPage,
+        }),
+        getAuditSummary(filter),
+      ]);
+      if (request !== lastRequest.current) return; // a newer filter is loading
+      setLogs(result.content || []);
+      setTotal(result.totalElements || 0);
+      setSummary(counts || {});
+    } catch (error) {
+      if (request === lastRequest.current) {
+        toast.error(requestErrorText(error, texts.error.fetchFailed));
+      }
+    } finally {
+      if (request === lastRequest.current) setLoading(false);
+    }
+  }, [query]);
+
+  useEffect(() => {
+    loadLogs();
+  }, [loadLogs]);
+
+  useEffect(() => {
+    getAuditFilterOptions()
+      .then(setOptions)
+      .catch(() => {}); // the list itself reports the error
   }, []);
 
-  const handleChangePage = (event, newPage) => {
-    setPage(newPage);
+  const clearFilters = () => {
+    setSearchText("");
+    setParams(value("size") ? { size: value("size") } : {}, { replace: true });
   };
 
-  const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
+  const hasFilter = [
+    "search",
+    "action",
+    "tableName",
+    "username",
+    "from",
+    "to",
+  ].some((name) => params.has(name));
 
-  const truncateText = (text, maxLength = 50) => {
-    if (!text) return texts.unknown;
-    return text.length > maxLength
-      ? `${text.substring(0, maxLength)}...`
-      : text;
-  };
+  const cards = [
+    { action: "", label: texts.stats.totalLabel, count: summary.TOTAL, color: "primary.main" },
+    { action: "CREATE", label: texts.stats.createLabel, count: summary.CREATE, color: "success.main" },
+    { action: "UPDATE", label: texts.stats.updateLabel, count: summary.UPDATE, color: "info.main" },
+    { action: "DELETE", label: texts.stats.deleteLabel, count: summary.DELETE, color: "error.main" },
+  ];
 
-  const getActionColor = (action) => {
-    const upper = (action || "").toUpperCase();
-    switch (upper) {
-      case "CREATE":
-        return "success";
-      case "UPDATE":
-        return "info";
-      case "DELETE":
-        return "error";
-      default:
-        return "default";
-    }
-  };
-
-  if (error) {
-    return (
-      <Box sx={{ padding: 3 }}>
-        <Alert severity="error">{error}</Alert>
-      </Box>
-    );
-  }
-
-  const createCount = auditLogs.filter((log) => log.action === "CREATE").length;
-  const updateCount = auditLogs.filter((log) => log.action === "UPDATE").length;
-  const deleteCount = auditLogs.filter((log) => log.action === "DELETE").length;
-  const totalCount = auditLogs.length;
-
-  const displayedLogs = auditLogs.slice(
-    page * rowsPerPage,
-    page * rowsPerPage + rowsPerPage,
+  const renderSelect = (name, label, items, getLabel) => (
+    <TextField
+      select
+      fullWidth
+      label={label}
+      value={value(name)}
+      onChange={(e) => setFilters({ [name]: e.target.value })}
+      InputLabelProps={{ shrink: true }}
+      SelectProps={{ displayEmpty: true }}
+    >
+      <MenuItem value="">{texts.filters.all}</MenuItem>
+      {/* keeps a value from the URL valid while the options load */}
+      {[...new Set([...items, value(name)])].filter(Boolean).map((item) => (
+        <MenuItem key={item} value={item}>
+          {getLabel ? getLabel(item) : item}
+        </MenuItem>
+      ))}
+    </TextField>
   );
 
   return (
-    <Box sx={{ padding: 3 }}>
-      <Typography variant="h4" sx={{ mb: 3, fontWeight: 600 }}>
-        {texts.title}
-      </Typography>
-
-      <Alert severity="info" sx={{ mb: 3 }}>
-        {texts.description}
-      </Alert>
-
-      {/* Statistics Cards */}
-      <Box sx={{ mb: 3, display: "flex", gap: 2, flexWrap: "wrap" }}>
-        <Card sx={{ padding: 2, minWidth: 150, boxShadow: 2 }}>
-          <Typography variant="h6" color="success.main">
-            {texts.stats.create}
-          </Typography>
-          <Typography variant="h4">{createCount}</Typography>
-          <Typography variant="caption" color="text.secondary">
-            {texts.stats.createLabel}
-          </Typography>
-        </Card>
-
-        <Card sx={{ padding: 2, minWidth: 150, boxShadow: 2 }}>
-          <Typography variant="h6" color="info.main">
-            {texts.stats.update}
-          </Typography>
-          <Typography variant="h4">{updateCount}</Typography>
-          <Typography variant="caption" color="text.secondary">
-            {texts.stats.updateLabel}
-          </Typography>
-        </Card>
-
-        <Card sx={{ padding: 2, minWidth: 150, boxShadow: 2 }}>
-          <Typography variant="h6" color="error.main">
-            {texts.stats.delete}
-          </Typography>
-          <Typography variant="h4">{deleteCount}</Typography>
-          <Typography variant="caption" color="text.secondary">
-            {texts.stats.deleteLabel}
-          </Typography>
-        </Card>
-
-        <Card
-          sx={{
-            padding: 2,
-            minWidth: 150,
-            boxShadow: 2,
-            bgcolor: "primary.light",
-          }}
+    <Box sx={{ p: 3 }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 2,
+          mb: 3,
+        }}
+      >
+        <Typography variant="h5" fontWeight={700}>
+          {texts.title}
+        </Typography>
+        <Button
+          variant="outlined"
+          startIcon={<RefreshIcon />}
+          onClick={loadLogs}
+          disabled={loading}
         >
-          <Typography variant="h6">{texts.stats.total}</Typography>
-          <Typography variant="h4">{totalCount}</Typography>
-          <Typography variant="caption">{texts.stats.totalLabel}</Typography>
-        </Card>
+          {texts.filters.refresh}
+        </Button>
       </Box>
 
-      {/* Audit Logs Table */}
-      <Card sx={{ boxShadow: 3, borderRadius: 2 }}>
-        {loading ? (
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "400px",
-              flexDirection: "column",
-              gap: 2,
-            }}
-          >
-            <CircularProgress />
-            <Typography variant="body2" color="text.secondary">
-              {texts.loading}
-            </Typography>
-          </Box>
-        ) : (
-          <>
-            <TableContainer component={Paper}>
-              <Table>
-                <TableHead>
-                  <TableRow sx={{ backgroundColor: "#f5f5f5" }}>
-                    <TableCell sx={{ fontWeight: 600 }}>
-                      {texts.table.action}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>
-                      {texts.table.username}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>
-                      {texts.table.tableModel}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>
-                      {texts.table.recordId}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>
-                      {texts.table.content}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>
-                      {texts.table.timestamp}
-                    </TableCell>
-                    <TableCell sx={{ fontWeight: 600, textAlign: "center" }}>
-                      {texts.table.actions}
-                    </TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {displayedLogs.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={7} align="center" sx={{ py: 5 }}>
-                        <Typography variant="body1" color="text.secondary">
-                          {texts.noData}
-                        </Typography>
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    displayedLogs.map((log) => (
-                      <TableRow key={log.id} hover>
-                        <TableCell>
-                          <Chip
-                            label={log.action || texts.unknown}
-                            size="small"
-                            color={getActionColor(log.action)}
-                          />
-                        </TableCell>
-                        <TableCell>{log.username || texts.unknown}</TableCell>
-                        <TableCell>
-                          <Chip
-                            label={log.tableName || texts.unknown}
-                            size="small"
-                            variant="outlined"
-                            color="primary"
-                          />
-                        </TableCell>
-                        <TableCell>{log.recordId || texts.unknown}</TableCell>
-                        <TableCell>
-                          <Typography variant="body2">
-                            {truncateText(log.recordContent)}
-                          </Typography>
-                        </TableCell>
-                        <TableCell>
-                          <Typography
-                            variant="body2"
-                            sx={{ color: "text.secondary" }}
-                          >
-                            {log.timestamp
-                              ? moment(log.timestamp).format(
-                                  "MMM DD, YYYY hh:mm A",
-                                )
-                              : texts.unknown}
-                          </Typography>
-                        </TableCell>
-                        <TableCell align="center">
-                          <Button
-                            variant="contained"
-                            size="small"
-                            startIcon={<Visibility />}
-                            onClick={() =>
-                              navigate(`/admin/audit-logs/${log.recordId}`)
-                            }
-                            disabled={!log.recordId}
-                          >
-                            {texts.button.view}
-                          </Button>
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  )}
-                </TableBody>
-              </Table>
-            </TableContainer>
+      {/* Counts; a click filters by that action */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" },
+          gap: 2,
+          mb: 3,
+        }}
+      >
+        {cards.map(({ action, label, count, color }) => {
+          const selected = value("action") === action;
+          return (
+            <Card
+              key={action || "ALL"}
+              variant="outlined"
+              sx={{ borderColor: selected ? color : "divider" }}
+            >
+              <CardActionArea
+                sx={{ p: 2 }}
+                aria-pressed={selected}
+                onClick={() => setFilters({ action })}
+              >
+                <Typography variant="body2" color="text.secondary">
+                  {label}
+                </Typography>
+                <Typography variant="h5" fontWeight={700} sx={{ color }}>
+                  {count ?? "—"}
+                </Typography>
+              </CardActionArea>
+            </Card>
+          );
+        })}
+      </Box>
 
-            <TablePagination
-              rowsPerPageOptions={[5, 10, 25, 50]}
-              component="div"
-              count={auditLogs.length}
-              rowsPerPage={rowsPerPage}
-              page={page}
-              onPageChange={handleChangePage}
-              onRowsPerPageChange={handleChangeRowsPerPage}
-              labelRowsPerPage={texts.pagination.rowsPerPage}
-              labelDisplayedRows={({ from, to, count }) =>
-                texts.pagination.displayedRows({ from, to, count })
-              }
-            />
-          </>
-        )}
+      <Card variant="outlined">
+        <Box
+          sx={{
+            p: 2,
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              sm: "1fr 1fr",
+              lg: "repeat(3, 1fr)",
+            },
+            gap: 2,
+          }}
+        >
+          <TextField
+            fullWidth
+            label={texts.filters.search}
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            InputLabelProps={{ shrink: true }}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon />
+                </InputAdornment>
+              ),
+            }}
+          />
+          {renderSelect("username", texts.columns.user, options.usernames)}
+          {renderSelect(
+            "tableName",
+            texts.columns.section,
+            options.tableNames,
+            texts.tableName,
+          )}
+          <HijriDatePicker
+            label={texts.filters.from}
+            value={value("from")}
+            onChange={(date) => setFilters({ from: date })}
+          />
+          <HijriDatePicker
+            label={texts.filters.to}
+            value={value("to")}
+            onChange={(date) => setFilters({ to: date })}
+            error={invalidRange}
+            helperText={invalidRange ? texts.filters.invalidRange : ""}
+          />
+          <Button
+            startIcon={<ClearIcon />}
+            onClick={clearFilters}
+            disabled={!hasFilter && !searchText}
+            sx={{ justifySelf: "start", height: 56 }}
+          >
+            {texts.filters.clear}
+          </Button>
+        </Box>
+
+        <AuditLogTable
+          logs={logs}
+          total={total}
+          page={page}
+          rowsPerPage={rowsPerPage}
+          loading={loading}
+          onPageChange={(newPage) => {
+            const next = new URLSearchParams(params);
+            next.set("page", newPage);
+            setParams(next, { replace: true });
+          }}
+          onRowsPerPageChange={(size) => setFilters({ size: String(size) })}
+          onHistory={(log) =>
+            navigate(
+              `/admin/audit-logs/${log.recordId}?table=${encodeURIComponent(log.tableName)}`,
+            )
+          }
+        />
       </Card>
     </Box>
   );

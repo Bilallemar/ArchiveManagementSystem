@@ -1,7 +1,6 @@
 {
   "title": "Audit Logs",
   "description": "Track all system activities including create, update, and delete operations across all tables.",
-
   "stats": {
     "create": "CREATE",
     "create.label": "New Records",
@@ -12,7 +11,6 @@
     "total": "Total Logs",
     "total.label": "All Activities"
   },
-
   "table": {
     "action": "Action",
     "username": "Username",
@@ -22,21 +20,55 @@
     "timestamp": "Timestamp",
     "actions": "Actions"
   },
-
   "button": {
-    "view": "View"
+    "view": "View",
+    "history": "History of this record"
   },
-
   "unknown": "—",
   "noData": "No audit logs found",
   "loading": "Loading...",
-
   "error": {
     "fetchFailed": "Error fetching audit logs"
   },
-
   "pagination": {
     "rowsPerPage": "Rows per page:",
     "displayedRows": "{{from}}–{{to}} of {{count}}"
+  },
+  "filters": {
+    "title": "Filters",
+    "search": "Search description or record number",
+    "all": "All",
+    "from": "From date",
+    "to": "To date",
+    "clear": "Clear filters",
+    "refresh": "Refresh",
+    "invalidRange": "The start date must be before the end date"
+  },
+  "actionNames": {
+    "CREATE": "Created",
+    "UPDATE": "Updated",
+    "DELETE": "Deleted"
+  },
+  "columns": {
+    "time": "Date and time",
+    "user": "User",
+    "action": "Action",
+    "section": "Section",
+    "record": "Record no.",
+    "details": "Description"
+  },
+  "historyTitle": "Record history: {{section}} — {{recordId}}",
+  "back": "Back",
+  "tableNames": {
+    "archive": "Archive",
+    "nasharat": "Publications",
+    "sawanih": "Personnel files",
+    "hifziya_hazari": "Attendance",
+    "minot_makatib": "Minutes and Letters",
+    "HifziyaWaradaSadera": "Hifziya incoming/outgoing",
+    "MakhzanWaradaSadera": "Makhzan incoming/outgoing",
+    "makzan_receipt": "Makhzan receipts",
+    "makzan_annual_report": "Makhzan annual reports",
+    "makzan_submission_report": "Makhzan submission reports"
   }
 }

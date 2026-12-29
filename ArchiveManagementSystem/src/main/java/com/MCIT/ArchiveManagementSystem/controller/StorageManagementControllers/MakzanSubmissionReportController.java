@@ -122,7 +122,8 @@ public class MakzanSubmissionReportController {
                         @RequestPart("submissionReport") String submissionReportJson,
 
                         @RequestPart(value = "fileURL", required = false) MultipartFile[] fileURL,
-                        @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson
+                        @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson,
+                        @RequestParam(value = "removedFiles", required = false) List<Long> removedFileIds
 
         ) {
 
@@ -151,7 +152,7 @@ public class MakzanSubmissionReportController {
                                                         id,
                                                         report,
                                                         fileURL,
-                                                        scannerFiles);
+                                                        scannerFiles, removedFileIds);
 
                         return ResponseEntity.ok("Updated successfully");
 

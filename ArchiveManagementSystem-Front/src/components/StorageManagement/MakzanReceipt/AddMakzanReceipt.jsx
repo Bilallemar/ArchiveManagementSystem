@@ -26,6 +26,7 @@ import SaveIcon from "@mui/icons-material/Save";
 import ScannerIcon from "@mui/icons-material/Scanner";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
+import { requestErrorText } from "../../../helpers/getApiErrorText";
 import { useNavigate } from "react-router-dom";
 import getMakzanReceiptTexts from "../../../helpers/Storage/MakzanReceipt/MakzanReceiptText";
 import api from "../../../services/api";
@@ -157,7 +158,7 @@ export default function AddMakzanReceipt() {
       setDetectedFiles(response.data);
 
       if (response.data.length === 0) {
-        toast.info(texts.noFilesInScanner);
+        toast(texts.noFilesInScanner);
       } else {
         toast.success(`${response.data.length} ${texts.filesDetected}`);
       }
@@ -245,9 +246,7 @@ export default function AddMakzanReceipt() {
       navigate("/makzan-receipts");
     } catch (error) {
       console.error("Failed to create receipt", error);
-      toast.error(
-        texts.createError + (error.response?.data?.message || error.message),
-      );
+      toast.error(requestErrorText(error, texts.createError));
     } finally {
       setIsSubmitting(false);
     }
@@ -406,7 +405,7 @@ export default function AddMakzanReceipt() {
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {texts.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Stack
                         spacing={0.5}

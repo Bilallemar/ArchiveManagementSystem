@@ -103,7 +103,8 @@ public class SawanihController {
             @PathVariable Integer id,
             @RequestPart("sawanih") String sawanihJson,
             @RequestPart(value = "fileURL", required = false) MultipartFile[] fileURL,
-            @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson) {
+            @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson,
+            @RequestParam(value = "removedFiles", required = false) List<Long> removedFileIds) {
         managementSecurity.validateManagementAccess(HIFZIYA_MANAGEMENT_ID);
 
         try {
@@ -118,7 +119,7 @@ public class SawanihController {
             scannerFiles = mapper.readValue(scannerFilesJson,
                 mapper.getTypeFactory().constructCollectionType(List.class, String.class));
         }
-            Sawanih updatedSawanih = sawanihService.updateSawanih(id, sawanih, fileURL, scannerFiles);
+            Sawanih updatedSawanih = sawanihService.updateSawanih(id, sawanih, fileURL, scannerFiles, removedFileIds);
 
             return ResponseEntity.ok(updatedSawanih);
 

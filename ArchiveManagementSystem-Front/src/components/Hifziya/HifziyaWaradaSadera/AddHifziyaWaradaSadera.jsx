@@ -24,6 +24,7 @@ import {
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
+import { requestErrorText } from "../../../helpers/getApiErrorText";
 import { useLocation, useNavigate } from "react-router-dom";
 import getHifziyaWaradaSaderaTexts from "../../../helpers/hifziya/waradaSadera/waradaSaderaListTexts";
 import api from "../../../services/api";
@@ -220,13 +221,13 @@ export default function AddHifziyaWaradaSadera() {
       return;
     }
     if (!formData.receiverOrg) {
-      toast.error("Receiver organization is required");
+      toast.error(text.receiverOrgRequired);
       setIsSubmitting(false);
       return;
     }
 
     if (!formData.senderOrg) {
-      toast.error("Sender organization is required");
+      toast.error(text.senderOrgRequired);
       setIsSubmitting(false);
       return;
     }
@@ -292,17 +293,7 @@ export default function AddHifziyaWaradaSadera() {
       console.error("❌ Error response:", error.response);
       console.error("❌ Error config:", error.config);
 
-      // Better error message
-      let errorMessage = "Failed to create record";
-      if (error.response) {
-        errorMessage = `HTTP ${error.response.status}: ${error.response.data?.message || error.response.statusText || "Unknown error"}`;
-      } else if (error.request) {
-        errorMessage = "No response from server";
-      } else {
-        errorMessage = error.message;
-      }
-
-      toast.error(errorMessage);
+      toast.error(requestErrorText(error, text.createError));
     } finally {
       setIsSubmitting(false);
     }
@@ -458,7 +449,7 @@ export default function AddHifziyaWaradaSadera() {
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {text.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Box sx={{ maxHeight: 180, overflowY: "auto" }}>
                         <Stack spacing={0.5}>

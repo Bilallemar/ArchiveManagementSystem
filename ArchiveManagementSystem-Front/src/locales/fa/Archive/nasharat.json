@@ -6,7 +6,7 @@
   "viewOutgoing": "نمایش ریکارد صادره",
   "viewIncoming": "نمایش ریکار وارده",
 
-  "recordTypeForDirection": "نوعیت ریکارډ",
+  "recordTypeForDirection": "نوعیت ریکارد",
 
   "type": "نوعیت",
   "incoming": "وارده",
@@ -65,5 +65,15 @@
   "selectOrg": "اداره را انتخاب نمایید",
   "selectDocType": "نوع سند را انتخاب نمایید",
 
-  "required": "این فیلد الزامی می‌باشد"
+  "required": "این فیلد الزامی می‌باشد",
+  "saving": "در حال ذخیره...",
+  "docTypeRequired": "نوع پارسل الزامی است",
+  "senderRequired": "مرسل الزامی است",
+  "receiverRequired": "مرسل الیه الزامی است",
+  "docNoRequired": "شماره مکتوب الزامی است",
+  "saveChanges": "ذخیره تغییرات",
+  "updateSuccess": "معلومات با موفقیت به‌روز شد",
+  "editNasharat": "ویرایش نشرات",
+  "updateFailed": "به‌روزرسانی ناکام شد",
+  "viewNasharat": "جزئیات نشرات"
 }

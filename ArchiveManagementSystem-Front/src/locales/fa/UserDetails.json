@@ -19,7 +19,8 @@
         "saveButton": "ذخیره",
         "editButton": "برای اصلاح رمز عبور کلیک کنید",
         "cancelButton": "لغو",
-        "updateSuccess": "به‌روزرسانی رمز عبور موفق بود"
+        "updateSuccess": "به‌روزرسانی رمز عبور موفق بود",
+        "updateError": "رمز عبور تغییر نکرد"
       }
     },
     "adminActions": {
@@ -46,7 +47,8 @@
         "credentialsExpire": {
           "label": "اعتبارنامه منقضی شده",
           "successMessage": "به‌روزرسانی وضعیت اعتبارنامه موفق بود"
-        }
+        },
+        "updateError": "وضعیت به‌روز نشد"
       }
     },
     "loading": "لطفاً صبر کنید...",

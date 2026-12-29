@@ -1,4 +1,6 @@
 const getHifziyaWaradaSaderaTexts = (t) => ({
+  fileRemovedOnSave: t("fileRemovedOnSave"),
+  scannerFiles: t("scannerFiles"),
   // Page
   title: t("page.title"),
   newRecord: t("page.newRecord"),
@@ -126,6 +128,29 @@ const getHifziyaWaradaSaderaTexts = (t) => ({
   shelves: t("shelves"),
   file: t("file"),
   files: t("files"),
+  filesDetected: t("filesDetected"),
+  missingFields: t("missingFields"),
+  noFilesInScanner: t("noFilesInScanner"),
+  receiverOrgRequired: t("receiverOrgRequired"),
+  recordCreatedSuccessfully: t("recordCreatedSuccessfully"),
+  senderOrgRequired: t("senderOrgRequired"),
+  addNewFiles: t("addNewFiles"),
+  incoming: t("incoming"),
+  newFilesAdded: t("newFilesAdded"),
+  noFilesAttached: t("noFilesAttached"),
+  outgoing: t("outgoing"),
+  saveChanges: t("saveChanges"),
+  scannerStatus: t("scannerStatus"),
+  actions: t("table.headers.actions"),
+  deleteRecord: t("deleteRecord"),
+  direction: t("table.headers.direction"),
+  noAttachedFiles: t("noAttachedFiles"),
+  openFile: t("openFile"),
+  receiverOrganization: t("receiverOrganization"),
+  senderOrganization: t("senderOrganization"),
+  unknown: t("unknown"),
+  viewFiles: t("viewFiles"),
+  createError: t("createError"),
 });
 
 export default getHifziyaWaradaSaderaTexts;

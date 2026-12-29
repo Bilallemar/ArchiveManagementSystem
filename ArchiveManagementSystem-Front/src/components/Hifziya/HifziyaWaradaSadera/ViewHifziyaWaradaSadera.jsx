@@ -36,7 +36,7 @@ export default function ViewHifziyaWaradaSadera({ open, onClose, report }) {
   const direction = report.direction || "INCOMING";
 
   const formatDate = (dateString) => {
-    if (!dateString) return "N/A";
+    if (!dateString) return "—";
     try {
       return new Date(dateString).toLocaleDateString("fa-AF", {
         year: "numeric",
@@ -49,7 +49,7 @@ export default function ViewHifziyaWaradaSadera({ open, onClose, report }) {
   };
 
   const formatFileSize = (bytes) => {
-    if (!bytes) return "نامعلوم";
+    if (!bytes) return text.unknown;
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
@@ -92,10 +92,10 @@ export default function ViewHifziyaWaradaSadera({ open, onClose, report }) {
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           <Typography variant="h5" fontWeight="bold">
-            {pageTitle || "د لاسوند تفصیلات"}
+            {pageTitle}
           </Typography>
           <Chip
-            label={direction === "INCOMING" ? "وارده" : "صادره"}
+            label={direction === "INCOMING" ? text.incoming : text.outgoing}
             size="medium"
             sx={{
               fontWeight: 600,
@@ -353,10 +353,10 @@ export default function ViewHifziyaWaradaSadera({ open, onClose, report }) {
                         <AttachFileIcon color="primary" />
                         <Box>
                           <Typography variant="body2" fontWeight={500}>
-                            {file.fileName || `فایل ${index + 1}`}
+                            {file.fileName || `${text.file} ${index + 1}`}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
-                            {file.fileType || "نامعلوم"} •{" "}
+                            {file.fileType || text.unknown} •{" "}
                             {formatFileSize(file.fileSize)}
                           </Typography>
                         </Box>
@@ -368,7 +368,7 @@ export default function ViewHifziyaWaradaSadera({ open, onClose, report }) {
                         onClick={() =>
                           handleViewFile(file.filePath, file.fileName)
                         }
-                        title="فایل خلاص کړئ / ډاونلوډ کړئ"
+                        title={text.openFile}
                       >
                         <VisibilityIcon fontSize="small" />
                       </IconButton>
@@ -386,7 +386,7 @@ export default function ViewHifziyaWaradaSadera({ open, onClose, report }) {
                   borderColor: "info.main",
                 }}
               >
-                هیڅ ضمیمه شوی سند نشته
+                {text.noAttachedFiles}
               </Alert>
             )}
           </Grid>

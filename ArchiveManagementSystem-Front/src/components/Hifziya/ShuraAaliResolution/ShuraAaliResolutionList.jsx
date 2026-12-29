@@ -203,6 +203,8 @@ export default function ShuraAaliResolutionList() {
           gap: 2,
         }}
       >
+        <PageBreadcrumbs />
+
         <Box sx={{ display: "flex", gap: 2 }}>
           <Button
             variant="contained"
@@ -223,13 +225,6 @@ export default function ShuraAaliResolutionList() {
           >
             {texts.newYadasht}
           </Button>
-        </Box>
-
-        <Box>
-          {/* <Typography variant="h5" fontWeight="bold">
-            {texts.shuraAaliResolutions}
-          </Typography> */}
-          <PageBreadcrumbs />
         </Box>
       </Box>
       <Paper elevation={2} sx={{ mb: 3 }}>
@@ -277,7 +272,7 @@ export default function ShuraAaliResolutionList() {
                     sx={{
                       minWidth: col.minWidth,
                       fontWeight: "bold",
-                      bgcolor: "#f5f7fa",
+                      bgcolor: "surface.header",
                     }}
                   >
                     {col.label}
@@ -296,7 +291,7 @@ export default function ShuraAaliResolutionList() {
                       wordBreak: "break-word",
                     }}
                   >
-                    {row.subject || "N/A"}
+                    {row.subject || "—"}
                   </TableCell>
 
                   <TableCell
@@ -307,7 +302,7 @@ export default function ShuraAaliResolutionList() {
                       wordBreak: "break-word",
                     }}
                   >
-                    {row.title || "N/A"}
+                    {row.title || "—"}
                   </TableCell>
 
                   <TableCell align="center">
@@ -332,7 +327,7 @@ export default function ShuraAaliResolutionList() {
                         color: "white",
                       }}
                     >
-                      {row.direction === "MOSAWABA" ? "مصوبه" : "یاداشت"}{" "}
+                      {row.direction === "MOSAWABA" ? texts.mosawabaShort : texts.yaddashtShort}{" "}
                       {/* ✅ direction */}
                     </Box>
                   </TableCell>

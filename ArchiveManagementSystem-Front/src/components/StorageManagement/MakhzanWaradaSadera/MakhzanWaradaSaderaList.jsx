@@ -134,7 +134,7 @@ export default function MakhzanWaradaSaderaList() {
       setSelectedRecord(response.data); // ← replace summary with full entity
       setOpenViewDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(text.loadError);
     }
     handleClose();
   };
@@ -159,7 +159,7 @@ export default function MakhzanWaradaSaderaList() {
       setSelectedRecord(response.data); // ← replace DTO with full entity
       setOpenEditDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(text.loadError);
     }
     handleClose();
   };
@@ -243,6 +243,8 @@ export default function MakhzanWaradaSaderaList() {
             gap: 2,
           }}
         >
+          <PageBreadcrumbs />
+
           <Box sx={{ display: "flex", gap: 2 }}>
             <Button
               variant="contained"
@@ -262,20 +264,6 @@ export default function MakhzanWaradaSaderaList() {
             >
               {text.newSadera || "نوی صادره"}
             </Button>
-          </Box>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-              textAlign: "right",
-            }}
-          >
-            {/* <Typography variant="h5" sx={{ fontWeight: "bold" }}>
-              {text.title || "Makhzan Warada Sadera Records"}
-            </Typography> */}
-            <PageBreadcrumbs />
           </Box>
         </Box>
         <Paper elevation={2} sx={{ mb: 3 }}>
@@ -325,7 +313,7 @@ export default function MakhzanWaradaSaderaList() {
                       align="center"
                       style={{
                         minWidth: column.minWidth,
-                        backgroundColor: "#f5f7fa",
+                        backgroundColor: "surface.header",
                         fontWeight: "bold",
                         fontSize: "0.875rem",
                       }}
@@ -368,7 +356,7 @@ export default function MakhzanWaradaSaderaList() {
                           color: "white",
                         }}
                       >
-                        {row.direction === "INCOMING" ? "وارده" : "صادره"}
+                        {row.direction === "INCOMING" ? text.incoming : text.outgoing}
                       </Box>
                     </TableCell>
                     <TableCell align="center">

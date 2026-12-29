@@ -1,6 +1,8 @@
 import { all } from "axios";
 
 const getSawanihTexts = (t) => ({
+  fileRemovedOnSave: t("fileRemovedOnSave"),
+  scannerFiles: t("scannerFiles"),
   // ===== Page Titles =====
   title: t("title"),
   newRecord: t("newRecord"),
@@ -88,7 +90,32 @@ search: t("search"),
   file: t("file"),
   files: t("files"),
     rowsPerPage: t("rowsPerPage"),
-of: t("of"),  
+of: t("of"),
+  filesReady: t("filesReady"),
+  loadingText: t("loadingText"),
+  parsalNumber: t("parsalNumber"),
+  saveError: t("saveError"),
+  saveSuccess: t("saveSuccess"),
+  addNewFiles: t("addNewFiles"),
+  existingFiles: t("existingFiles"),
+  istekhdam: t("istekhdam"),
+  nameRequired: t("nameRequired"),
+  newFilesAdded: t("newFilesAdded"),
+  noFilesAttached: t("noFilesAttached"),
+  required: t("required"),
+  saveChanges: t("saveChanges"),
+  scan: t("scan"),
+  scannerStatus: t("scannerStatus"),
+  updateError: t("updateError"),
+  updateSuccess: t("updateSuccess"),
+  direction: t("direction"),
+  attachedFiles: t("attachedFiles"),
+  istekhdamDetails: t("istekhdamDetails"),
+  noAttachedFiles: t("noAttachedFiles"),
+  noRemarks: t("noRemarks"),
+  openFile: t("openFile"),
+  sawanihDetails: t("sawanihDetails"),
+  unknown: t("unknown"),
 });
 
 export default getSawanihTexts;

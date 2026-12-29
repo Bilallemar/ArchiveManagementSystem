@@ -1,6 +1,8 @@
 // src/helpers/hifziya/hazari/AddHazariText.js
 
 const getAddHazariTexts = (t) => ({
+  fileRemovedOnSave: t("fileRemovedOnSave"),
+  scannerFiles: t("scannerFiles"),
   // ===== Page =====
   title: t("page.title"),
   back: t("page.back"),
@@ -86,6 +88,20 @@ const getAddHazariTexts = (t) => ({
   files: t("files"),
   rowsPerPage: t("rowsPerPage"),
   of: t("of"),
+  folderTitle: t("folderTitle"),
+  addNewFiles: t("addNewFiles"),
+  existingFiles: t("existingFiles"),
+  newFilesAdded: t("newFilesAdded"),
+  noFilesAttached: t("noFilesAttached"),
+  close: t("close"),
+  hazariDetails: t("hazariDetails"),
+  indrajDetails: t("indrajDetails"),
+  noAttachedFiles: t("noAttachedFiles"),
+  noRemarks: t("noRemarks"),
+  openFile: t("openFile"),
+  unknown: t("unknown"),
+  hijriYear: t("hijriYear"),
+  hijriShort: t("hijriShort"),
 });
 
 export default getAddHazariTexts;

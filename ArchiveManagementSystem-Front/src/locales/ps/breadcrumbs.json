@@ -1,5 +1,5 @@
 {
-  "dashboard": "ډشبورډ",
+  "dashboard": "د معلوماتو پاڼه",
   "archive": "ارشیف",
   "addArchive": "نوی ارشیف",
   "editArchive": "ارشیف تعدیل",
@@ -34,5 +34,8 @@
   "profile": "پروفایل",
   "nasharat": "نشرات",
   "addNasharat": "نشریه جدید",
-  "minotMakatib": " د مینوټونو او مکاتبو کتاب"
+  "minotMakatib": "د مینوټونو او مکاتیبو کتاب",
+  "addMinotMakatib": "نوی مینوټ یا مکتوب",
+  "editNasharat": "نشرات سمول",
+  "editMinotMakatib": "د مینوټ یا مکتوب سمون"
 }

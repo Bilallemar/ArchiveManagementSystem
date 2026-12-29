@@ -54,6 +54,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
   const [scannerFolderPath, setScannerFolderPath] = useState("");
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
@@ -103,6 +104,17 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
           });
 
           setExistingFiles(hazari.files || []);
+          setRemovedFileIds([]);
+          setScannerFiles([]);
+          // Clear the cabinet of the record that was open before
+          setSelectedCabinet("");
+          setSelectedFloor("");
+          setSelectedShelf("");
+          setSelectedFile("");
+          setFloors([]);
+          setShelves([]);
+          setCabinetFiles([]);
+
           if (hazari.cabinetFile) {
             const cf = hazari.cabinetFile;
             const shelfId = cf.shelf?.id;
@@ -125,7 +137,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
           }
         }
       } catch (err) {
-        toast.error("د معلوماتو لوستلو کې ستونزه");
+        toast.error(text.loadError);
       } finally {
         setIsLoading(false);
       }
@@ -234,7 +246,8 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
-    toast.success(text.fileRemovedLocally || "File removed from list");
+    setRemovedFileIds((prev) => [...prev, fileId]);
+    toast.success(text.fileRemovedOnSave);
   };
 
   const handleSubmit = async (e) => {
@@ -243,7 +256,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
 
     const required = ["type", "subType", "year", "org"];
     if (required.some((f) => !formData[f])) {
-      toast.error(text.error?.requiredFields || "ټول اړین فیلډونه ډک کړئ");
+      toast.error(text.requiredFields || "ټول اړین فیلډونه ډک کړئ");
       setIsSubmitting(false);
       return;
     }
@@ -265,13 +278,14 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
       fd.append("hifziyaHazari", JSON.stringify(payload));
       formData.newFiles.forEach((file) => fd.append("fileURL", file));
       fd.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => fd.append("removedFiles", id));
 
       await updateHifziyaHazari(hazari.id, fd);
-      toast.success(text.edit?.updateSuccess || "معلومات تازه شول");
+      toast.success(text.updateSuccess || "معلومات تازه شول");
       onSuccess();
       onClose();
     } catch (error) {
-      toast.error(text.edit?.updateError || "د تازه کولو کې ستونزه");
+      toast.error(text.updateError || "د تازه کولو کې ستونزه");
     } finally {
       setIsSubmitting(false);
     }
@@ -464,7 +478,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {text.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Stack
                         spacing={0.5}
@@ -637,7 +651,7 @@ export default function EditHazariDialog({ open, onClose, hazari, onSuccess }) {
                       size="small"
                       name="year"
                       type="number"
-                      label={(text.year || "کال") + " (هجری)"}
+                      label={`${text.year} (${text.hijriYear})`}
                       InputLabelProps={{ shrink: true }}
                       value={formData.year}
                       onChange={handleInputChange}

@@ -2,8 +2,12 @@ import React, { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
 import { useMyContext } from "../../store/ContextApi";
+import { useTranslation } from "react-i18next";
+import getSystemTexts from "../../helpers/getSystemTexts";
 
 const OAuth2RedirectHandler = () => {
+  const { t } = useTranslation("system");
+  const texts = getSystemTexts(t);
   const navigate = useNavigate();
   const location = useLocation();
   const { setToken, setIsAdmin } = useMyContext();
@@ -11,8 +15,6 @@ const OAuth2RedirectHandler = () => {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const token = params.get('token');
-    console.log("OAuth2RedirectHandler: Params:", params.toString());
-    console.log("OAuth2RedirectHandler: Token:", token);
 
     if (token) {
       try {
@@ -47,7 +49,7 @@ const OAuth2RedirectHandler = () => {
     }
   }, [location, navigate, setToken, setIsAdmin]);
 
-  return <div>Redirecting...</div>;
+  return <div>{texts.redirecting}</div>;
 };
 
 export default OAuth2RedirectHandler;

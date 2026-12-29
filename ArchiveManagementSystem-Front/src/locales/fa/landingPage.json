@@ -10,18 +10,18 @@
 
   "sessionExpired": "نشست شما منقضی شده است، لطفاً دوباره وارد شوید.",
   "accessDenied": "دسترسی مجاز نیست. لطفاً با ادمین تماس بگیرید.",
-  "dashboardLoadError": "دریافت اطلاعات داشبورد ناموفق بود. دوباره تلاش کنید.",
+  "dashboardLoadError": "صفحه معلومات باز نشد. دوباره تلاش کنید.",
 
   "noManagementAssigned": "شما به هیچ مدیریتی تعیین نشده‌اید. لطفاً با ادمین خود تماس بگیرید.",
 
-  "documentDistribution": "توزیع اسناد",
+  "documentDistribution": "تعداد توزیع اسناد",
   "total": "مجموع",
 
   "sender": "مرسل",
   "recipient": "مرسل‌الیه",
   "file": "فایل",
 
-  "documentsByMonth": "اسناد بر اساس ماه",
+  "documentsByMonth": "تعداد اسناد ثبت شده بخش‌ها",
 
   "months": [
     "حمل",
@@ -38,7 +38,7 @@
     "حوت"
   ],
 
-  "chartDateFilter": "فیلتر تاریخ نمودار",
+  "chartDateFilter": "فیلتر تاریخ گراف",
   "startDate": "تاریخ شروع",
   "endDate": "تاریخ پایان",
   "filter": "فیلتر",
@@ -48,11 +48,11 @@
   "noData": "اطلاعات موجود نیست",
 
   "dashboardKeys": {
-    "totalArchive": "مجموع آرشیف",
-    "totalHifziya": "مجموع حفظیه",
-    "totalMakhzan": "مجموع مخزن",
-    "totalIncoming": "مجموع واردات",
-    "totalOutgoing": "مجموع صادرات",
+    "totalArchive": "مجموع اسناد آرشیف",
+    "totalHifziya": "مجموع اسناد حفظیه",
+    "totalMakhzan": "مجموع اسناد مخزن",
+    "totalIncoming": "مجموع اسناد وارده",
+    "totalOutgoing": "مجموع اسناد صادره",
     "totalNasharat": "مجموع نشرات",
     "archive": "آرشیف",
     "hifziya": "حفظیه",
@@ -63,7 +63,7 @@
     "sawanih": "سوانح",
     "hazari": "حاضری",
     "waradaSadera": "وارده/صادره",
-    "minotMakatib": "منت مکاتیب",
+    "minotMakatib": "مینوت‌ها و مکاتیب",
     "shuraAali": "قرارهای شورای عالی",
     "receipts": "رسیدات",
     "annualReports": "راپور‌های سالانه",

@@ -15,6 +15,8 @@ export const getUserDetailsTexts = (t) => ({
   passwordCancel: t("profileInformation.password.cancelButton"),
   passwordUpdateSuccess: t("profileInformation.password.updateSuccess"),
 
+  passwordUpdateError: t("profileInformation.password.updateError"),
+
   // Admin Actions
   adminTitle: t("adminActions.title"),
   roleLabel: t("adminActions.role.label"),
@@ -33,6 +35,8 @@ export const getUserDetailsTexts = (t) => ({
   credentialsExpireSuccess: t(
     "adminActions.checkboxes.credentialsExpire.successMessage"
   ),
+
+  statusUpdateError: t("adminActions.checkboxes.updateError"),
 
   // Other
   loading: t("loading"),

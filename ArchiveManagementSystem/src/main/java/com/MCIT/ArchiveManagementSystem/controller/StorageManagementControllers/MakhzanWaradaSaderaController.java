@@ -116,7 +116,8 @@ public class MakhzanWaradaSaderaController {
             @PathVariable Integer id,
             @RequestPart("makhzanWaradaSadera") String registrationJson,
             @RequestPart(value = "fileURL", required = false) MultipartFile[] fileURL,
-            @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson) // JSON string د Receipts object
+            @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson,
+            @RequestParam(value = "removedFiles", required = false) List<Long> removedFileIds) // JSON string د Receipts object
                                                                                        // لپاره
     {
         managementSecurity.validateManagementAccess(MAKHZAN_MANAGEMENT_ID);
@@ -134,7 +135,7 @@ public class MakhzanWaradaSaderaController {
         }
             // service ته پاس کوو
             MakhzanWaradaSadera updatedMakhzanWaradaSadera = service.updateMakhzanWaradaSadera(id,
-                    recivedMakhzanWaradaSadera, fileURL, scannerFiles);
+                    recivedMakhzanWaradaSadera, fileURL, scannerFiles, removedFileIds);
 
             return ResponseEntity.ok(updatedMakhzanWaradaSadera);
         } catch (org.springframework.web.server.ResponseStatusException e) {

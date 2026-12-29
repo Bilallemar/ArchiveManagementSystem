@@ -373,7 +373,7 @@ export default function MakhzanReportPage() {
               sx={{
                 borderBottom: 1,
                 borderColor: "divider",
-                bgcolor: "grey.50",
+                bgcolor: "surface.soft",
               }}
             >
               <Tab label={`${texts.receipts} (${tabRowCounts[0]})`} />
@@ -390,7 +390,7 @@ export default function MakhzanReportPage() {
               <TableContainer component={Paper} elevation={0}>
                 <Table size="small">
                   <TableHead>
-                    <TableRow sx={{ bgcolor: "grey.100" }}>
+                    <TableRow sx={{ bgcolor: "surface.header" }}>
                       <TableCell align={cellAlign}>{texts.colNo}</TableCell>
                       <TableCell align={cellAlign}>{texts.colDocNo}</TableCell>
                       <TableCell align={cellAlign}>
@@ -439,7 +439,7 @@ export default function MakhzanReportPage() {
               <TableContainer component={Paper} elevation={0}>
                 <Table size="small">
                   <TableHead>
-                    <TableRow sx={{ bgcolor: "grey.100" }}>
+                    <TableRow sx={{ bgcolor: "surface.header" }}>
                       <TableCell align={cellAlign}>{texts.colNo}</TableCell>
                       <TableCell align={cellAlign}>{texts.colSerial}</TableCell>
                       <TableCell align={cellAlign}>{texts.colOrg}</TableCell>
@@ -503,7 +503,7 @@ export default function MakhzanReportPage() {
               <TableContainer component={Paper} elevation={0}>
                 <Table size="small">
                   <TableHead>
-                    <TableRow sx={{ bgcolor: "grey.100" }}>
+                    <TableRow sx={{ bgcolor: "surface.header" }}>
                       <TableCell align={cellAlign}>{texts.colNo}</TableCell>
                       <TableCell align={cellAlign}>
                         {texts.colProvince}

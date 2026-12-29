@@ -144,7 +144,7 @@ export default function HifziyaWaradaSaderaList() {
       setSelectedHifziyaWaradaSadera(response.data); // ← replace summary with full entity
       setOpenViewDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(text.loadError);
     }
     handleClose();
   };
@@ -167,7 +167,7 @@ export default function HifziyaWaradaSaderaList() {
       setSelectedHifziyaWaradaSadera(response.data); // ← replace DTO with full entity
       setOpenEditDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(text.loadError);
     }
     handleClose();
   };
@@ -249,6 +249,8 @@ export default function HifziyaWaradaSaderaList() {
             gap: 2,
           }}
         >
+          <PageBreadcrumbs />
+
           {/* ✅ Two buttons: وارده and صادره */}
           <Box sx={{ display: "flex", gap: 2 }}>
             <Button
@@ -269,17 +271,6 @@ export default function HifziyaWaradaSaderaList() {
             >
               {text.newSadera || "نوی صادره"}
             </Button>
-          </Box>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-              textAlign: "right",
-            }}
-          >
-            <PageBreadcrumbs />
           </Box>
         </Box>
 
@@ -332,7 +323,7 @@ export default function HifziyaWaradaSaderaList() {
                       align="center"
                       style={{
                         minWidth: column.minWidth,
-                        backgroundColor: "#f5f7fa",
+                        backgroundColor: "surface.header",
                         fontWeight: "bold",
                         fontSize: "0.875rem",
                       }}
@@ -375,7 +366,7 @@ export default function HifziyaWaradaSaderaList() {
                           color: "white",
                         }}
                       >
-                        {row.direction === "INCOMING" ? "وارده" : "صادره"}
+                        {row.direction === "INCOMING" ? text.incoming : text.outgoing}
                       </Box>
                     </TableCell>
                     <TableCell align="center">

@@ -1,0 +1,130 @@
+{
+  "accessDenied": {
+    "title": "لاسرسی نشته",
+    "description": "تاسو د دې پاڼې د لیدلو اجازه نه لرئ.",
+    "departmentOnly": "تاسو یوازې د خپلې څانګې پاڼو ته لاسرسی لرئ."
+  },
+  "noDepartment": {
+    "title": "څانګه نه ده ټاکل شوې",
+    "description": "تاسو ته لا تر اوسه څانګه نه ده ټاکل شوې. مهرباني وکړئ له اډمین سره اړیکه ونیسئ.",
+    "goProfile": "زما پروفایل ته لاړ شئ"
+  },
+  "goHome": "کور پاڼې ته ستنېدل",
+  "goBack": "شاته",
+  "loading": "په بار کې دی...",
+  "redirecting": "لېږدول کېږي...",
+  "error": {
+    "title": "ستونزه رامنځته شوه"
+  },
+  "notFound": {
+    "title": "پاڼه ونه موندل شوه",
+    "description": "دا پاڼه نشته یا بل ځای ته لېږدول شوې ده."
+  },
+  "passwordTooShort": "پټ نوم باید لږ تر لږه ۶ توري وي",
+  "resetPassword": {
+    "title": "پټ نوم بدل کړئ",
+    "description": "خپل نوی پټ نوم ولیکئ",
+    "label": "نوی پټ نوم",
+    "required": "پټ نوم اړین دی",
+    "submit": "بدلول",
+    "backToLogin": "بېرته ننوتلو ته",
+    "success": "پټ نوم بدل شو، اوس ننوتلی شئ",
+    "error": "پټ نوم بدل نه شو، بیا هڅه وکړئ"
+  },
+  "signup": {
+    "title": "نوی حساب",
+    "description": "د نوي حساب لپاره خپل معلومات ولیکئ",
+    "google": "د ګوګل له لارې ننوتل",
+    "github": "د ګیټ‌هب له لارې ننوتل",
+    "or": "یا",
+    "username": "کارن نوم",
+    "usernameRequired": "کارن نوم اړین دی",
+    "email": "برېښنالیک",
+    "emailRequired": "برېښنالیک اړین دی",
+    "password": "پټ نوم",
+    "passwordRequired": "پټ نوم اړین دی",
+    "submit": "ثبت",
+    "success": "حساب جوړ شو",
+    "haveAccount": "حساب لرئ؟",
+    "login": "ننوتل",
+    "usernameTaken": "دا کارن نوم مخکې کارول شوی دی",
+    "emailTaken": "دا برېښنالیک مخکې کارول شوی دی"
+  },
+  "contact": {
+    "title": "اړیکه ونیسئ",
+    "description": "که پوښتنه یا وړاندیز لرئ، موږ ته یې ولیکئ.",
+    "name": "نوم",
+    "email": "برېښنالیک",
+    "message": "پیغام",
+    "send": "پیغام ولېږئ"
+  },
+  "network": {
+    "noResponse": "سرور ځواب ورنه کړ"
+  },
+  "pagination": {
+    "first": "لومړۍ پاڼه",
+    "last": "وروستۍ پاڼه",
+    "next": "بله پاڼه",
+    "previous": "مخکینۍ پاڼه"
+  },
+  "grid": {
+    "noRowsLabel": "هیڅ معلومات نشته",
+    "noResultsOverlayLabel": "هیڅ پایله ونه موندل شوه",
+    "columnMenuLabel": "مېنو",
+    "columnMenuSortAsc": "له کم څخه زیات ته",
+    "columnMenuSortDesc": "له زیات څخه کم ته",
+    "columnMenuUnsort": "ترتیب لرې کول",
+    "columnMenuFilter": "فلټر",
+    "columnMenuHideColumn": "ستون پټول",
+    "columnMenuManageColumns": "د ستونونو تنظیم",
+    "columnHeaderSortIconLabel": "ترتیب",
+    "filterPanelColumns": "ستون",
+    "filterPanelOperator": "شرط",
+    "filterPanelInputLabel": "ارزښت",
+    "filterPanelInputPlaceholder": "ارزښت ولیکئ",
+    "filterPanelDeleteIconLabel": "ړنګول",
+    "filterOperatorContains": "لري",
+    "filterOperatorDoesNotContain": "نه لري",
+    "filterOperatorEquals": "برابر وي",
+    "filterOperatorDoesNotEqual": "برابر نه وي",
+    "filterOperatorStartsWith": "پیل یې وي",
+    "filterOperatorEndsWith": "پای یې وي",
+    "filterOperatorIsEmpty": "تش وي",
+    "filterOperatorIsNotEmpty": "تش نه وي",
+    "filterOperatorIsAnyOf": "یو له دې وي",
+    "columnsManagementSearchTitle": "لټون",
+    "columnsManagementShowHideAllText": "ټول ښکاره/پټ کړئ",
+    "columnsManagementReset": "لومړنی حالت",
+    "columnsManagementNoColumns": "ستون نشته"
+  },
+  "calendar": {
+    "today": "نن",
+    "weekDays": [
+      "ش",
+      "ی",
+      "د",
+      "س",
+      "چ",
+      "پ",
+      "ج"
+    ],
+    "months": [
+      "محرم",
+      "صفر",
+      "ربیع الاول",
+      "ربیع الثانی",
+      "جمادی الاول",
+      "جمادی الثانی",
+      "رجب",
+      "شعبان",
+      "رمضان",
+      "شوال",
+      "ذوالقعده",
+      "ذوالحجه"
+    ]
+  },
+  "theme": {
+    "dark": "تیاره بڼه",
+    "light": "روښانه بڼه"
+  }
+}

@@ -12,10 +12,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   daysInHijriMonth,
-  HIJRI_MONTH_NAMES_PS,
   toGregorian,
   toHijri,
 } from "../utils/hijriCalendar";
+import getSystemTexts from "../helpers/getSystemTexts";
 
 function parseHijri(value) {
   if (!value) return null;
@@ -23,8 +23,6 @@ function parseHijri(value) {
   if (!y || !m || !d) return null;
   return { year: y, month: m, day: d };
 }
-
-const weekDays = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 
 const HijriDatePicker = ({
   label,
@@ -36,7 +34,8 @@ const HijriDatePicker = ({
   disabled = false,
   fullWidth = true,
 }) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation("system");
+  const { calendar } = getSystemTexts(t);
   const isRtl = i18n.dir() === "rtl";
 
   const [anchorEl, setAnchorEl] = useState(null);
@@ -82,7 +81,9 @@ const HijriDatePicker = ({
 
   const getDaysInMonth = () => {
     const total = daysInHijriMonth(displayYear, displayMonth);
-    const firstWeekday = toGregorian(displayYear, displayMonth, 1).getDay();
+    // The week starts on Saturday, but getDay() counts from Sunday
+    const firstWeekday =
+      (toGregorian(displayYear, displayMonth, 1).getDay() + 1) % 7;
     const days = [];
     for (let i = 0; i < firstWeekday; i++) days.push(null);
     for (let i = 1; i <= total; i++) days.push(i);
@@ -148,7 +149,7 @@ const HijriDatePicker = ({
               <ChevronLeft />
             </IconButton>
             <Typography variant="h6" sx={{ fontFamily: "Vazirmatn" }}>
-              {HIJRI_MONTH_NAMES_PS[displayMonth - 1]} {displayYear}
+              {calendar.months[displayMonth - 1]} {displayYear}
             </Typography>
             <IconButton onClick={() => handleMonthChange(1)} size="small">
               <ChevronRight />
@@ -156,7 +157,7 @@ const HijriDatePicker = ({
           </Box>
 
           <Grid container spacing={1} sx={{ mb: 1 }}>
-            {weekDays.map((day, index) => (
+            {calendar.weekDays.map((day, index) => (
               <Grid item xs={12 / 7} key={index}>
                 <Box
                   sx={{
@@ -217,7 +218,7 @@ const HijriDatePicker = ({
               variant="outlined"
               size="small"
             >
-              امروز
+              {calendar.today}
             </Button>
           </Box>
         </Box>

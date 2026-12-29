@@ -65,5 +65,16 @@
   "selectOrg": "Select organization",
   "selectDocType": "Select document type",
 
-  "required": "This field is required"
+  "required": "This field is required",
+  "saving": "Saving...",
+  "docTypeRequired": "Document type is required",
+  "senderRequired": "Sender is required",
+  "receiverRequired": "Receiver is required",
+  "docNoRequired": "Document number is required",
+  "saveChanges": "Save changes",
+  "updateSuccess": "Updated successfully",
+  "editNasharat": "Edit publication",
+  "updateFailed": "Update failed",
+  "of": "of",
+  "viewNasharat": "Publication details"
 }

@@ -21,5 +21,6 @@
   "messages": {
     "loading": "Please wait...",
     "fetchError": "Error fetching users"
-  }
+  },
+  "newUser": "New user"
 }

@@ -15,6 +15,7 @@ const getCreateUserTexts = (t) => ({
 
   // Validation
   requiredFields: t("requiredFields"),
+  passwordMinLength: t("passwordMinLength"),
 
   // Success Messages
   successCreate: t("successCreate"),

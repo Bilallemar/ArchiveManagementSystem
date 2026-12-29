@@ -138,7 +138,7 @@ export default function MakzanReceiptList() {
       setSelectedReceipt(response.data);
       setOpenViewDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(texts.loadError);
     }
     handleClose();
   };
@@ -149,7 +149,7 @@ export default function MakzanReceiptList() {
       setSelectedReceipt(response.data);
       setOpenEditDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(texts.loadError);
     }
     handleClose();
   };
@@ -207,6 +207,8 @@ export default function MakzanReceiptList() {
             gap: 2,
           }}
         >
+          <PageBreadcrumbs />
+
           <Button
             variant="contained"
             onClick={handleNewReceipt}
@@ -215,26 +217,6 @@ export default function MakzanReceiptList() {
           >
             {texts.newReceipt}
           </Button>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-              textAlign: "right",
-            }}
-          >
-            {/* <Typography
-              variant="h5"
-              sx={{
-                fontFamily: "B Nazanin",
-                fontWeight: "bold",
-              }}
-            >
-              {texts.pageTitle}
-            </Typography> */}
-            <PageBreadcrumbs />
-          </Box>
         </Box>
 
         <Paper sx={{ p: 2, mb: 4, borderRadius: 2 }}>
@@ -262,7 +244,7 @@ export default function MakzanReceiptList() {
                       align="center"
                       style={{
                         minWidth: column.minWidth,
-                        backgroundColor: "#f5f7fa",
+                        backgroundColor: "surface.header",
                         fontWeight: "bold",
                         fontSize: "0.875rem",
                       }}
@@ -276,16 +258,16 @@ export default function MakzanReceiptList() {
                 {receipts.map((row) => (
                   <TableRow hover role="checkbox" tabIndex={-1} key={row.id}>
                     <TableCell align="center">
-                      {row.department || "N/A"}
+                      {row.department || "—"}
                     </TableCell>
-                    <TableCell align="center">{row.docNo || "N/A"}</TableCell>
-                    <TableCell align="center">{row.orgName || "N/A"}</TableCell>
+                    <TableCell align="center">{row.docNo || "—"}</TableCell>
+                    <TableCell align="center">{row.orgName || "—"}</TableCell>
                     <TableCell align="center">
-                      {row.letterNo || "N/A"}
+                      {row.letterNo || "—"}
                     </TableCell>
 
                     <TableCell align="center">
-                      {row.subjectType || "N/A"}
+                      {row.subjectType || "—"}
                     </TableCell>
 
                     <TableCell align="center">

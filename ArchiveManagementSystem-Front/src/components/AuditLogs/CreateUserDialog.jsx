@@ -15,9 +15,15 @@ import {
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
+import getCreateUserTexts from "../../helpers/getCreateUserTexts";
 import api from "../../services/api";
+import { translateRoleName } from "../../utils/managementUtils";
 
 export default function CreateUserDialog({ open, onClose, onSuccess }) {
+  const { t } = useTranslation("createUserDialog");
+  const texts = getCreateUserTexts(t);
+
   const [formData, setFormData] = useState({
     username: "",
     email: "",
@@ -57,11 +63,11 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.username || !formData.email || !formData.password) {
-      toast.error("ټول اړین فیلډونه ډک کړئ");
+      toast.error(texts.requiredFields);
       return;
     }
     if (formData.password.length < 8) {
-      toast.error("پاسورډ باید لږ تر لږه ۸ توري ولري");
+      toast.error(texts.passwordMinLength);
       return;
     }
     setIsSubmitting(true);
@@ -79,10 +85,10 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
         });
       }
 
-      toast.success("کاربر بریالیتوب سره جوړ شو");
+      toast.success(texts.successCreate);
       onSuccess();
-    } catch (err) {
-      toast.error(err?.response?.data?.message || "ستونزه پیښه شوه");
+    } catch {
+      // services/api.jsx already shows the error
     } finally {
       setIsSubmitting(false);
     }
@@ -97,7 +103,7 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
       disableRestoreFocus
       PaperProps={{ sx: { borderRadius: 2 } }}
     >
-      <DialogTitle sx={{ fontWeight: "bold" }}>نوی کاربر جوړول</DialogTitle>
+      <DialogTitle sx={{ fontWeight: "bold" }}>{texts.title}</DialogTitle>
 
       <DialogContent dividers>
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2, pt: 1 }}>
@@ -117,7 +123,7 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
               {formData.username?.[0]?.toUpperCase() || "?"}
             </Avatar>
             <Button variant="outlined" component="label" size="small">
-              د پروفایل انځور (اختیاري)
+              {texts.profileImage}
               <input
                 type="file"
                 hidden
@@ -128,7 +134,7 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
           </Box>
 
           <TextField
-            label="نوم کاربر *"
+            label={texts.username}
             name="username"
             value={formData.username}
             onChange={handleChange}
@@ -137,7 +143,7 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
             required
           />
           <TextField
-            label="ایمیل *"
+            label={texts.email}
             name="email"
             type="email"
             value={formData.email}
@@ -147,7 +153,7 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
             required
           />
           <TextField
-            label="پاسورډ *"
+            label={texts.password}
             name="password"
             type="password"
             value={formData.password}
@@ -158,19 +164,19 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
             inputProps={{ minLength: 8 }}
           />
           <FormControl size="small" fullWidth>
-            <InputLabel>رول</InputLabel>
+            <InputLabel>{texts.role}</InputLabel>
             <Select
               name="role"
               value={formData.role}
               onChange={handleChange}
-              label="رول"
+              label={texts.role}
             >
               {roles.map((role) => (
                 <MenuItem
                   key={role.roleId}
                   value={role.roleName?.name || role.roleName}
                 >
-                  {role.roleName?.name || role.roleName}
+                  {translateRoleName(role.roleName)}
                 </MenuItem>
               ))}
             </Select>
@@ -180,7 +186,7 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
 
       <DialogActions sx={{ px: 3, py: 2 }}>
         <Button onClick={onClose} variant="outlined" disabled={isSubmitting}>
-          لغوه
+          {texts.cancel}
         </Button>
         <Button
           onClick={handleSubmit}
@@ -188,7 +194,7 @@ export default function CreateUserDialog({ open, onClose, onSuccess }) {
           disabled={isSubmitting}
           sx={{ bgcolor: "#2196F3", "&:hover": { bgcolor: "#1976D2" } }}
         >
-          {isSubmitting ? <CircularProgress size={20} /> : "جوړول"}
+          {isSubmitting ? <CircularProgress size={20} /> : texts.create}
         </Button>
       </DialogActions>
     </Dialog>

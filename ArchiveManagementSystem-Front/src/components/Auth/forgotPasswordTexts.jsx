@@ -7,4 +7,6 @@ export const getForgotPasswordTexts = (t) => ({
   sendButton: t("sendButton"),
   loading: t("loading"),
   backToLogin: t("backToLogin"),
+  successMessage: t("successMessage"),
+  errorMessage: t("errorMessage"),
 });

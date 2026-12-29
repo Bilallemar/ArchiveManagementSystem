@@ -1,22 +1,23 @@
 package com.MCIT.ArchiveManagementSystem.services;
-import java.util.List;
 
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.data.domain.Page;
+
+import com.MCIT.ArchiveManagementSystem.dtos.AuditLogFilter;
 import com.MCIT.ArchiveManagementSystem.models.AuditLog;
 
-
-
 public interface AuditLogService {
-    // void logNoteCreation(String username, Note note);
 
-    // void logNoteUpdate(String username, Note note);
+    void logAction(String action, String username, String tableName, Long recordId, String recordContent);
 
-// void logCreation(String username, MakzanReceipt makzanReceipt,HifziyaWaradaSadera hifziyaWaradaSadera);
+    /** One page of logs, newest first. */
+    Page<AuditLog> search(AuditLogFilter filter, int page, int size);
 
-//     void logUpdate(String username);
-//     void logDeletion(String username, Long recordId);
+    /** Number of logs per action. The action of the filter itself is ignored. */
+    Map<String, Long> countByAction(AuditLogFilter filter);
 
- void logAction(String action, String username, String tableName, Long recordId, String recordContent);
-    List<AuditLog> getAllAuditLogs();
-
-    List<AuditLog> getAuditLogsForId(Long id);
+    /** Users and tables that appear in the logs. */
+    Map<String, List<String>> getFilterOptions();
 }

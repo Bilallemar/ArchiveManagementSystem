@@ -132,7 +132,7 @@ export default function SawanihList() {
       setSelectedSawanih(response.data); // ← replace summary with full entity
       setOpenViewDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(text.loadError);
     }
     handleClose();
   };
@@ -157,7 +157,7 @@ export default function SawanihList() {
       setSelectedSawanih(response.data); // ← replace DTO with full entity
       setOpenEditDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(text.loadError);
     }
     handleClose();
   };
@@ -255,6 +255,8 @@ export default function SawanihList() {
             gap: 2,
           }}
         >
+          <PageBreadcrumbs />
+
           <Box sx={{ display: "flex", gap: 2 }}>
             <Button
               variant="contained"
@@ -272,10 +274,6 @@ export default function SawanihList() {
             >
               {text.newIsteqdam || "نوې استخدام"}
             </Button>
-          </Box>
-
-          <Box sx={{ textAlign: "right" }}>
-            <PageBreadcrumbs />
           </Box>
         </Box>
 
@@ -320,7 +318,7 @@ export default function SawanihList() {
                       align="center"
                       style={{
                         minWidth: column.minWidth,
-                        backgroundColor: "#f5f7fa",
+                        backgroundColor: "surface.header",
                         fontWeight: "bold",
                         fontSize: "0.875rem",
                       }}
@@ -333,13 +331,13 @@ export default function SawanihList() {
               <TableBody>
                 {sawanih.map((row) => (
                   <TableRow hover role="checkbox" tabIndex={-1} key={row.id}>
-                    <TableCell align="center">{row.name || "N/A"}</TableCell>
+                    <TableCell align="center">{row.name || "—"}</TableCell>
                     <TableCell align="center">
-                      {row.fatherName || "N/A"}
+                      {row.fatherName || "—"}
                     </TableCell>
-                    <TableCell align="center">{row.orgName || "N/A"}</TableCell>
+                    <TableCell align="center">{row.orgName || "—"}</TableCell>
                     <TableCell align="center">
-                      {formatHijriDateForDisplay(row.incommingDate) || "N/A"}
+                      {formatHijriDateForDisplay(row.incommingDate) || "—"}
                     </TableCell>
 
                     <TableCell align="center">
@@ -357,10 +355,10 @@ export default function SawanihList() {
                           color: "white",
                         }}
                       >
-                        {row.isSawanih ? "سوانح" : "استخدام"}
+                        {row.isSawanih ? text.sawanih : text.istekhdam}
                       </Box>
                     </TableCell>
-                    <TableCell align="center">{row.parsalNumber || "N/A"}</TableCell>
+                    <TableCell align="center">{row.parsalNumber || "—"}</TableCell>
                     <TableCell align="center">
                       <IconButton onClick={(e) => handleClick(e, row)}>
                         <MoreVertIcon />

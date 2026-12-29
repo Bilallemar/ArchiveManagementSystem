@@ -365,7 +365,7 @@ export default function HifziyaReportPage() {
       <Card sx={{ borderRadius: 2, overflow: "hidden" }}>
         {!hasSearched ? (
           <Alert severity="info" sx={{ borderRadius: 0 }}>
-            {texts.hifziyaHint ?? texts.archiveHint}
+            {texts.archiveHint}
           </Alert>
         ) : loadingPreview ? (
           <Box sx={{ display: "flex", justifyContent: "center", p: 5 }}>
@@ -383,11 +383,11 @@ export default function HifziyaReportPage() {
             <TableContainer component={Paper} elevation={0}>
               <Table size="small">
                 <TableHead>
-                  <TableRow sx={{ bgcolor: "grey.100" }}>
+                  <TableRow sx={{ bgcolor: "surface.header" }}>
                     <TableCell align={cellAlign}>{texts.colNo}</TableCell>
                     <TableCell align={cellAlign}>{texts.colCategory}</TableCell>
                     <TableCell align={cellAlign}>
-                      {texts.colCount ?? texts.totalLabel}
+                      {texts.totalLabel}
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -399,7 +399,7 @@ export default function HifziyaReportPage() {
                       <TableCell align={cellAlign}>{row.count ?? 0}</TableCell>
                     </TableRow>
                   ))}
-                  <TableRow sx={{ bgcolor: "grey.50" }}>
+                  <TableRow sx={{ bgcolor: "surface.soft" }}>
                     <TableCell align={cellAlign} />
                     <TableCell align={cellAlign} sx={{ fontWeight: "bold" }}>
                       {texts.totalLabel}

@@ -2,7 +2,7 @@
   "viewOutgoing": "د صادره اسنادو لیدل",
   "viewIncoming": "د وارده اسنادو لیدل",
   "page": {
-    "title": "   د مینوټونو او مکاتیبو کتاب ",
+    "title": "د مینوټونو او مکاتیبو کتاب",
     "newRecord": "نوی ثبت",
     "recordTypeForDirection": "د ریکارد ډول"
   },
@@ -124,5 +124,26 @@
   "floors": "پوړونه",
   "subjectRequired": "د موضوع درج کول الزامي دي",
   "rowsPerPage": "په هر مخ کې قطارونه",
-  "of": "له"
+  "of": "له",
+  "fileRemovedOnSave": "فایل به د خوندي کولو پر مهال ړنګ شي",
+  "scannerFiles": "د سکینر فایلونه",
+  "cartonNumberRequired": "د کارتن شمېره اړینه ده",
+  "createError": "د ثبت پر مهال ستونزه رامنځته شوه",
+  "createSuccess": "په بریالیتوب سره ثبت شو",
+  "filesDetected": "فایلونه وموندل شول",
+  "noScannerFiles": "د سکینر هیڅ فایل ونه موندل شو",
+  "filesLoaded": "فایلونه چمتو دي",
+  "loadFromScanner": "له سکینر څخه پورته کول",
+  "noFilesAttached": "هیڅ فایل ضمیمه شوی نه دی",
+  "noFilesDetected": "هیڅ فایل ونه موندل شو",
+  "scanSuccess": "فایلونه وموندل شول",
+  "scannerMode": "د سکینر فولډر",
+  "deleteMessage": "ایا ډاډه یاست چې دا ړنګ کړئ؟ دا عمل بېرته نه راګرځي.",
+  "attachedFiles": "ضمیمه شوي فایلونه",
+  "noAttachedFiles": "هیڅ ضمیمه شوی سند نشته",
+  "unknown": "نامعلوم",
+  "cabinets": "المارۍ",
+  "shelves": "شیلفونه",
+  "search": "لټون",
+  "hijriYear": "هجري"
 }

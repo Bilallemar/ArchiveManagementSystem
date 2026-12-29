@@ -60,6 +60,7 @@ export default function EditMakzanAnnualReportDialog({
   const [districts, setDistricts] = useState([]);
   const [docTypes, setDocTypes] = useState([]);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
 
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
@@ -121,6 +122,17 @@ export default function EditMakzanAnnualReportDialog({
         });
 
         setExistingFiles(report.files || []);
+        setRemovedFileIds([]);
+        setScannerFiles([]);
+        // Clear the cabinet of the record that was open before
+        setSelectedCabinet("");
+        setSelectedFloor("");
+        setSelectedShelf("");
+        setSelectedFile("");
+        setFloors([]);
+        setShelves([]);
+        setCabinetFiles([]);
+
         if (report.cabinetFile) {
           const cf = report.cabinetFile;
           const shelfId = cf.shelf?.id;
@@ -185,7 +197,7 @@ export default function EditMakzanAnnualReportDialog({
         );
         setDistricts(res.data || []);
       } catch (error) {
-        toast.error("د ولسوالیو لست لوستل ناکام شو");
+        toast.error(texts.districtsLoadError);
       } finally {
         setIsLoadingDistricts(false);
       }
@@ -252,7 +264,7 @@ export default function EditMakzanAnnualReportDialog({
       const response = await api.get("/scanner-folder/files");
       setDetectedFiles(response.data || []);
       if (response.data.length === 0) {
-        toast.info(texts.noFilesFound || "هیڅ فایل ونه موندل شو");
+        toast(texts.noFilesFound || "هیڅ فایل ونه موندل شو");
       } else {
         toast.success(
           `${response.data.length} ${texts.filesDetected || "فایلونه وموندل شول"}`,
@@ -291,10 +303,8 @@ export default function EditMakzanAnnualReportDialog({
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
-    toast.success(
-      texts.fileRemovedLocally ||
-        "فایل له لیست لرې شو (له سرور نه نه دی حذف شوی)",
-    );
+    setRemovedFileIds((prev) => [...prev, fileId]);
+    toast.success(texts.fileRemovedOnSave);
   };
 
   // ─── Submit ─────────────────────────────────────────────────────────────────
@@ -330,6 +340,7 @@ export default function EditMakzanAnnualReportDialog({
         formDataToSend.append("fileURL", file);
       });
       formDataToSend.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => formDataToSend.append("removedFiles", id));
       await updateAnnualReport(report.id, formDataToSend);
       toast.success(texts.updateSuccess || "معلومات په بریالیتوب سره تازه شول");
       onSuccess?.();
@@ -337,8 +348,7 @@ export default function EditMakzanAnnualReportDialog({
     } catch (error) {
       const errorMsg =
         error.response?.data?.message ||
-        error.message ||
-        "د تازه کولو پر مهال ستونزه رامنځته شوه";
+        texts.updateError;
       toast.error(errorMsg);
       console.error(error);
     } finally {
@@ -510,7 +520,7 @@ export default function EditMakzanAnnualReportDialog({
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {texts.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Stack
                         spacing={0.5}
@@ -667,7 +677,7 @@ export default function EditMakzanAnnualReportDialog({
                         <MenuItem value="">
                           <em>
                             {isLoadingDistricts
-                              ? "په بار کې دی..."
+                              ? texts.loadingText
                               : texts.selectDistrict ||
                                 "ولسوالي وټاکئ (اختیاري)"}
                           </em>

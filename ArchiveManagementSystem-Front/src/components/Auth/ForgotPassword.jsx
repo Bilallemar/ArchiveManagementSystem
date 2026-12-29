@@ -41,9 +41,9 @@ const ForgotPassword = () => {
       });
 
       reset();
-      toast.success(texts.messages.success); // ✅ toast uses translation
+      toast.success(texts.successMessage); // ✅ toast uses translation
     } catch (error) {
-      toast.error(texts.messages.error); // ✅ toast uses translation
+      toast.error(error?.response?.data?.message || texts.errorMessage); // ✅ toast uses translation
     } finally {
       setLoading(false);
     }

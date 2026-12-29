@@ -1,4 +1,6 @@
 const getHifziyaWaradaSaderaTexts = (t) => ({
+  fileRemovedOnSave: t("fileRemovedOnSave"),
+  scannerFiles: t("scannerFiles"),
   // Page
   title: t("page.title"),
   newRecord: t("page.newRecord"),
@@ -129,6 +131,31 @@ const getHifziyaWaradaSaderaTexts = (t) => ({
   files: t("files"),
   rowsPerPage: t("rowsPerPage"),
   of: t("of"),
+  back: t("back"),
+  filesDetected: t("filesDetected"),
+  filesLoadedSuccessfully: t("filesLoadedSuccessfully"),
+  missingFields: t("missingFields"),
+  noFilesInScanner: t("noFilesInScanner"),
+  noFilesToLoad: t("noFilesToLoad"),
+  receiverOrgRequired: t("receiverOrgRequired"),
+  recordCreatedSuccessfully: t("recordCreatedSuccessfully"),
+  senderOrgRequired: t("senderOrgRequired"),
+  addNewFiles: t("addNewFiles"),
+  incoming: t("incoming"),
+  newFilesAdded: t("newFilesAdded"),
+  noFilesAttached: t("noFilesAttached"),
+  saveChanges: t("saveChanges"),
+  scannerStatus: t("scannerStatus"),
+  actions: t("table.headers.actions"),
+  direction: t("table.headers.direction"),
+  cabinetLocation: t("cabinetLocation"),
+  noAttachedFiles: t("noAttachedFiles"),
+  openFile: t("openFile"),
+  receiverOrganization: t("receiverOrganization"),
+  senderOrganization: t("senderOrganization"),
+  unknown: t("unknown"),
+  viewFiles: t("viewFiles"),
+  createError: t("createError"),
 });
 
 export default getHifziyaWaradaSaderaTexts;

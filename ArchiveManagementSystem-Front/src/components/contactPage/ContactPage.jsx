@@ -1,24 +1,27 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
+import getSystemTexts from "../../helpers/getSystemTexts";
 
 const ContactPage = () => {
+  const { t } = useTranslation("system");
+  const texts = getSystemTexts(t);
   const onSubmitHandler = (event) => {
     event.preventDefault();
   };
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-74px)] bg-gray-100">
       <div className="bg-white p-8 rounded-lg shadow-lg max-w-md w-full mx-4 text-center">
-        <h1 className="text-3xl font-bold mb-4">Contact Us</h1>
+        <h1 className="text-3xl font-bold mb-4">{texts.contact.title}</h1>
         <p className="text-gray-600 mb-4">
-          We'd love to hear from you! If you have any questions or feedback,
-          feel free to reach out to us.
+          {texts.contact.description}
         </p>
         <form onSubmit={onSubmitHandler} className="space-y-4">
           <div>
             <label
-              className="block text-left text-gray-700 mb-2"
+              className="block text-start text-gray-700 mb-2"
               htmlFor="name"
             >
-              Name
+              {texts.contact.name}
             </label>
             <input
               type="text"
@@ -28,10 +31,10 @@ const ContactPage = () => {
           </div>
           <div>
             <label
-              className="block text-left text-gray-700 mb-2"
+              className="block text-start text-gray-700 mb-2"
               htmlFor="email"
             >
-              Email
+              {texts.contact.email}
             </label>
             <input
               type="email"
@@ -41,10 +44,10 @@ const ContactPage = () => {
           </div>
           <div>
             <label
-              className="block text-left text-gray-700 mb-2"
+              className="block text-start text-gray-700 mb-2"
               htmlFor="message"
             >
-              Message
+              {texts.contact.message}
             </label>
             <textarea
               id="message"
@@ -55,7 +58,7 @@ const ContactPage = () => {
             type="submit"
             className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
           >
-            Send Message
+            {texts.contact.send}
           </button>
         </form>
       </div>

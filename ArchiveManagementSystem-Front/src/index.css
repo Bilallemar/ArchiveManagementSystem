@@ -18,3 +18,12 @@
 }
 
 /* custom effect for the table */
+
+/* dark mode rows */
+[data-theme="dark"] .MuiDataGrid-row:nth-of-type(odd) {
+  background-color: #262626;
+}
+
+[data-theme="dark"] .MuiDataGrid-row:nth-of-type(even) {
+  background-color: #1e1e1e;
+}

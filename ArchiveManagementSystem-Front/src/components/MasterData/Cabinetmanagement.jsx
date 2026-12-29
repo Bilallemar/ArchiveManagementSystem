@@ -247,9 +247,9 @@ function ShelfFiles({ shelfId, shelfName }) {
             justifyContent: "space-between",
             px: 2,
             py: 1,
-            bgcolor: "grey.50",
+            bgcolor: "surface.soft",
             cursor: "pointer",
-            "&:hover": { bgcolor: "grey.100" },
+            "&:hover": { bgcolor: "surface.header" },
           }}
           onClick={handleExpand}
         >
@@ -1066,10 +1066,8 @@ export default function CabinetManagement() {
             <Typography variant="h4" fontWeight="bold" color="primary.main">
               {t("cabinetManagement")}
             </Typography>
-            <Typography variant="body2" color="text.secondary" dir="ltr">
-              {isRTL
-                ? "الماری ← پوړ ← شیلف ← فایل"
-                : "Cabinet → Floor → Shelf → File"}
+            <Typography variant="body2" color="text.secondary">
+              {t("path")}
             </Typography>
           </Box>
         </Box>

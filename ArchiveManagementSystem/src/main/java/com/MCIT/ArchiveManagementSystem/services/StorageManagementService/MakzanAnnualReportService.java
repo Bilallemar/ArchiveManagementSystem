@@ -152,7 +152,7 @@ public class MakzanAnnualReportService {
         public MakzanAnnualReport updateAnnualReport(
                         Integer id,
                         MakzanAnnualReport annualReportDetails,
-                        MultipartFile[] fileURL, List<String> scannerFiles
+                        MultipartFile[] fileURL, List<String> scannerFiles, List<Long> removedFileIds
                 ) {
 
                 MakzanAnnualReport existingReport = makzanAnnualReportRepository.findById(id)
@@ -171,17 +171,8 @@ public class MakzanAnnualReportService {
                 boolean hasNewFiles = (fileURL != null && fileURL.length > 0);
                 boolean hasScannerFiles = (scannerFiles != null && !scannerFiles.isEmpty());
 
-                if (hasNewFiles || hasScannerFiles) {
-                        // ✅ Delete old files from disk and DB
-                        if (existingReport.getFiles() != null && !existingReport.getFiles().isEmpty()) {
-                                for (FileEntity oldFile : existingReport.getFiles()) {
-                                                fileService.deleteFile(oldFile.getFilePath());
-                                        logger.info("Deleted old file: {}", oldFile.getFileName());
-                                }
-                                existingReport.getFiles().clear();
-                                fileRepository.flush(); // ✅ make sure deletes happen before inserts
-                        }
-                }
+                // Old files stay; only the ones the user removed are deleted
+                fileService.removeFiles(existingReport.getFiles(), removedFileIds);
 
                 // ── Handle manual uploaded files ──────────────────────
                 if (hasNewFiles) {

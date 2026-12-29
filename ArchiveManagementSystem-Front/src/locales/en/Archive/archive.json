@@ -68,5 +68,14 @@
   "selectOrg": "Select organization",
   "selectDocType": "Select document type",
 
-  "required": "This field is required"
+  "required": "This field is required",
+  "docNoRequired": "Document number is required",
+  "docTypeRequired": "Document type is required",
+  "receiverRequired": "Receiver is required",
+  "saving": "Saving...",
+  "senderRequired": "Sender is required",
+  "saveChanges": "Save changes",
+  "updateFailed": "Update failed",
+  "updateSuccess": "Updated successfully",
+  "archiveSubmitedDate": "Archive submission date"
 }

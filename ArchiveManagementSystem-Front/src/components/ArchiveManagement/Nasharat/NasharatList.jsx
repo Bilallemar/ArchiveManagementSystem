@@ -173,6 +173,8 @@ export default function NasharatList() {
           gap: 2,
         }}
       >
+        <PageBreadcrumbs />
+
         <Button
           variant="contained"
           color="primary"
@@ -181,10 +183,6 @@ export default function NasharatList() {
         >
           {t("newNasharat", "نوی نشرات")}
         </Button>
-
-        <Box>
-          <PageBreadcrumbs />
-        </Box>
       </Box>
 
       {/* Filter */}
@@ -215,7 +213,7 @@ export default function NasharatList() {
                     align="center"
                     sx={{
                       minWidth: col.minWidth,
-                      backgroundColor: "#f5f7fa",
+                      backgroundColor: "surface.header",
                       fontWeight: "bold",
                     }}
                   >

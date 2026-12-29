@@ -105,7 +105,8 @@ public MinotMakatib createMinotMakatib(
       @PathVariable Integer id,
       @RequestPart("minotMakatib") String minotMakatibJson,
       @RequestPart(value = "fileURL", required = false) MultipartFile[] fileURL,
-    @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson) {
+    @RequestPart(value = "scannerFiles", required = false) String scannerFilesJson,
+    @RequestParam(value = "removedFiles", required = false) List<Long> removedFileIds) {
     managementSecurity.validateManagementAccess(HIFZIYA_MANAGEMENT_ID);
 
     try {
@@ -117,7 +118,7 @@ public MinotMakatib createMinotMakatib(
             scannerFiles = mapper.readValue(scannerFilesJson,
                 mapper.getTypeFactory().constructCollectionType(List.class, String.class));
         }
-      MinotMakatib updatedMinotMakatib = minotMakatibService.updateMinotMakatib(id, minotMakatib, fileURL, scannerFiles);
+      MinotMakatib updatedMinotMakatib = minotMakatibService.updateMinotMakatib(id, minotMakatib, fileURL, scannerFiles, removedFileIds);
 
       return ResponseEntity.ok(updatedMinotMakatib);
 

@@ -35,5 +35,6 @@
   "invalid2FACode": "Invalid 2FA code. Please try again",
 
   "welcomeToast": "Welcome!",
-  "info": "Archive Management System"
+  "info": "Archive Management System",
+  "verify2FAButton": "Verify"
 }

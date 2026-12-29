@@ -125,7 +125,7 @@ public class FileService {
         } catch (IOException e) {
             logger.error("Failed to copy scanner file: {}", originalName, e);
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
-                    "د سکنر فایل کاپي نشو: " + originalName);
+                    "SCANNER_COPY_FAILED:" + originalName);
         }
     }
 
@@ -143,7 +143,7 @@ public class FileService {
         if (source == null || !folder.equals(source.getParent())
                 || !Files.isRegularFile(source, LinkOption.NOFOLLOW_LINKS)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "د سکنر فایل ونه موندل شو. د فایلونو لیست تازه کړئ: " + name);
+                    "SCANNER_FILE_NOT_FOUND:" + name);
         }
         return source;
     }
@@ -172,6 +172,23 @@ public class FileService {
                 .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
                 .header("X-Content-Type-Options", "nosniff")
                 .body(resource);
+    }
+
+    /**
+     * Removes only the files that the user took out of the list.
+     * orphanRemoval deletes the rows, deleteFile cleans the disk after the commit.
+     */
+    public void removeFiles(List<FileEntity> files, List<Long> removedFileIds) {
+        if (files == null || removedFileIds == null || removedFileIds.isEmpty()) {
+            return;
+        }
+        files.removeIf(file -> {
+            if (!removedFileIds.contains(file.getId())) {
+                return false;
+            }
+            deleteFile(file.getFilePath());
+            return true;
+        });
     }
 
     // If the database save fails, do not leave the new file on the disk

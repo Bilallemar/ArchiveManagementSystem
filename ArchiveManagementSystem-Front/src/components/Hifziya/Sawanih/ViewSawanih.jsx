@@ -52,7 +52,7 @@ export default function ViewSawanih({ open, onClose, report }) {
   };
 
   const formatFileSize = (bytes) => {
-    if (!bytes) return "نامعلوم";
+    if (!bytes) return texts.unknown;
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
@@ -78,11 +78,11 @@ export default function ViewSawanih({ open, onClose, report }) {
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           <Typography variant="h5" fontWeight="bold">
-            {isSawanih ? "د سوانح تفصیلات" : "د استخدام تفصیلات"}
+            {isSawanih ? texts.sawanihDetails : texts.istekhdamDetails}
           </Typography>
 
           <Chip
-            label={isSawanih ? "سوانح" : "استخدام"}
+            label={isSawanih ? texts.sawanih : texts.istekhdam}
             size="small"
             color={isSawanih ? "warning" : "primary"}
             variant="outlined"
@@ -196,10 +196,10 @@ export default function ViewSawanih({ open, onClose, report }) {
             >
               {texts.description || "ملاحظات / توضیحات"}
             </Typography>
-            <Card variant="outlined" sx={{ bgcolor: "grey.50" }}>
+            <Card variant="outlined" sx={{ bgcolor: "surface.soft" }}>
               <CardContent sx={{ whiteSpace: "pre-wrap", py: 2 }}>
                 <Typography variant="body1">
-                  {report.description || "هیڅ ملاحظات ثبت شوي نه دي"}
+                  {report.description || texts.noRemarks}
                 </Typography>
               </CardContent>
             </Card>
@@ -286,7 +286,7 @@ export default function ViewSawanih({ open, onClose, report }) {
               color="primary.main"
               gutterBottom
             >
-              ضمیمه شوي اسناد{" "}
+              {texts.attachedFiles}{" "}
               {report.files?.length ? `(${report.files.length})` : ""}
             </Typography>
             <Divider sx={{ mb: 2 }} />
@@ -325,10 +325,10 @@ export default function ViewSawanih({ open, onClose, report }) {
                         <AttachFileIcon color="primary" />
                         <Box>
                           <Typography variant="body2" fontWeight={500}>
-                            {file.fileName || `فایل ${index + 1}`}
+                            {file.fileName || `${texts.file} ${index + 1}`}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
-                            {file.fileType || "نامعلوم"} •{" "}
+                            {file.fileType || texts.unknown} •{" "}
                             {formatFileSize(file.fileSize)}
                           </Typography>
                         </Box>
@@ -340,7 +340,7 @@ export default function ViewSawanih({ open, onClose, report }) {
                         onClick={() =>
                           handleViewFile(file.filePath, file.fileName)
                         }
-                        title="فایل خلاص کړئ / ډاونلوډ کړئ"
+                        title={texts.openFile}
                       >
                         <VisibilityIcon fontSize="small" />
                       </IconButton>
@@ -354,7 +354,7 @@ export default function ViewSawanih({ open, onClose, report }) {
                 icon={<FolderOffIcon />}
                 sx={{ bgcolor: "info.lighter" }}
               >
-                هیڅ ضمیمه شوی سند نشته
+                {texts.noAttachedFiles}
               </Alert>
             )}
           </Grid>

@@ -22,16 +22,16 @@ import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import api from "../../services/api";
 import { useMyContext } from "../../store/ContextApi";
-import { getUserManagement } from "../../utils/managementUtils";
+import {
+  getUserManagement,
+  translateManagementName,
+} from "../../utils/managementUtils";
+import TwoFactorCard from "./TwoFactorCard";
 import { getUserProfileTexts } from "./userProfileTexts";
 
 const UserProfile = () => {
   const { t } = useTranslation("userProfile");
   const texts = getUserProfileTexts(t);
-  console.log(
-    t("changePassword"),
-    t("changePassword", { defaultValue: "MISSING" }),
-  );
 
   const { currentUser, token, isAdmin } = useMyContext();
   const theme = useTheme();
@@ -201,7 +201,7 @@ const UserProfile = () => {
                       <Chip label={texts.accountSetting} color="error" />
                     ) : userManagement ? (
                       <Chip
-                        label={userManagement.managementName}
+                        label={translateManagementName(userManagement.managementName)}
                         color="primary"
                       />
                     ) : (
@@ -213,7 +213,7 @@ const UserProfile = () => {
                     <>
                       <Divider sx={{ my: 2 }} />
                       <Typography variant="body2">
-                        {texts.department}: {userManagement.managementName}
+                        {texts.department}: {translateManagementName(userManagement.managementName)}
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
                         {expireInfo}
@@ -356,6 +356,8 @@ const UserProfile = () => {
           {/* ================= Right column ================= */}
           <Grid item xs={12} md={6}>
             <Stack spacing={3}>
+              <TwoFactorCard />
+
               {/* Last login */}
               <Card>
                 <CardHeader

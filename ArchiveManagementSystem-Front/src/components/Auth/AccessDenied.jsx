@@ -1,8 +1,12 @@
 import React from "react";
 import { FaExclamationTriangle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import getSystemTexts from "../../helpers/getSystemTexts";
 
 const AccessDenied = () => {
+  const { t } = useTranslation("system");
+  const texts = getSystemTexts(t);
   const navigate = useNavigate();
 
   const goHome = () => {
@@ -15,15 +19,15 @@ const AccessDenied = () => {
         <div className="text-yellow-500 text-6xl mb-4 flex justify-center items-center">
           <FaExclamationTriangle />
         </div>
-        <h1 className="text-3xl font-bold mb-2">Access Denied</h1>
+        <h1 className="text-3xl font-bold mb-2">{texts.accessDenied.title}</h1>
         <p className="text-gray-600 mb-4">
-          You do not have permission to view this page.
+          {texts.accessDenied.description}
         </p>
         <button
           onClick={goHome}
           className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
-          Go Back Home
+          {texts.goHome}
         </button>
       </div>
     </div>

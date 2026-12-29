@@ -88,5 +88,7 @@
   "deleteFailed": "Failed to delete",
   "loadOrgsError": "Failed to load organizations",
   "loadDepartmentsError": "Failed to load departments",
-  "loadTypesError": "Failed to load types"
+  "loadTypesError": "Failed to load types",
+  "deleteTypeError": "The type could not be deleted",
+  "deleteMessage": "Are you sure you want to delete this? It cannot be undone."
 }

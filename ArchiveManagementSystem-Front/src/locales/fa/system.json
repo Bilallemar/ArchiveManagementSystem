@@ -1,0 +1,130 @@
+{
+  "accessDenied": {
+    "title": "دسترسی رد شد",
+    "description": "شما اجازه مشاهده این صفحه را ندارید.",
+    "departmentOnly": "شما تنها به صفحات بخش خود دسترسی دارید."
+  },
+  "noDepartment": {
+    "title": "بخش تعیین نشده است",
+    "description": "هنوز بخشی برای شما تعیین نشده است. لطفاً با مدیر سیستم تماس بگیرید.",
+    "goProfile": "رفتن به پروفایل من"
+  },
+  "goHome": "بازگشت به صفحه اصلی",
+  "goBack": "بازگشت",
+  "loading": "در حال بارگذاری...",
+  "redirecting": "در حال انتقال...",
+  "error": {
+    "title": "مشکلی رخ داد"
+  },
+  "notFound": {
+    "title": "صفحه پیدا نشد",
+    "description": "این صفحه وجود ندارد یا منتقل شده است."
+  },
+  "passwordTooShort": "رمز عبور باید حداقل ۶ حرف باشد",
+  "resetPassword": {
+    "title": "تغییر رمز عبور",
+    "description": "رمز عبور جدید خود را وارد کنید",
+    "label": "رمز عبور جدید",
+    "required": "رمز عبور الزامی است",
+    "submit": "تغییر",
+    "backToLogin": "بازگشت به ورود",
+    "success": "رمز عبور تغییر کرد، اکنون می‌توانید وارد شوید",
+    "error": "رمز عبور تغییر نکرد، دوباره تلاش کنید"
+  },
+  "signup": {
+    "title": "حساب جدید",
+    "description": "برای حساب جدید معلومات خود را وارد کنید",
+    "google": "ورود با گوگل",
+    "github": "ورود با گیت‌هاب",
+    "or": "یا",
+    "username": "نام کاربری",
+    "usernameRequired": "نام کاربری الزامی است",
+    "email": "ایمیل",
+    "emailRequired": "ایمیل الزامی است",
+    "password": "رمز عبور",
+    "passwordRequired": "رمز عبور الزامی است",
+    "submit": "ثبت",
+    "success": "حساب ایجاد شد",
+    "haveAccount": "حساب دارید؟",
+    "login": "ورود",
+    "usernameTaken": "این نام کاربری قبلاً استفاده شده است",
+    "emailTaken": "این ایمیل قبلاً استفاده شده است"
+  },
+  "contact": {
+    "title": "تماس با ما",
+    "description": "اگر سؤال یا پیشنهادی دارید، برای ما بنویسید.",
+    "name": "نام",
+    "email": "ایمیل",
+    "message": "پیام",
+    "send": "ارسال پیام"
+  },
+  "network": {
+    "noResponse": "سرور پاسخ نداد"
+  },
+  "pagination": {
+    "first": "صفحه اول",
+    "last": "صفحه آخر",
+    "next": "صفحه بعدی",
+    "previous": "صفحه قبلی"
+  },
+  "grid": {
+    "noRowsLabel": "معلوماتی موجود نیست",
+    "noResultsOverlayLabel": "نتیجه‌ای یافت نشد",
+    "columnMenuLabel": "منو",
+    "columnMenuSortAsc": "مرتب‌سازی صعودی",
+    "columnMenuSortDesc": "مرتب‌سازی نزولی",
+    "columnMenuUnsort": "حذف ترتیب",
+    "columnMenuFilter": "فلتر",
+    "columnMenuHideColumn": "پنهان کردن ستون",
+    "columnMenuManageColumns": "مدیریت ستون‌ها",
+    "columnHeaderSortIconLabel": "ترتیب",
+    "filterPanelColumns": "ستون",
+    "filterPanelOperator": "شرط",
+    "filterPanelInputLabel": "مقدار",
+    "filterPanelInputPlaceholder": "مقدار را بنویسید",
+    "filterPanelDeleteIconLabel": "حذف",
+    "filterOperatorContains": "شامل باشد",
+    "filterOperatorDoesNotContain": "شامل نباشد",
+    "filterOperatorEquals": "مساوی باشد",
+    "filterOperatorDoesNotEqual": "مساوی نباشد",
+    "filterOperatorStartsWith": "شروع شود با",
+    "filterOperatorEndsWith": "ختم شود با",
+    "filterOperatorIsEmpty": "خالی باشد",
+    "filterOperatorIsNotEmpty": "خالی نباشد",
+    "filterOperatorIsAnyOf": "یکی از این‌ها باشد",
+    "columnsManagementSearchTitle": "جستجو",
+    "columnsManagementShowHideAllText": "نمایش/پنهان همه",
+    "columnsManagementReset": "بازنشانی",
+    "columnsManagementNoColumns": "ستونی نیست"
+  },
+  "calendar": {
+    "today": "امروز",
+    "weekDays": [
+      "ش",
+      "ی",
+      "د",
+      "س",
+      "چ",
+      "پ",
+      "ج"
+    ],
+    "months": [
+      "محرم",
+      "صفر",
+      "ربیع الاول",
+      "ربیع الثانی",
+      "جمادی الاول",
+      "جمادی الثانی",
+      "رجب",
+      "شعبان",
+      "رمضان",
+      "شوال",
+      "ذوالقعده",
+      "ذوالحجه"
+    ]
+  },
+  "theme": {
+    "dark": "حالت تاریک",
+    "light": "حالت روشن"
+  }
+}

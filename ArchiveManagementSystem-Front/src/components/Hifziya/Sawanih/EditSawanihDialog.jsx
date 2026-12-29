@@ -67,6 +67,7 @@ export default function EditSawanihDialog({
 
   const [orgs, setOrgs] = useState([]);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
   const [scannerFolderPath, setScannerFolderPath] = useState("");
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
@@ -113,6 +114,17 @@ export default function EditSawanihDialog({
           });
 
           setExistingFiles(sawanih.files || []);
+          setRemovedFileIds([]);
+          setScannerFiles([]);
+          // Clear the cabinet of the record that was open before
+          setSelectedCabinet("");
+          setSelectedFloor("");
+          setSelectedShelf("");
+          setSelectedFile("");
+          setFloors([]);
+          setShelves([]);
+          setCabinetFiles([]);
+
           if (sawanih.cabinetFile) {
             const cf = sawanih.cabinetFile;
             const shelfId = cf.shelf?.id;
@@ -219,7 +231,7 @@ export default function EditSawanihDialog({
       return toast.error(texts.noFiles || "هیڅ فایل نشته");
     setScannerFiles(detectedFiles.map((f) => f.name)); // ✅
     setDetectedFiles([]);
-    toast.success(`${detectedFiles.length} فایلونه چمتو دي`);
+    toast.success(`${detectedFiles.length} ${texts.filesReady}`);
   };
 
   const handleFileChange = (e) => {
@@ -239,10 +251,8 @@ export default function EditSawanihDialog({
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
-    toast.info(
-      texts.fileRemovedLocally ||
-        "فایل له لست څخه لیرې شو (تر اوسه له سرور نه دی لیرې شوی)",
-    );
+    setRemovedFileIds((prev) => [...prev, fileId]);
+    toast.success(texts.fileRemovedOnSave);
   };
 
   const handleSubmit = async (e) => {
@@ -281,6 +291,7 @@ export default function EditSawanihDialog({
         formData.newFiles.forEach((file) => fd.append("fileURL", file));
       }
       fd.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => fd.append("removedFiles", id));
       await updateSawanih(sawanih.id, fd);
 
       toast.success(texts.updateSuccess || "ریکارډ په بریالیتوب تازه شو");
@@ -433,7 +444,7 @@ export default function EditSawanihDialog({
                           fontWeight="bold"
                           sx={{ mb: 1 }}
                         >
-                          د سکینر فایلونه ({scannerFiles.length})
+                          {texts.scannerFiles} ({scannerFiles.length})
                         </Typography>
                         <Stack
                           spacing={0.5}
@@ -477,7 +488,7 @@ export default function EditSawanihDialog({
                           {existingFiles.map((file) => (
                             <Chip
                               key={file.id}
-                              label={file.fileName || file.name || "فایل"}
+                              label={file.fileName || file.name || texts.file}
                               size="small"
                               icon={<AttachFileIcon />}
                               onDelete={() => handleRemoveExistingFile(file.id)}

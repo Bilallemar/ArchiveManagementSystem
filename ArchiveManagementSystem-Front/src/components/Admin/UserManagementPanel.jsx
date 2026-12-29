@@ -35,6 +35,10 @@ import {
   getManagementStatistics,
 } from "../../services/ManagementApi";
 import api from "../../services/api";
+import {
+  translateManagementName,
+  translateRoleName,
+} from "../../utils/managementUtils";
 import CreateUserDialog from "../AuditLogs/CreateUserDialog";
 import { getUserManagementTexts } from "./userManagementTexts";
 
@@ -157,8 +161,8 @@ const UserManagementPanel = () => {
 
   const handleToggleRole = async (user, isAdmin) => {
     const question = isAdmin
-      ? t("confirmRemoveAdmin", "د دې کارن د اډمین صلاحیت لرې شي؟")
-      : t("confirmMakeAdmin", "دا کارن اډمین شي؟");
+      ? texts.confirmRemoveAdmin
+      : texts.confirmMakeAdmin;
     if (!window.confirm(`${user.userName}: ${question}`)) return;
 
     try {
@@ -170,7 +174,26 @@ const UserManagementPanel = () => {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
       });
 
-      toast.success(t("roleChanged", "رول بدل شو"));
+      toast.success(texts.roleChanged);
+      loadData();
+    } catch (error) {
+      toast.error(texts.errorGeneric);
+    }
+  };
+
+  // For a user who lost the phone
+  const handleReset2FA = async (user) => {
+    if (!window.confirm(`${user.userName}: ${texts.confirmReset2FA}`)) return;
+
+    try {
+      const formData = new URLSearchParams();
+      formData.append("userId", user.userId);
+
+      await api.put("/admin/disable-2fa", formData, {
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      });
+
+      toast.success(texts.reset2FADone);
       loadData();
     } catch (error) {
       toast.error(texts.errorGeneric);
@@ -265,7 +288,7 @@ const UserManagementPanel = () => {
               sx={{ padding: 2, minWidth: 200, boxShadow: 2 }}
             >
               <Typography variant="h6" color="primary">
-                {stat.managementName}
+                {translateManagementName(stat.managementName)}
               </Typography>
               <Typography variant="h4">{stat.userCount}</Typography>
               <Typography variant="caption" color="text.secondary">
@@ -278,6 +301,7 @@ const UserManagementPanel = () => {
               padding: 2,
               minWidth: 200,
               bgcolor: "warning.light",
+              color: "rgba(0,0,0,0.87)", // the card is orange in both modes
               boxShadow: 2,
             }}
           >
@@ -297,7 +321,7 @@ const UserManagementPanel = () => {
         <TableContainer component={Paper}>
           <Table>
             <TableHead>
-              <TableRow sx={{ backgroundColor: "#f5f5f5" }}>
+              <TableRow sx={{ backgroundColor: "surface.header" }}>
                 <TableCell sx={{ fontWeight: 600 }}>{texts.username}</TableCell>
                 <TableCell sx={{ fontWeight: 600 }}>{texts.email}</TableCell>
                 <TableCell sx={{ fontWeight: 600 }}>{texts.role}</TableCell>
@@ -322,7 +346,7 @@ const UserManagementPanel = () => {
                   user.role?.isAdmin;
 
                 const currentManagement = user.management;
-                const displayRole = roleString.replace("ROLE_", "");
+                const displayRole = translateRoleName(roleString);
                 const formattedDate = user.createdDate
                   ? moment(user.createdDate).format("MMM DD, YYYY")
                   : "—";
@@ -367,7 +391,9 @@ const UserManagementPanel = () => {
                         />
                       ) : currentManagement ? (
                         <Chip
-                          label={currentManagement.managementName}
+                          label={translateManagementName(
+                            currentManagement.managementName,
+                          )}
                           color="primary"
                           size="small"
                         />
@@ -410,7 +436,7 @@ const UserManagementPanel = () => {
                                 key={mgmt.managementId}
                                 value={mgmt.managementId}
                               >
-                                {mgmt.managementName}
+                                {translateManagementName(mgmt.managementName)}
                               </MenuItem>
                             ))}
                           </Select>
@@ -434,7 +460,7 @@ const UserManagementPanel = () => {
                         <Typography
                           sx={{ color: "text.secondary", fontSize: "0.875rem" }}
                         >
-                          {t("ownAccount", "ستاسو خپل حساب")}
+                          {texts.ownAccount}
                         </Typography>
                       ) : (
                         <Box
@@ -465,8 +491,8 @@ const UserManagementPanel = () => {
                             onClick={() => handleToggleRole(user, isAdmin)}
                           >
                             {isAdmin
-                              ? t("removeAdmin", "اډمین لرې کول")
-                              : t("makeAdmin", "اډمین کول")}
+                              ? texts.removeAdmin
+                              : texts.makeAdmin}
                           </Button>
                           <Button
                             variant="outlined"
@@ -485,6 +511,16 @@ const UserManagementPanel = () => {
                           >
                             {texts.changePassword}
                           </Button>
+                          {user.twoFactorEnabled && (
+                            <Button
+                              variant="outlined"
+                              size="small"
+                              color="warning"
+                              onClick={() => handleReset2FA(user)}
+                            >
+                              {texts.reset2FA}
+                            </Button>
+                          )}
                         </Box>
                       )}
                     </TableCell>

@@ -122,7 +122,7 @@ public class MinotMakatibService {
 
     @Transactional
     public MinotMakatib updateMinotMakatib(Integer id, MinotMakatib minotMakatibDetails, MultipartFile[] fileURL,
-            List<String> scannerFileNames) {
+            List<String> scannerFileNames, List<Long> removedFileIds) {
         MinotMakatib existingMinotMakatib = minotMakatibRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("MinotMakatib not found with id: " + id));
 
@@ -137,17 +137,8 @@ public class MinotMakatibService {
         boolean hasScannerFiles = (scannerFileNames != null && !scannerFileNames.isEmpty());
         // Update or add files if provided
         //
-        if (hasNewFiles || hasScannerFiles) {
-            // ✅ Delete old files from disk and DB
-            if (existingMinotMakatib.getFiles() != null && !existingMinotMakatib.getFiles().isEmpty()) {
-                for (FileEntity oldFile : existingMinotMakatib.getFiles()) {
-                    fileService.deleteFile(oldFile.getFilePath());
-                    logger.info("Deleted old file: {}", oldFile.getFileName());
-                }
-                existingMinotMakatib.getFiles().clear();
-                fileRepository.flush(); // ✅ make sure deletes happen before inserts
-            }
-        }
+        // Old files stay; only the ones the user removed are deleted
+        fileService.removeFiles(existingMinotMakatib.getFiles(), removedFileIds);
 
         // ── Handle manual uploaded files ──────────────────────
         if (hasNewFiles) {

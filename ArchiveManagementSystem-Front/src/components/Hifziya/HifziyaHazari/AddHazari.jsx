@@ -221,7 +221,7 @@ export default function AddHazari() {
     const required = ["type", "subType", "year", "org"];
     const missing = required.filter((f) => !formData[f]);
     if (missing.length) {
-      toast.error(text.error.requiredFields || "ټول اړین فیلډونه ډک کړئ");
+      toast.error(text.requiredFields || "ټول اړین فیلډونه ډک کړئ");
       setIsSubmitting(false);
       return;
     }
@@ -247,7 +247,7 @@ export default function AddHazari() {
       formData.files.forEach((file) => fd.append("fileURL", file));
       fd.append("scannerFiles", JSON.stringify(scannerFiles));
       await createHifziyaHazari(fd);
-      toast.success(text.create || "ثبت په بریالیتوب ثبت شو");
+      toast.success(text.createSuccess || "ثبت په بریالیتوب ثبت شو");
       navigate("/hifziya-hazari");
     } catch (err) {
       toast.error(text.createSuccess || "د ثبت په ثبت کولو کې ستونزه");
@@ -386,7 +386,7 @@ export default function AddHazari() {
                         fontWeight="bold"
                         sx={{ mb: 1 }}
                       >
-                        د سکینر فایلونه ({scannerFiles.length})
+                        {text.scannerFiles} ({scannerFiles.length})
                       </Typography>
                       <Stack spacing={0.5}>
                         {scannerFiles.map((name, index) => (
@@ -582,7 +582,7 @@ export default function AddHazari() {
                       size="small"
                       name="year"
                       type="number"
-                      label={(text.year || "کال") + " (هجری)"}
+                      label={`${text.year} (${text.hijriYear})`}
                       InputLabelProps={{ shrink: true }}
                       value={formData.year}
                       onChange={handleInputChange}

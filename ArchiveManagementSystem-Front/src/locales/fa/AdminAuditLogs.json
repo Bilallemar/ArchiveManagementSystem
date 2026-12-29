@@ -1,7 +1,6 @@
 {
   "title": "گزارش عملکرد سیستم",
   "description": "پیگیری تمام فعالیت‌های سیستم شامل عملیات ایجاد، به‌روزرسانی و حذف در تمام جداول.",
-
   "stats": {
     "create": "ایجاد",
     "create.label": "ثبت‌های جدید",
@@ -12,7 +11,6 @@
     "total": "کل لاگ‌ها",
     "total.label": "تمام فعالیت‌ها"
   },
-
   "table": {
     "action": "عملیات",
     "username": "نام کاربری",
@@ -22,21 +20,55 @@
     "timestamp": "زمان",
     "actions": "عملیات"
   },
-
   "button": {
-    "view": "مشاهده"
+    "view": "مشاهده",
+    "history": "تاریخچه این ریکارد"
   },
-
   "unknown": "—",
   "noData": "هیچ تاریخچه تغییرات یافت نشد",
   "loading": "در حال بارگذاری...",
-
   "error": {
     "fetchFailed": "خطا در بارگذاری گزارش عملکرد سیستم"
   },
-
   "pagination": {
     "rowsPerPage": "تعداد ردیف در هر صفحه:",
     "displayedRows": "{{from}}–{{to}} از {{count}}"
+  },
+  "filters": {
+    "title": "فیلترها",
+    "search": "جستجو در توضیحات یا شماره ریکارد",
+    "all": "همه",
+    "from": "از تاریخ",
+    "to": "تا تاریخ",
+    "clear": "پاک کردن فیلترها",
+    "refresh": "تازه کردن",
+    "invalidRange": "تاریخ شروع باید قبل از تاریخ پایان باشد"
+  },
+  "actionNames": {
+    "CREATE": "ثبت جدید",
+    "UPDATE": "ویرایش",
+    "DELETE": "حذف"
+  },
+  "columns": {
+    "time": "تاریخ و زمان",
+    "user": "کاربر",
+    "action": "عملیات",
+    "section": "بخش",
+    "record": "شماره ریکارد",
+    "details": "توضیحات"
+  },
+  "historyTitle": "تاریخچه ریکارد: {{section}} — {{recordId}}",
+  "back": "بازگشت",
+  "tableNames": {
+    "archive": "آرشیف",
+    "nasharat": "نشرات",
+    "sawanih": "سوانح",
+    "hifziya_hazari": "حاضری",
+    "minot_makatib": "مینوت‌ها و مکاتیب",
+    "HifziyaWaradaSadera": "وارده و صادره حفظیه",
+    "MakhzanWaradaSadera": "وارده و صادره مخزن",
+    "makzan_receipt": "رسیدات مخزن",
+    "makzan_annual_report": "راپورهای سالانه مخزن",
+    "makzan_submission_report": "راپورهای تسلیمی مخزن"
   }
 }

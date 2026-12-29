@@ -80,5 +80,15 @@
   "shelfs": "Shelfs",
   "floors": "Floors",
    "rowsPerPage": "Rows per page",
-  "of": "Of"
+  "of": "Of",
+  "mosawabaType": "Resolution type",
+  "selectOrg": "Select organization",
+  "yaddashtType": "Memo type",
+  "mosawabaShort": "Resolution",
+  "yaddashtShort": "Memo",
+  "shelves": "Shelves",
+  "cabinets": "Cabinets",
+  "search": "Search",
+  "filter": "Filter",
+  "hijriYear": "Hijri"
 }

@@ -117,7 +117,7 @@ export default function MakzanSubmissionReportList() {
       setSelectedReport(response.data);
       setOpenViewDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(texts.loadError);
     }
     handleClose();
   };
@@ -128,7 +128,7 @@ export default function MakzanSubmissionReportList() {
       setSelectedReport(response.data);
       setOpenEditDialog(true);
     } catch (error) {
-      toast.error("د معلوماتو د بارولو کې ستونزه");
+      toast.error(texts.loadError);
     }
     handleClose();
   };
@@ -195,8 +195,8 @@ export default function MakzanSubmissionReportList() {
   // Helper to extract province & district
   const getProvinceAndDistrict = (report) => {
     return {
-      province: report.province?.name || "N/A",
-      district: report.district?.name || "N/A",
+      province: report.province?.name || "—",
+      district: report.district?.name || "—",
     };
   };
 
@@ -214,6 +214,8 @@ export default function MakzanSubmissionReportList() {
             gap: 2,
           }}
         >
+          <PageBreadcrumbs />
+
           <Button
             variant="contained"
             startIcon={<AddIcon />}
@@ -222,16 +224,6 @@ export default function MakzanSubmissionReportList() {
           >
             {texts.newReport || "نوی راپور ثبت کړئ"}
           </Button>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-            }}
-          >
-            <PageBreadcrumbs />
-          </Box>
         </Box>
 
         {/* Filter */}
@@ -262,7 +254,7 @@ export default function MakzanSubmissionReportList() {
                       align={column.align || "center"}
                       style={{
                         minWidth: column.minWidth,
-                        backgroundColor: "#f5f7fa",
+                        backgroundColor: "surface.header",
                         fontWeight: "bold",
                         fontSize: "0.875rem",
                       }}
@@ -276,12 +268,12 @@ export default function MakzanSubmissionReportList() {
                 {reports.map((row) => (
                   <TableRow hover key={row.id}>
                     <TableCell align="center">
-                      {row.provinceName || "N/A"}
+                      {row.provinceName || "—"}
                     </TableCell>
                     <TableCell align="center">
-                      {row.districtName || "N/A"}
+                      {row.districtName || "—"}
                     </TableCell>
-                    <TableCell align="center">{row.year || "N/A"}</TableCell>
+                    <TableCell align="center">{row.year || "—"}</TableCell>
                     <TableCell align="center">
                       <IconButton onClick={(e) => handleClick(e, row)}>
                         <MoreVertIcon />

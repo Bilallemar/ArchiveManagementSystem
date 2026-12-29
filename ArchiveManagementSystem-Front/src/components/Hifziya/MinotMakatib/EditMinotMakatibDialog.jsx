@@ -55,6 +55,7 @@ export default function EditMinotMakatibDialog({
   const text = getMinotMakatibTexts(t);
   const [orgs, setOrgs] = useState([]);
   const [existingFiles, setExistingFiles] = useState([]);
+  const [removedFileIds, setRemovedFileIds] = useState([]);
   const [detectedFiles, setDetectedFiles] = useState([]);
   const [isScanning, setIsScanning] = useState(false);
   const [scannerFiles, setScannerFiles] = useState([]);
@@ -94,8 +95,19 @@ export default function EditMinotMakatibDialog({
             newFiles: [],
           });
           setExistingFiles(minotMakatib.files || []);
+          setRemovedFileIds([]);
+          setScannerFiles([]);
 
           // Load existing cabinet address
+          // Clear the cabinet of the record that was open before
+          setSelectedCabinet("");
+          setSelectedFloor("");
+          setSelectedShelf("");
+          setSelectedFile("");
+          setFloors([]);
+          setShelves([]);
+          setCabinetFiles([]);
+
           if (minotMakatib.cabinetFile) {
             const cf = minotMakatib.cabinetFile;
             const shelfId = cf.shelf?.id;
@@ -169,7 +181,8 @@ export default function EditMinotMakatibDialog({
 
   const handleRemoveExistingFile = (fileId) => {
     setExistingFiles((prev) => prev.filter((f) => f.id !== fileId));
-    toast.success(text.fileRemoved);
+    setRemovedFileIds((prev) => [...prev, fileId]);
+    toast.success(text.fileRemovedOnSave);
   };
 
   const handleCabinetChange = async (e) => {
@@ -232,6 +245,7 @@ export default function EditMinotMakatibDialog({
       fd.append("minotMakatib", JSON.stringify(payload));
       formData.newFiles.forEach((file) => fd.append("fileURL", file));
       fd.append("scannerFiles", JSON.stringify(scannerFiles));
+      removedFileIds.forEach((id) => fd.append("removedFiles", id));
       await updateMinotMakatib(minotMakatib.id, fd);
       toast.success(text.updateSuccess);
       onSuccess();
@@ -395,7 +409,7 @@ export default function EditMinotMakatibDialog({
                         {existingFiles.map((file) => (
                           <Chip
                             key={file.id}
-                            label={file.fileName || "فایل"}
+                            label={file.fileName || text.file}
                             size="small"
                             icon={<AttachFileIcon />}
                             onDelete={() => handleRemoveExistingFile(file.id)}
@@ -484,7 +498,7 @@ export default function EditMinotMakatibDialog({
                       fullWidth
                       size="small"
                       name="year"
-                      label={(text.year || "کال") + " (هجری)"}
+                      label={`${text.year} (${text.hijriYear})`}
                       value={formData.year}
                       onChange={handleInputChange}
                       type="number"

@@ -84,6 +84,12 @@ const getShuraAaliResolutionTexts = (t) => ({
   files: t("files"),
   rowsPerPage: t("rowsPerPage"),
   of: t("of"),
+  mosawabaType: t("mosawabaType"),
+  selectOrg: t("selectOrg"),
+  yaddashtType: t("yaddashtType"),
+  mosawabaShort: t("mosawabaShort"),
+  yaddashtShort: t("yaddashtShort"),
+  hijriYear: t("hijriYear"),
 });
 
 export default getShuraAaliResolutionTexts;
