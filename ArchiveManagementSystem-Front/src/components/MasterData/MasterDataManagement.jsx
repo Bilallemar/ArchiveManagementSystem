@@ -188,7 +188,7 @@ function DocTypeManagement({ t }) {
       await loadDocTypes();
     } catch (error) {
       console.error("Error:", error);
-      toast.error(t("deleteFailed"));
+      // services/api.jsx already shows the reason
     } finally {
       setOpenDeleteDialog(false);
       setSelectedId(null);
@@ -432,7 +432,7 @@ function OrgManagement({ t }) {
       await loadOrgs();
     } catch (error) {
       console.error("Error:", error);
-      toast.error(t("deleteFailed"));
+      // services/api.jsx already shows the reason
     } finally {
       setOpenDeleteDialog(false);
       setSelectedId(null);
@@ -629,7 +629,7 @@ function DepartmentManagement({ t }) {
       await loadData();
     } catch (error) {
       console.error("Error:", error);
-      toast.error(t("deleteFailed"));
+      // services/api.jsx already shows the reason
     } finally {
       setOpenDeleteDialog(false);
       setSelectedId(null);
@@ -827,7 +827,7 @@ function TypeManagement({ t }) {
       setOpenDeleteDialog(false);
     } catch (error) {
       console.error("Error deleting type:", error);
-      toast.error(t("deleteTypeError"));
+      // services/api.jsx already shows the reason
     } finally {
       setOpenDeleteDialog(false);
       setSelectedId(null);
@@ -1015,7 +1015,7 @@ function SubTypeManagement({ t }) {
       setOpenDeleteDialog(false);
     } catch (error) {
       console.error("Error deleting sub-type:", error);
-      toast.error(t("operationFailed"));
+      // services/api.jsx already shows the reason
     } finally {
       setOpenDeleteDialog(false);
       setSelectedId(null);
